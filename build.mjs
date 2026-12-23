@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ring, TRACK } from "./site/ring.mjs";
+import { chainMarkdown } from "./site/rules.mjs";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 export const F = JSON.parse(read("framework.json"));
@@ -33,9 +34,7 @@ function readme() {
   out.push("", `## ${F.childForms.title}`, "", F.childForms.text, "", ...F.childForms.forms.map((f) => `- **${f.name}:** ${f.text}`));
   out.push("", `## ${F.rule.title}`, "", `**${F.rule.rule}**`, "", F.rule.text, "", `## ${F.chains.title}`, "", F.chains.text);
   for (const c of F.chains.chains) {
-    out.push("", `### ${c.name}`);
-    if (c.text) out.push("", c.text);
-    out.push("", c.facts.map(([k, v]) => `**${k}:** ${v}`).join(". "), "", "| Process | Areas | Config |", "|---|---|---|", ...c.steps.map((s) => `| ${s.join(" | ")} |`));
+    out.push("", chainMarkdown(c));
     if (c.branch) out.push("", `**${c.branch.name}**`, "", ...c.branch.steps.map(([k, v]) => `- **${k}:** ${v}`));
   }
   return out.join("\n") + "\n";
@@ -81,15 +80,19 @@ ${F.processes.domains.map((d) => `<div class="domain" style="--live:var(--${d.na
 <ul class="forms">${F.childForms.forms.map((f) => `<li ${live(f.name)}><button data-process="${f.name}">${f.name}:</button> ${esc(f.text)}</li>`).join("\n")}</ul></section>
 <section><h2>${F.rule.title}</h2><p class="rule">${esc(F.rule.rule)}</p><p>${esc(F.rule.text)}</p></section>
 <section><h2>${F.chains.title}</h2><p>${esc(F.chains.text)}</p>
-${F.chains.chains.map((c, i) => `<article class="chain"><header><h3>${esc(c.name)}</h3><button class="play">Play</button></header>${c.text ? `<p>${esc(c.text)}</p>` : ""}${facts(c)}
+${F.chains.chains.map((c, i) => `<article class="chain"><header><h3>${esc(c.name)}</h3><span class="verbs"><button class="fork">Fork</button><button class="play">Play</button></span></header>${c.text ? `<p>${esc(c.text)}</p>` : ""}${facts(c)}
 <table class="steps"><thead><tr><th>Process</th><th>Areas</th><th>Config</th></tr></thead><tbody>
 ${c.steps.map((s, j) => `<tr data-step="${i}-${j}" ${live(s[0].split(", ")[0])}><td><button>${s[0]}</button></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join("\n")}
 </tbody></table>${c.branch ? `<div><b>${c.branch.name}</b><ul>${c.branch.steps.map(([k, v]) => `<li><b>${k}:</b> ${esc(v)}</li>`).join("")}</ul></div>` : ""}</article>`).join("\n")}
+<article class="maker"><header><h3>Process chain</h3><span class="verbs"><button class="copy">Copy</button><button class="play">Play</button></span></header>
+<div class="facts"><label>Name <input name="chain" autocomplete="off"></label><label>Trigger <input name="trigger" autocomplete="off"></label></div>
+<ol></ol><button class="add">Add</button></article>
 </section>
 </main>
 </div>
 <script type="application/json" id="framework">${JSON.stringify(F).replace(/</g, "\\u003c")}</script>
 <script type="module">
+${read("site/rules.mjs").replace(/^export /gm, "")}
 ${read("site/page.js")}</script>
 </body>
 </html>

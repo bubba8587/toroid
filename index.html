@@ -85,6 +85,21 @@ td:last-child, th:last-child { padding-right: 0; }
 .chain { display: grid; gap: 1rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
 .chain header { display: flex; gap: 1rem; justify-content: space-between; align-items: start; }
 .play { flex: none; background: var(--ink); color: var(--paper); font-weight: 700; padding: .45rem 1.1rem; border-radius: 99px; min-width: 5.2rem; text-align: center; }
+.verbs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fork, .copy, .verb, .add { font-weight: 700; padding: .45rem 1.1rem; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--line); text-align: center; }
+:is(.fork, .copy, .verb, .add):hover:enabled { box-shadow: inset 0 0 0 2px var(--ink); } .verb:disabled { opacity: .4; cursor: default; }
+.verb { padding: .3rem .9rem; }
+.maker { display: grid; gap: 1.25rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 6px solid var(--copper); scroll-margin-top: 2rem; }
+.maker header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.maker .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .maker label { display: grid; gap: .25rem; font-weight: 600; font-size: .9rem; color: var(--soft); }
+input { font: inherit; font-size: 1rem; color: var(--ink); background: light-dark(#fff, #1a2421); border: 1px solid var(--soft); border-radius: 6px; padding: .5rem .7rem; width: 100%; min-width: 0; }
+.maker ol { list-style: none; padding: 0; } .maker li[data-step] { border-bottom: 1px solid var(--line); padding: .2rem .7rem; margin: 0 -.7rem; transition: background .25s; } .maker li.on { background: color-mix(in oklab, var(--live) 11%, transparent); }
+.head { display: grid; grid-template-columns: 27% 31% 1fr; gap: .9rem; width: 100%; padding: .6rem 0; line-height: 1.4; } .head b { color: var(--live); } .config { color: var(--soft); overflow-wrap: anywhere; }
+.unmet { padding-bottom: .6rem; color: var(--Choose); }
+.editor { display: grid; gap: .8rem; padding: .4rem 0 1.1rem; } .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { padding: .22rem .7rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--live); color: var(--live); font-weight: 600; font-size: .95rem; } .places .chip { --live: var(--ink); }
+.chip[aria-pressed=true] { background: var(--live); color: var(--paper); } .places { padding-top: .8rem; border-top: 1px solid var(--line); }
+.maker .add { justify-self: start; }
 .steps td:first-child { width: 27%; } .steps td:nth-child(2) { width: 31%; } .steps td:last-child { color: var(--soft); }
 .steps button { color: var(--live); }
 .steps tr { transition: background .25s; } .steps tr.on { background: color-mix(in oklab, var(--live) 13%, transparent); box-shadow: -.6rem 0 0 color-mix(in oklab, var(--live) 13%, transparent), .6rem 0 0 color-mix(in oklab, var(--live) 13%, transparent); }
@@ -94,8 +109,9 @@ td:last-child, th:last-child { padding-right: 0; }
   .bench { height: auto; padding: .4rem 0 .5rem; background: var(--paper); z-index: 2; border-bottom: 1px solid var(--line); }
   .stage { width: min(100%, 52vh); }
   .label { font-size: 34px; } .hole { font-size: clamp(.5rem, 2.5cqi, .8rem); }
-  .doc { padding-top: 2.5rem; gap: 4.5rem; } .doc :is(section, .chain, .process) { scroll-margin-top: 45vh; }
+  .doc { padding-top: 2.5rem; gap: 4.5rem; } .doc :is(section, .chain, .process, .maker) { scroll-margin-top: 45vh; }
   .areas thead { display: none; } .areas tr { display: grid; grid-template-columns: 2rem 1fr; padding: .8rem 0; border-bottom: 1px solid var(--line); } .areas td { border: 0; padding: 0; } .areas td:nth-child(n+3) { grid-column: 2; }
+  .chain header { flex-wrap: wrap; } .maker .facts { grid-template-columns: 1fr; } .chip { padding: .35rem .8rem; }
   .steps { font-size: .92rem; } th, td { padding-right: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .area.on .shine { animation: none; } * { transition: none !important; } }
@@ -173,7 +189,7 @@ td:last-child, th:last-child { padding-right: 0; }
 <li style="--live:var(--Refine)"><button data-process="Move">Move:</button> a Revise where only the location changes</li></ul></section>
 <section><h2>The hard rule</h2><p class="rule">Artifacts carry provenance labels, and every process must define how it handles provenance.</p><p>An artifact is any item in an area. They carry provenance labels (agent, human, outside source - all 3 can be human-ratified or not).</p></section>
 <section><h2>Example process chains</h2><p>A process chain is a trigger and a sequence of processes, each with its areas and configuration.</p>
-<article class="chain"><header><h3>Dependencies agent</h3><button class="play">Play</button></header><p><b>Trigger:</b> schedule</p>
+<article class="chain"><header><h3>Dependencies agent</h3><span class="verbs"><button class="fork">Fork</button><button class="play">Play</button></span></header><p><b>Trigger:</b> schedule</p>
 <table class="steps"><thead><tr><th>Process</th><th>Areas</th><th>Config</th></tr></thead><tbody>
 <tr data-step="0-0" style="--live:var(--Learn)"><td><button>Observe</button></td><td>Dependencies, Functional code</td><td></td></tr>
 <tr data-step="0-1" style="--live:var(--Learn)"><td><button>Search</button></td><td>Decisions, Specs, Queue</td><td></td></tr>
@@ -184,7 +200,7 @@ td:last-child, th:last-child { padding-right: 0; }
 <tr data-step="0-6" style="--live:var(--Refine)"><td><button>Revise</button></td><td>Functional code</td><td>Function only, limited to what the change broke</td></tr>
 <tr data-step="0-7" style="--live:var(--Learn)"><td><button>Prove</button></td><td>Tests, Specs</td><td>Different agent</td></tr>
 </tbody></table><div><b>Upgrade branch</b><ul><li><b>Observe:</b> a newer version exists</li><li><b>Ponder:</b> its release notes, for anything that affects the project</li><li><b>Upgrade:</b> on a trial copy</li><li><b>Observe:</b> Proven tests still pass</li><li><b>Nothing new and all pass:</b> keep it, end of chain</li><li><b>Anything else:</b> back to the full chain, at Decide</li></ul></div></article>
-<article class="chain"><header><h3>Fix agent, using Decision Tree Engineering (DTE)</h3><button class="play">Play</button></header><p>DTE keeps decisions in rings, with A at the core. Each ring answers to the ones above it.</p><p><b>Trigger:</b> bug in the Queue. <b>Scope:</b> function side only. <b>Ring:</b> C</p>
+<article class="chain"><header><h3>Fix agent, using Decision Tree Engineering (DTE)</h3><span class="verbs"><button class="fork">Fork</button><button class="play">Play</button></span></header><p>DTE keeps decisions in rings, with A at the core. Each ring answers to the ones above it.</p><p><b>Trigger:</b> bug in the Queue. <b>Scope:</b> function side only. <b>Ring:</b> C</p>
 <table class="steps"><thead><tr><th>Process</th><th>Areas</th><th>Config</th></tr></thead><tbody>
 <tr data-step="1-0" style="--live:var(--Learn)"><td><button>Search</button></td><td>Queue, Decisions, Specs</td><td>Only the governing decision, its parents and its spec</td></tr>
 <tr data-step="1-1" style="--live:var(--Learn)"><td><button>Observe</button></td><td>Functional code, Tests</td><td>Reproduce the bug</td></tr>
@@ -196,18 +212,38 @@ td:last-child, th:last-child { padding-right: 0; }
 <tr data-step="1-7" style="--live:var(--Learn)"><td><button>Prove</button></td><td>Tests, Specs</td><td>Different agent, one ring deeper</td></tr>
 <tr data-step="1-8" style="--live:var(--Refine)"><td><button>Revise</button></td><td>Queue</td><td>Close the item</td></tr>
 </tbody></table></article>
-<article class="chain"><header><h3>Intent agent, using DTE</h3><button class="play">Play</button></header><p><b>Trigger:</b> DTE inbox item. <b>Scope:</b> intent side only. <b>Ring:</b> C</p>
+<article class="chain"><header><h3>Intent agent, using DTE</h3><span class="verbs"><button class="fork">Fork</button><button class="play">Play</button></span></header><p><b>Trigger:</b> DTE inbox item. <b>Scope:</b> intent side only. <b>Ring:</b> C</p>
 <table class="steps"><thead><tr><th>Process</th><th>Areas</th><th>Config</th></tr></thead><tbody>
 <tr data-step="2-0" style="--live:var(--Learn)"><td><button>Search</button></td><td>Decisions, Specs</td><td>Its parents, plus everything the change would affect</td></tr>
 <tr data-step="2-1" style="--live:var(--Choose)"><td><button>Decide</button></td><td>Decisions</td><td>Ring C or deeper. Anything above that, or human-ratified, needs a human</td></tr>
 <tr data-step="2-2" style="--live:var(--Balance)"><td><button>Add, Revise, Replace</button></td><td>Decisions, Specs</td><td>Records who decided</td></tr>
 <tr data-step="2-3" style="--live:var(--Balance)"><td><button>Add</button></td><td>Queue</td><td>The function work this creates</td></tr>
 </tbody></table></article>
+<article class="maker"><header><h3>Process chain</h3><span class="verbs"><button class="copy">Copy</button><button class="play">Play</button></span></header>
+<div class="facts"><label>Name <input name="chain" autocomplete="off"></label><label>Trigger <input name="trigger" autocomplete="off"></label></div>
+<ol></ol><button class="add">Add</button></article>
 </section>
 </main>
 </div>
 <script type="application/json" id="framework">{"title":"Software Factory Logical Framework","intro":"A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.","areas":[{"name":"Pure Visuals","owns":"How the product looks: whatever a retheme throws out","example":"Color, type, spacing, icon and animation style"},{"name":"UX/User Flow","owns":"What people see, read and do in the product: whatever survives a retheme","example":"Screens, controls, labels, in-app help"},{"name":"Functional code","owns":"How the product works underneath","example":"Logic, calculations, saving and loading"},{"name":"Tools/scripts","owns":"What helps build the product but never ships","example":"Generators, one-off scripts"},{"name":"Dependencies","owns":"What the product relies on but doesn’t control","example":"Packages, tax rates"},{"name":"Tests","owns":"What the product gets checked against","example":"Acceptance checks, benchmarks, old sample files"},{"name":"Playbook","owns":"How humans and agents work in the project","example":"Skills, instructions, permissions, guardrails, budgets, area owners"},{"name":"Docs","owns":"Recorded information that doesn’t live elsewhere","example":"Research, background, how-tos"},{"name":"Decisions","owns":"What was chosen and why","example":"Choices made, options rejected"},{"name":"Specs","owns":"How each part of the product is meant to work, in enough detail to rebuild it","example":"A feature’s behavior, architecture, file formats, rules every part follows"},{"name":"Queue","owns":"Actionable content","example":"Features, bugs, testable predictions"},{"name":"Builds and releases","owns":"How the product gets built, and what’s in each version","example":"Build setup, automated checks, version contents"},{"name":"Audit","owns":"Risks and gaps that no single area can see","example":"Security holes, areas that contradict each other, work nobody owns"}],"operations":{"title":"Operations and usage","text":"This software factory framework is intended for building and maintaining software products. It does not cover those products’ deployment, service or other aspects of live operations. Your operations should send any relevant items to the factory’s Queue or Docs areas."},"processes":{"title":"Processes","text":"Eleven processes, in four domains, can happen across the areas: Learn, Choose, Balance and Refine.","domains":[{"name":"Learn","text":"processes produce findings and change nothing, including provenance.","processes":[{"name":"Observe","text":"Establishes what is true.","bounds":["Does not care about what *should* be true (Search).","Human/agent provenance is irrelevant. Only the truth of the observation matters."],"suggested":[]},{"name":"Search","text":"Establishes what *should* be true.","bounds":["Does not care about what *is* true (Observe).",{"text":"Findings are ranked by provenance, then by area:","ranks":["Human-ratified decisions, the ultimate arbiter of what should be true","Other human-ratified artifacts","Unratified human","Unratified agent intent","Unratified agent code","Unratified outside source"]},"Within a rank, Docs and Queue come last."],"suggested":["report conflicts, even when the ranking settles them."]},{"name":"Ponder","text":"Establishes what *could* be true.","bounds":["Needs no recorded intent.","Its findings are speculation until Observed or Decided."],"suggested":["direct its output, such as predict, compare or brainstorm."]},{"name":"Prove","text":"Establishes whether what is true matches what should be true, and why.","bounds":["Needs both an Observe and a Search."],"suggested":["use a different agent from the one that did the work.","cut Prove out of routine process chains by Proving tests and components once and then reusing them."]}]},{"name":"Choose","text":"produces intent.","processes":[{"name":"Decide","text":"Establishes what should be true from now on.","bounds":["Comes after a Search.","Must record its own provenance.","A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec."],"suggested":["bound each Decide by its area and context, including who can make it."]}]},{"name":"Balance","text":"processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.","processes":[{"name":"Add","text":"Creates new artifacts.","bounds":[],"suggested":["chain after Observe and Search, to find any existing artifact that already does it."]},{"name":"Prune","text":"Removes unneeded artifacts.","bounds":[],"suggested":["chain after Prove, to confirm it’s unneeded.","chain after a human Decide when removing human-made content."]},{"name":"Deduplicate","text":"Merges redundant artifacts.","bounds":[],"suggested":[]},{"name":"Split","text":"Separates multipurpose artifacts into single-purpose artifacts.","bounds":[],"suggested":[]},{"name":"Replace","text":"Swaps an artifact for a different one.","bounds":[],"suggested":["include in an automated chain with Observe and Search, to catch outdated or superseded artifacts."]}]},{"name":"Refine","text":"processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.","processes":[{"name":"Revise","text":"Alters an artifact’s content, form or location.","bounds":[],"suggested":["Set whether the result may change. If not, chain into Prove to confirm it didn’t.","Scope each Revise to one side: function (code, tests) or intent (specs, decisions).","If intent has levels, limit a Revise to its own level and below.","Limit its Search to the intent its scope needs. A function Revise needs its spec and any broader specs that govern it.","Add problems outside its scope to the Queue instead of revising them.","Chain after a human Decide when changing human-ratified content."]}]}]},"childForms":{"title":"Child forms","text":"A child form is a process with a preset configuration.","forms":[{"name":"Predict","parent":"Ponder","text":"a Ponder whose output is testable predictions"},{"name":"Review","parent":"Prove","text":"a Prove by someone other than whoever did the work"},{"name":"Ratify","parent":"Decide","text":"a human Decide that changes nothing but provenance"},{"name":"Triage","parent":"Decide","text":"a Decide limited to the Queue"},{"name":"Append","parent":"Add","text":"an Add with the existing content locked"},{"name":"Fork","parent":"Add","text":"an Add that starts as a copy of an existing artifact"},{"name":"Upgrade","parent":"Replace","text":"a Replace with a newer version of the same artifact"},{"name":"Revert","parent":"Replace","text":"a Replace with an earlier version of the same artifact"},{"name":"Fix","parent":"Revise","text":"a Revise with the intent locked"},{"name":"Reorganize","parent":"Revise","text":"a Revise with the result locked"},{"name":"Move","parent":"Revise","text":"a Revise where only the location changes"}]},"rule":{"title":"The hard rule","rule":"Artifacts carry provenance labels, and every process must define how it handles provenance.","text":"An artifact is any item in an area. They carry provenance labels (agent, human, outside source - all 3 can be human-ratified or not)."},"chains":{"title":"Example process chains","text":"A process chain is a trigger and a sequence of processes, each with its areas and configuration.","chains":[{"name":"Dependencies agent","facts":[["Trigger","schedule"]],"steps":[["Observe","Dependencies, Functional code",""],["Search","Decisions, Specs, Queue",""],["Ponder","Dependencies","Compare alternatives, predict what breaks"],["Decide","Dependencies","Agent: minor versions, unused packages"],["Add, Revise","Queue","Anything needing a human Decide. Ends the chain for that item"],["Add, Prune, Deduplicate, Replace","Dependencies","Only what the agent Decided"],["Revise","Functional code","Function only, limited to what the change broke"],["Prove","Tests, Specs","Different agent"]],"branch":{"name":"Upgrade branch","steps":[["Observe","a newer version exists"],["Ponder","its release notes, for anything that affects the project"],["Upgrade","on a trial copy"],["Observe","Proven tests still pass"],["Nothing new and all pass","keep it, end of chain"],["Anything else","back to the full chain, at Decide"]]}},{"name":"Fix agent, using Decision Tree Engineering (DTE)","text":"DTE keeps decisions in rings, with A at the core. Each ring answers to the ones above it.","facts":[["Trigger","bug in the Queue"],["Scope","function side only"],["Ring","C"]],"steps":[["Search","Queue, Decisions, Specs","Only the governing decision, its parents and its spec"],["Observe","Functional code, Tests","Reproduce the bug"],["Prove","Functional code, Specs","Must say which side is wrong"],["Add","Queue (DTE inbox)","If the intent is wrong or missing. Ends the chain"],["Decide","Functional code","How to fix it, within the governing decision"],["Add","Tests","The check that would have caught it"],["Revise","Functional code","Cites the decision it serves"],["Prove","Tests, Specs","Different agent, one ring deeper"],["Revise","Queue","Close the item"]]},{"name":"Intent agent, using DTE","facts":[["Trigger","DTE inbox item"],["Scope","intent side only"],["Ring","C"]],"steps":[["Search","Decisions, Specs","Its parents, plus everything the change would affect"],["Decide","Decisions","Ring C or deeper. Anything above that, or human-ratified, needs a human"],["Add, Revise, Replace","Decisions, Specs","Records who decided"],["Add","Queue","The function work this creates"]]}]}}</script>
 <script type="module">
+// The bounds on a chain's order, each shown in the framework's own words.
+const ORDER = { Decide: ["Search"], Prove: ["Observe", "Search"] };
+
+function parentOf(F, name) { return F.childForms.forms.find((f) => f.name === name)?.parent ?? name; }
+
+/** The bounds step `i` breaks, as `[process, bound]`. `steps` holds each step's process names. */
+function unmet(F, steps, i) {
+  const before = new Set(steps.slice(0, i).flat().map((n) => parentOf(F, n)));
+  const all = F.processes.domains.flatMap((d) => d.processes);
+  return steps[i].filter((n) => ORDER[parentOf(F, n)]?.some((need) => !before.has(need)))
+    .map((n) => [n, all.find((p) => p.name === parentOf(F, n)).bounds[0]]);
+}
+
+function chainMarkdown(c) {
+  return [`### ${c.name}`, ...(c.text ? ["", c.text] : []), "", c.facts.map(([k, v]) => `**${k}:** ${v}`).join(". "), "", "| Process | Areas | Config |", "|---|---|---|", ...c.steps.map((s) => `| ${s.map((x) => x.replace(/\|/g, "\\|")).join(" | ")} |`)].join("\n");
+}
+
 const F = JSON.parse(document.getElementById("framework").textContent);
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const stage = $(".stage"), hole = $(".hole"), agent = $(".agent"), idle = hole.innerHTML;
@@ -219,7 +255,7 @@ for (const d of F.processes.domains) for (const p of d.processes) defs[p.name] =
 for (const f of F.childForms.forms) defs[f.name] = { domain: defs[f.parent].domain, text: f.text };
 
 const plain = (s) => s.replace(/\*/g, "");
-const areasIn = (s) => s.split(", ").map((a) => F.areas.findIndex((x) => x.name === a.replace(/ \(.*\)$/, "")));
+const areasIn = (s) => s.split(", ").filter(Boolean).map((a) => F.areas.findIndex((x) => x.name === a.replace(/ \(.*\)$/, "")));
 let position = 0, walk = 0, playing = null, pinned = null;
 
 function light(areas, domain, title, text) {
@@ -232,7 +268,7 @@ function light(areas, domain, title, text) {
   const b = document.createElement("b"), p = document.createElement("p");
   b.textContent = title; p.textContent = text; hole.append(b, p);
 }
-const reset = () => { cancelAnimationFrame(walk); stage.classList.remove("walking"); $$(".steps tr.on").forEach((r) => r.classList.remove("on")); pinned ? pinned() : light([]); };
+const reset = () => { cancelAnimationFrame(walk); stage.classList.remove("walking"); $$("[data-step].on").forEach((r) => r.classList.remove("on")); pinned ? pinned() : light([]); };
 const showArea = (i) => light([i], null, F.areas[i].name, F.areas[i].owns);
 const showProcess = (name) => light(F.areas.map((_, i) => i), defs[name].domain, name, plain(defs[name].text));
 
@@ -252,10 +288,12 @@ function go(stops) {
   };
   next();
 }
+const chainOf = (c) => (c === "mine" ? mine : F.chains.chains[c]);
 function step(c, s) {
-  const [process, areas, config] = F.chains.chains[c].steps[s], first = process.split(", ")[0];
-  $$(".steps tr.on").forEach((r) => r.classList.remove("on"));
-  $(`tr[data-step="${c}-${s}"]`).classList.add("on");
+  const [process, areas, config] = chainOf(c).steps[s], first = process.split(", ")[0];
+  if (!first) return light([]);
+  $$("[data-step].on").forEach((r) => r.classList.remove("on"));
+  $(`[data-step="${c}-${s}"]`).classList.add("on");
   light(areasIn(areas), defs[first].domain, process, config || plain(defs[first].text));
   go(areasIn(areas));
 }
@@ -264,7 +302,7 @@ function play(button, c) {
   const again = playing?.button === button; stop(); if (again) return;
   pinned = null; playing = { button }; button.textContent = "Stop";
   const tick = (s) => {
-    if (s === F.chains.chains[c].steps.length) { stop(); return reset(); }
+    if (s >= chainOf(c).steps.length) { stop(); return reset(); }
     step(c, s); playing.timer = setTimeout(tick, 3200, s + 1);
   };
   tick(0);
@@ -274,14 +312,71 @@ function pin(show) { stop(); reset(); pinned = show; show(); }
 const preview = (el, show) => { el.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && !playing && show()); el.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !playing && reset()); };
 groups.forEach((g, i) => {
   const show = () => showArea(i); preview(g, show);
-  g.addEventListener("click", () => pin(show));
-  g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pin(show); } });
+  const press = () => (editing === null ? pin(show) : toggle(1, F.areas[i].name));
+  g.addEventListener("click", press);
+  g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(); } });
 });
 rows.forEach((r, i) => { const show = () => showArea(i); preview(r, show); $("button", r).addEventListener("click", () => pin(show)); });
 $$("[data-process]").forEach((b) => { const show = () => showProcess(b.dataset.process); preview(b, show); b.addEventListener("click", () => pin(show)); });
-$$("[data-step] button").forEach((b) => { const [c, s] = b.closest("tr").dataset.step.split("-").map(Number); b.addEventListener("click", () => pin(() => step(c, s))); });
-$$(".play").forEach((b, c) => b.addEventListener("click", () => play(b, c)));
-addEventListener("keydown", (e) => { if (e.key === "Escape") { stop(); pinned = null; reset(); } });
+$$(".steps [data-step] button").forEach((b) => { const [c, s] = b.closest("tr").dataset.step.split("-").map(Number); b.addEventListener("click", () => { edit(null); pin(() => step(c, s)); }); });
+$$(".chain .play").forEach((b, c) => b.addEventListener("click", () => { edit(null); play(b, c); }));
+addEventListener("keydown", (e) => { if (e.key === "Escape") { stop(); pinned = null; edit(null); reset(); } });
+
+// A chain of your own: `mine` has the shape of an example chain, and the address holds it.
+const maker = $(".maker"), list = $(".maker ol"), nameBox = $("[name=chain]"), triggerBox = $("[name=trigger]");
+const known = [Object.keys(defs), F.areas.map((a) => a.name)];
+const names = (s) => s.split(", ").filter(Boolean);
+const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
+const only = (s, allowed) => names(String(s ?? "").replace(/ \([^)]*\)/g, "")).filter((n) => allowed.includes(n)).join(", ");
+const clean = (c) => ({
+  name: String(c?.name ?? ""), facts: [["Trigger", String(c?.facts?.[0]?.[1] ?? "")], ...(Array.isArray(c?.facts) ? c.facts.slice(1, 4).map(([k, v]) => [String(k), String(v)]) : [])],
+  steps: (Array.isArray(c?.steps) && c.steps.length ? c.steps.slice(0, 40) : [["", "", ""]]).map((s) => [only(s?.[0], known[0]), only(s?.[1], known[1]), String(s?.[2] ?? "")]),
+});
+let mine = clean(null), editing = null;
+try { const m = location.hash.match(/^#chain=(.+)/); if (m) mine = clean(JSON.parse(decodeURIComponent(m[1]))); } catch { /* an address that doesn't read opens an empty chain */ }
+
+const keep = () => history.replaceState(null, "", "#chain=" + encodeURIComponent(JSON.stringify(mine)));
+function edit(i) { if (i === editing && i === null) return; editing = i; draw(); if (i !== null) { stop(); pinned = () => step("mine", i); pinned(); } }
+function change() { keep(); draw(); if (editing !== null) { pinned = () => step("mine", editing); pinned(); } }
+function toggle(part, name) {
+  const s = mine.steps[editing], has = names(s[part]), order = known[part];
+  s[part] = (has.includes(name) ? has.filter((n) => n !== name) : [...has, name]).sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(", ");
+  const at = document.activeElement?.dataset?.pick; change();
+  if (at) $(`[data-pick="${CSS.escape(at)}"]`)?.focus();
+}
+const chip = (part, name, color) => { const b = make("button", { type: "button", className: "chip", textContent: name }); b.dataset.pick = `${part}:${name}`; b.setAttribute("aria-pressed", names(mine.steps[editing][part]).includes(name)); if (color) b.style.setProperty("--live", `var(--${color})`); b.addEventListener("click", () => toggle(part, name)); return b; };
+const press = (text, label, run, off) => { const b = make("button", { type: "button", className: "verb", textContent: text, disabled: !!off }); b.setAttribute("aria-label", label); b.addEventListener("click", run); return b; };
+function shift(i, by) { const [s] = mine.steps.splice(i, 1); mine.steps.splice(i + by, 0, s); editing = i + by; change(); }
+function draw() {
+  nameBox.value = mine.name; triggerBox.value = mine.facts[0][1];
+  const processes = mine.steps.map((s) => names(s[0]));
+  list.replaceChildren(...mine.steps.map((s, i) => {
+    const li = make("li"); li.dataset.step = `mine-${i}`;
+    li.style.setProperty("--live", processes[i][0] ? `var(--${defs[processes[i][0]].domain})` : "var(--soft)");
+    const head = make("button", { type: "button", className: "head" }, make("b", { textContent: s[0] || "Process" }), make("span", { textContent: s[1] || "Areas" }), make("span", { className: "config", textContent: s[2] }));
+    head.setAttribute("aria-expanded", i === editing); head.addEventListener("click", () => edit(i === editing ? null : i));
+    li.append(head);
+    for (const [n, bound] of unmet(F, processes, i)) li.append(make("p", { className: "unmet" }, make("b", { textContent: `${n}: ` }), bound));
+    if (i === editing) {
+      const config = make("input", { value: s[2], autocomplete: "off" }); config.setAttribute("aria-label", "Config"); config.setAttribute("placeholder", "Config");
+      config.addEventListener("input", () => { s[2] = config.value; keep(); $(".config", li).textContent = s[2]; });
+      const hints = processes[i].flatMap((n) => F.processes.domains.flatMap((d) => d.processes).find((p) => p.name === parentOf(F, n)).suggested);
+      li.append(make("div", { className: "editor" },
+        ...F.processes.domains.map((d) => make("div", { className: "chips" }, ...known[0].filter((n) => defs[n].domain === d.name).map((n) => chip(0, n, d.name)))),
+        make("div", { className: "chips places" }, ...known[1].map((n) => chip(1, n))),
+        config, ...(hints.length ? [make("div", { className: "suggested-list" }, make("em", { textContent: "Suggested:" }), make("ul", {}, ...[...new Set(hints)].map((h) => make("li", { textContent: h }))))] : []),
+        make("div", { className: "verbs" }, press("Move ↑", "Move up", () => shift(i, -1), i === 0), press("Move ↓", "Move down", () => shift(i, 1), i === mine.steps.length - 1), press("Prune", "Prune", () => { mine.steps.splice(i, 1); if (!mine.steps.length) mine.steps.push(["", "", ""]); editing = null; pinned = null; change(); reset(); }))));
+    }
+    return li;
+  }));
+}
+nameBox.addEventListener("input", () => { mine.name = nameBox.value; keep(); });
+triggerBox.addEventListener("input", () => { mine.facts[0][1] = triggerBox.value; keep(); });
+$(".add").addEventListener("click", () => { mine.steps.push(["", "", ""]); edit(mine.steps.length - 1); keep(); list.lastElementChild.querySelector(".chip").focus(); });
+$(".maker .play").addEventListener("click", (e) => { edit(null); play(e.currentTarget, "mine"); });
+$(".copy").addEventListener("click", async (e) => { const b = e.currentTarget; await navigator.clipboard.writeText(chainMarkdown({ ...mine, name: mine.name || "Process chain" })); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1600); });
+$$(".fork").forEach((b, c) => b.addEventListener("click", () => { stop(); pinned = null; editing = null; mine = clean(structuredClone(F.chains.chains[c])); keep(); draw(); reset(); maker.scrollIntoView({ block: "start" }); }));
+draw();
 </script>
 </body>
 </html>

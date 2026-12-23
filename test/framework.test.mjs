@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { F, domainOf, outputs } from "../build.mjs";
+import { unmet } from "../site/rules.mjs";
 
 const areas = F.areas.map((a) => a.name);
 const processes = F.processes.domains.flatMap((d) => d.processes.map((p) => p.name));
@@ -30,18 +31,17 @@ test("every chain step uses defined processes and areas", () => {
     for (const name of a.split(", ")) assert.ok(areas.includes(name.replace(/ \(.*\)$/, "")), `${c.name}: ${name}`);
   }
 });
-test("every Decide comes after a Search", () => {
+test("every example chain keeps its processes' bounds", () => {
   for (const c of F.chains.chains) {
-    const names = c.steps.map((s) => s[0]);
-    if (names.includes("Decide")) assert.ok(names.indexOf("Search") >= 0 && names.indexOf("Search") < names.indexOf("Decide"), c.name);
+    const steps = c.steps.map((s) => s[0].split(", "));
+    steps.forEach((_, i) => assert.deepEqual(unmet(F, steps, i), [], `${c.name}, step ${i + 1}`));
   }
 });
-test("every Prove comes after an Observe and a Search", () => {
-  for (const c of F.chains.chains) c.steps.forEach(([p], i) => {
-    if (p !== "Prove") return;
-    const before = c.steps.slice(0, i).map((s) => s[0]);
-    assert.ok(before.includes("Observe") && before.includes("Search"), c.name);
-  });
+test("a broken bound is named in the framework's words, child forms included", () => {
+  assert.deepEqual(unmet(F, [["Decide"]], 0), [["Decide", "Comes after a Search."]]);
+  assert.deepEqual(unmet(F, [["Search"], ["Ratify"]], 1), []);
+  assert.deepEqual(unmet(F, [["Search"], ["Review"]], 1), [["Review", "Needs both an Observe and a Search."]]);
+  assert.deepEqual(unmet(F, [["Search", "Decide"]], 0), [["Decide", "Comes after a Search."]]);
 });
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);
