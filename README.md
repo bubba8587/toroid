@@ -207,11 +207,3 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Decide | Decisions | Ring C or deeper. Anything above that, or human-ratified, needs a human |
 | Add, Revise, Replace | Decisions, Specs | Records who decided |
 | Add | Queue | The function work this creates |
-
-## Commands
-
-```
-npx github:bubba8587/toroid map
-npx github:bubba8587/toroid map --svg toroid.svg
-npx github:bubba8587/toroid agent "Dependencies agent"
-```
