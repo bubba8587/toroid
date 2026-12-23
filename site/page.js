@@ -1,38 +1,29 @@
-// The ring follows the reading: the last marked line above the reading line decides what is lit, and
-// an agent walks between the areas of the chain step being read.
-const $ = (s) => document.querySelector(s), marks = [...document.querySelectorAll("[data-lit]")], groups = [...document.querySelectorAll(".area")];
-const stage = $(".stage"), hole = $(".hole"), agent = $(".agent"), bench = $(".bench"), track = +stage.dataset.track, N = groups.length;
-const still = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 900px)");
-let current, position = 0, walk = 0;
-
-function place(deg) { const a = ((deg - 90) * Math.PI) / 180; agent.setAttribute("cx", track * Math.cos(a)); agent.setAttribute("cy", track * Math.sin(a)); }
-function go(stops) {
-  cancelAnimationFrame(walk);
-  if (!stops.length) return;
-  const from = position, by = (((stops[0] * 360) / N - from + 540) % 360) - 180, start = performance.now(), ms = still.matches ? 0 : 280 + Math.abs(by) * 3;
-  const frame = (t) => {
-    const k = ms ? Math.min(1, Math.max(0, (t - start) / ms)) : 1;
-    place((position = from + by * (k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2)));
-    if (k < 1) walk = requestAnimationFrame(frame); else go(stops.slice(1));
-  };
-  walk = requestAnimationFrame(frame);
+// Draws each chain's cables between its cards, angled as Solenoid's are, with a bead for the agent walking them.
+const still = matchMedia("(prefers-reduced-motion: reduce)"), NS = "http://www.w3.org/2000/svg";
+const make = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
+function draw(graph) {
+  const svg = graph.querySelector(".cables"), base = graph.getBoundingClientRect();
+  const cards = [...graph.querySelectorAll(".step")].map((el) => { const r = el.getBoundingClientRect(); return { el, l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, b: r.bottom - base.top }; });
+  svg.replaceChildren();
+  let walk = "";
+  for (const { el, ...b } of cards) for (const from of (el.dataset.from ?? "").split(",").filter(Boolean)) {
+    const a = cards[from], ya = a.t + 24, yb = b.t + 24;
+    let d;
+    if (a.r <= b.l && (ya === yb || b.l - a.r < 90)) {
+      const mid = (a.r + b.l) / 2, k = Math.min(12, Math.abs(yb - ya) / 2), s = Math.sign(yb - ya);
+      d = `M${a.r} ${ya}` + (ya === yb ? "" : `H${mid - k}L${mid} ${ya + s * k}V${yb - s * k}L${mid + k} ${yb}`) + `H${b.l}`;
+    }
+    else if (Math.abs(a.l - b.l) < 4) d = `M${a.l + 19} ${a.b}V${b.t}`;
+    else if (el.classList.contains("end") && b.l - a.l < 60) d = `M${a.l + 19} ${a.b}V${yb - 12}L${a.l + 31} ${yb}H${b.l}`;
+    else { const mid = b.t - 24, k = 12, out = Math.min(a.r + 22, base.width + 14), into = Math.max(b.l - 22, -14); d = `M${a.r} ${ya}H${out - k}L${out} ${ya + k}V${mid - k}L${out - k} ${mid}H${into + k}L${into} ${mid + k}V${yb - k}L${into + k} ${yb}H${b.l}`; }
+    svg.append(make("path", { d, style: `--live:${getComputedStyle(a.el).getPropertyValue("--live")}` }));
+    if (el.querySelector(".out") || el === cards.at(-1).el) walk += (walk ? "L" : "M") + d.slice(1);
+  }
+  if (walk && !still.matches && !graph.classList.contains("fork")) {
+    const bead = make("circle", { r: 7, class: "bead" });
+    bead.append(make("animateMotion", { path: walk, dur: `${cards.length * 1.9}s`, repeatCount: "indefinite" }));
+    svg.append(bead);
+  }
 }
-function show(mark) {
-  if (mark === current) return;
-  current?.classList.remove("reading"); current = mark; mark?.classList.add("reading");
-  const { lit = "", color, name, step } = mark?.dataset ?? {}, areas = lit === "all" ? groups.map((_, i) => i) : lit ? lit.split(",").map(Number) : [];
-  stage.style.setProperty("--live", color ? `var(--${color})` : "var(--ink)");
-  stage.classList.toggle("some", areas.length > 0 && areas.length < N);
-  stage.classList.toggle("walking", step !== undefined);
-  groups.forEach((g, i) => g.classList.toggle("on", areas.includes(i)));
-  hole.textContent = name ?? "";
-  if (step !== undefined) go(areas); else cancelAnimationFrame(walk);
-}
-let queued = false;
-function read() {
-  queued = false;
-  const top = narrow.matches ? bench.getBoundingClientRect().bottom : 0, line = top + (innerHeight - top) * (narrow.matches ? 0.38 : 0.5);
-  show(marks.findLast((m) => m.getBoundingClientRect().top <= line));
-}
-const ask = () => { if (!queued) { queued = true; requestAnimationFrame(read); } };
-addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); read();
+const graphs = [...document.querySelectorAll(".graph")], all = () => graphs.forEach(draw);
+new ResizeObserver(all).observe(document.body); document.fonts.ready.then(all); all();

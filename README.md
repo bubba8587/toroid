@@ -1,6 +1,6 @@
-# Software Factory Logical Framework
+<img src="toroid.svg" width="96" alt="Toroid">
 
-![Toroid](toroid.svg)
+# Software Factory Logical Framework
 
 A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.
 
