@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Factory Logical Framework</title>
+<meta name="description" content="A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f2c01d' stroke-width='9'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23b8622c' stroke-width='11' stroke-dasharray='2.6 2.63'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f3f6f5, #101715); --ink: light-dark(#15211e, #e4ebe8); --soft: light-dark(#51605b, #9aaaa4);
+  --line: light-dark(#cdd6d2, #2b3733); --core: light-dark(#f2c01d, #dba90f); --core-edge: light-dark(#d39f06, #a87d05);
+  --copper: light-dark(#b8622c, #b0602e); --copper-dark: light-dark(#6e3413, #4d240d); --copper-shine: light-dark(#f0b58b, #dc9a6d);
+  --Learn: light-dark(#0c7a50, #3fc48c); --Choose: light-dark(#c4261d, #ff7466); --Balance: light-dark(#1d5fc4, #74a8ff); --Refine: light-dark(#82349c, #d28aeb);
+  --live: var(--ink);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif; }
+h1, h2, h3 { line-height: 1.08; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 4.4vw, 3.9rem); font-weight: 800; font-stretch: 78%; letter-spacing: -.012em; }
+h2 { font-size: 2.1rem; font-weight: 800; font-stretch: 78%; }
+h3 { font-size: 1.3rem; font-weight: 700; }
+p { margin: 0; max-width: 62ch; }
+ul, ol { margin: 0; padding-left: 1.15em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+:focus-visible { outline: 3px solid var(--Balance); outline-offset: 3px; border-radius: 3px; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); max-width: 1500px; margin: 0 auto; }
+.bench { position: sticky; top: 0; height: 100vh; height: 100dvh; display: grid; place-items: center; padding: 1rem 0 1rem 1rem; }
+.stage { position: relative; width: 100%; max-width: 860px; container-type: inline-size; }
+.doc { padding: 12vh clamp(1.25rem, 3.5vw, 3.5rem) 20vh; display: grid; gap: 6rem; min-width: 0; }
+section { display: grid; gap: 1.25rem; min-width: 0; }
+.lead { font-size: 1.25rem; line-height: 1.5; }
+
+/* the ring */
+.ring { display: block; width: 100%; height: auto; overflow: visible; }
+.ring circle { fill: none; }
+.shadow { stroke: #0003; filter: blur(12px); }
+.core { stroke: var(--core); } .core-edge { stroke: var(--core-edge); stroke-width: 10; opacity: .55; }
+.hit { fill: transparent; }
+.wire { fill: none; stroke-linecap: round; transition: stroke .25s; }
+.base { stroke: var(--copper-dark); stroke-width: 14; } .body { stroke: var(--copper); stroke-width: 10; } .shine { stroke: var(--copper-shine); stroke-width: 2.5; }
+.label { fill: var(--ink); font: 600 25px Archivo, system-ui, sans-serif; font-stretch: 88%; }
+.area { cursor: pointer; outline: none; transition: opacity .25s; }
+.area:focus-visible .label { text-decoration: underline; text-decoration-thickness: 3px; }
+.stage.busy .area:not(.on) { opacity: .34; }
+.area.on .base { stroke: color-mix(in oklab, var(--live) 45%, #000); }
+.area.on .body { stroke: var(--live); }
+.area.on .shine { stroke: color-mix(in oklab, var(--live) 30%, #fff); stroke-dasharray: 26 18; animation: current .7s linear infinite; }
+.area.on .label { font-weight: 800; }
+@keyframes current { to { stroke-dashoffset: -44; } }
+.ring .agent { fill: var(--ink); stroke: var(--paper); stroke-width: 6; opacity: 0; transition: opacity .3s; }
+.stage.walking .agent { opacity: 1; }
+
+.hole { position: absolute; left: 50%; top: 50%; width: 27%; translate: -50% -50%; text-align: center; font-size: clamp(.66rem, 2cqi, 1rem); line-height: 1.3; pointer-events: none; }
+.hole p { max-width: none; } .hole b { display: block; font-size: 1.75em; line-height: 1.05; font-stretch: 78%; font-weight: 800; color: var(--live); margin-bottom: .3em; overflow-wrap: anywhere; }
+
+/* tables */
+.areas, .steps { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.4; }
+th { font-weight: 600; color: var(--soft); font-size: .9rem; text-align: left; }
+th, td { padding: .7rem .9rem .7rem 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+td:last-child, th:last-child { padding-right: 0; }
+.areas button, .steps button { font-weight: 700; }
+.areas tr.on button { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.areas td:first-child { color: var(--soft); font-variant-numeric: tabular-nums; width: 2rem; }
+.areas td:nth-child(4) { color: var(--soft); }
+
+/* processes */
+.domain { display: grid; gap: 1.75rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 6px solid var(--live); }
+.domain > p b { color: var(--live); }
+.process { display: grid; gap: .5rem; }
+.process h3 button { color: var(--live); font-weight: 800; }
+.process h3 button:hover, .areas button:hover, .steps button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.process .text { font-size: 1.15rem; }
+.suggested, .suggested-list { color: var(--soft); }
+.suggested-list ul { margin-top: .2rem; }
+.forms { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.forms button { font-weight: 800; color: var(--live); }
+.rule { font-size: clamp(1.5rem, 2.3vw, 2.05rem); font-weight: 800; font-stretch: 82%; line-height: 1.18; text-wrap: balance; }
+
+/* chains */
+.chain { display: grid; gap: 1rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.chain header { display: flex; gap: 1rem; justify-content: space-between; align-items: start; }
+.play { flex: none; background: var(--ink); color: var(--paper); font-weight: 700; padding: .45rem 1.1rem; border-radius: 99px; min-width: 5.2rem; text-align: center; }
+.steps td:first-child { width: 27%; } .steps td:nth-child(2) { width: 31%; } .steps td:last-child { color: var(--soft); }
+.steps button { color: var(--live); }
+.steps tr { transition: background .25s; } .steps tr.on { background: color-mix(in oklab, var(--live) 13%, transparent); box-shadow: -.6rem 0 0 color-mix(in oklab, var(--live) 13%, transparent), .6rem 0 0 color-mix(in oklab, var(--live) 13%, transparent); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .bench { height: auto; padding: .4rem 0 .5rem; background: var(--paper); z-index: 2; border-bottom: 1px solid var(--line); }
+  .stage { width: min(100%, 52vh); }
+  .label { font-size: 34px; } .hole { font-size: clamp(.5rem, 2.5cqi, .8rem); }
+  .doc { padding-top: 2.5rem; gap: 4.5rem; } .doc :is(section, .chain, .process) { scroll-margin-top: 45vh; }
+  .areas thead { display: none; } .areas tr { display: grid; grid-template-columns: 2rem 1fr; padding: .8rem 0; border-bottom: 1px solid var(--line); } .areas td { border: 0; padding: 0; } .areas td:nth-child(n+3) { grid-column: 2; }
+  .steps { font-size: .92rem; } th, td { padding-right: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .area.on .shine { animation: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="bench"><div class="stage" data-track="263">
+<svg class="ring" viewBox="-600 -425 1200 850" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="13 areas">
+<circle class="shadow" r="263" cy="14" stroke-width="144"/>
+<circle class="core" r="263" stroke-width="134"/>
+<circle class="core-edge" r="325"/><circle class="core-edge" r="201"/>
+<g class="area" data-area="0" tabindex="0" role="button" aria-label="Pure Visuals"><path class="hit" d="M-44,-178.7L-82.3,-334A344 344 0 0 1 82.3,-334L44,-178.7A184 184 0 0 0 -44,-178.7Z"/><path class="wire base" d="M-36.1 -185.5L-49.8 -333.3M-23.4 -187.6L-27 -335.9M-10.5 -188.7L-4.1 -337M2.3 -189L18.8 -336.5M15.2 -188.4L41.6 -334.4M27.9 -186.9L64.3 -330.8"/><path class="wire body" d="M-36.1 -185.5L-49.8 -333.3M-23.4 -187.6L-27 -335.9M-10.5 -188.7L-4.1 -337M2.3 -189L18.8 -336.5M15.2 -188.4L41.6 -334.4M27.9 -186.9L64.3 -330.8"/><path class="wire shine" d="M-36.1 -185.5L-49.8 -333.3M-23.4 -187.6L-27 -335.9M-10.5 -188.7L-4.1 -337M2.3 -189L18.8 -336.5M15.2 -188.4L41.6 -334.4M27.9 -186.9L64.3 -330.8"/><text class="label" x="0" y="-364" text-anchor="middle">Pure Visuals</text></g>
+<g class="area" data-area="1" tabindex="0" role="button" aria-label="UX/User Flow"><path class="hit" d="M44,-178.7L82.3,-334A344 344 0 0 1 228.1,-257.5L122,-137.7A184 184 0 0 0 44,-178.7Z"/><path class="wire base" d="M54.3 -181L110.8 -318.3M66.5 -176.9L132.2 -310M78.4 -172L152.9 -300.3M89.9 -166.3L173 -289.2M101 -159.8L192.3 -276.8M111.6 -152.5L210.7 -263"/><path class="wire body" d="M54.3 -181L110.8 -318.3M66.5 -176.9L132.2 -310M78.4 -172L152.9 -300.3M89.9 -166.3L173 -289.2M101 -159.8L192.3 -276.8M111.6 -152.5L210.7 -263"/><path class="wire shine" d="M54.3 -181L110.8 -318.3M66.5 -176.9L132.2 -310M78.4 -172L152.9 -300.3M89.9 -166.3L173 -289.2M101 -159.8L192.3 -276.8M111.6 -152.5L210.7 -263"/><text class="label" x="169.2" y="-322.3" text-anchor="start">UX/User Flow</text></g>
+<g class="area" data-area="2" tabindex="0" role="button" aria-label="Functional code"><path class="hit" d="M122,-137.7L228.1,-257.5A344 344 0 0 1 321.6,-122L172,-65.2A184 184 0 0 0 122,-137.7Z"/><path class="wire base" d="M132.2 -135.1L246 -230.3M141.1 -125.8L261.1 -213.1M149.3 -115.9L275 -194.8M156.8 -105.5L287.6 -175.7M163.7 -94.5L298.9 -155.7M169.7 -83.2L308.8 -135"/><path class="wire body" d="M132.2 -135.1L246 -230.3M141.1 -125.8L261.1 -213.1M149.3 -115.9L275 -194.8M156.8 -105.5L287.6 -175.7M163.7 -94.5L298.9 -155.7M169.7 -83.2L308.8 -135"/><path class="wire shine" d="M132.2 -135.1L246 -230.3M141.1 -125.8L261.1 -213.1M149.3 -115.9L275 -194.8M156.8 -105.5L287.6 -175.7M163.7 -94.5L298.9 -155.7M169.7 -83.2L308.8 -135"/><text class="label" x="299.6" y="-206.8" text-anchor="start">Functional code</text></g>
+<g class="area" data-area="3" tabindex="0" role="button" aria-label="Tools/scripts"><path class="hit" d="M172,-65.2L321.6,-122A344 344 0 0 1 341.5,41.5L182.7,22.2A184 184 0 0 0 172,-65.2Z"/><path class="wire base" d="M179.8 -58.2L324.9 -89.6M183.4 -45.8L330.2 -67.3M186.1 -33.2L334 -44.7M187.9 -20.5L336.3 -21.9M188.8 -7.7L337 1M188.9 5.2L336.1 24"/><path class="wire body" d="M179.8 -58.2L324.9 -89.6M183.4 -45.8L330.2 -67.3M186.1 -33.2L334 -44.7M187.9 -20.5L336.3 -21.9M188.8 -7.7L337 1M188.9 5.2L336.1 24"/><path class="wire shine" d="M179.8 -58.2L324.9 -89.6M183.4 -45.8L330.2 -67.3M186.1 -33.2L334 -44.7M187.9 -20.5L336.3 -21.9M188.8 -7.7L337 1M188.9 5.2L336.1 24"/><text class="label" x="361.3" y="-34.9" text-anchor="start">Tools/scripts</text></g>
+<g class="area" data-area="4" tabindex="0" role="button" aria-label="Dependencies"><path class="hit" d="M182.7,22.2L341.5,41.5A344 344 0 0 1 283.1,195.4L151.4,104.5A184 184 0 0 0 182.7,22.2Z"/><path class="wire base" d="M186.3 32.1L329.3 71.6M183.6 44.7L323.7 93.8M180.2 57.1L316.5 115.6M175.9 69.2L307.9 136.9M170.8 81L297.9 157.5M164.9 92.4L286.5 177.4"/><path class="wire body" d="M186.3 32.1L329.3 71.6M183.6 44.7L323.7 93.8M180.2 57.1L316.5 115.6M175.9 69.2L307.9 136.9M170.8 81L297.9 157.5M164.9 92.4L286.5 177.4"/><path class="wire shine" d="M186.3 32.1L329.3 71.6M183.6 44.7L323.7 93.8M180.2 57.1L316.5 115.6M175.9 69.2L307.9 136.9M170.8 81L297.9 157.5M164.9 92.4L286.5 177.4"/><text class="label" x="340.3" y="138.1" text-anchor="start">Dependencies</text></g>
+<g class="area" data-area="5" tabindex="0" role="button" aria-label="Tests"><path class="hit" d="M151.4,104.5L283.1,195.4A344 344 0 0 1 159.9,304.6L85.5,162.9A184 184 0 0 0 151.4,104.5Z"/><path class="wire base" d="M150 115L258.3 216.4M141.9 124.9L243 233.5M133 134.3L226.5 249.5M123.6 143L209.1 264.3M113.6 151.1L190.6 277.9M103 158.4L171.2 290.3"/><path class="wire body" d="M150 115L258.3 216.4M141.9 124.9L243 233.5M133 134.3L226.5 249.5M123.6 143L209.1 264.3M113.6 151.1L190.6 277.9M103 158.4L171.2 290.3"/><path class="wire shine" d="M150 115L258.3 216.4M141.9 124.9L243 233.5M133 134.3L226.5 249.5M123.6 143L209.1 264.3M113.6 151.1L190.6 277.9M103 158.4L171.2 290.3"/><text class="label" x="241.4" y="288.5" text-anchor="start">Tests</text></g>
+<g class="area" data-area="6" tabindex="0" role="button" aria-label="Playbook"><path class="hit" d="M85.5,162.9L159.9,304.6A344 344 0 0 1 0,344L0,184A184 184 0 0 0 85.5,162.9Z"/><path class="wire base" d="M79.4 171.5L128.1 311.7M67.6 176.5L106.6 319.7M55.4 180.7L84.7 326.2M43 184L62.3 331.2M30.4 186.5L39.6 334.7M17.6 188.2L16.7 336.6"/><path class="wire body" d="M79.4 171.5L128.1 311.7M67.6 176.5L106.6 319.7M55.4 180.7L84.7 326.2M43 184L62.3 331.2M30.4 186.5L39.6 334.7M17.6 188.2L16.7 336.6"/><path class="wire shine" d="M79.4 171.5L128.1 311.7M67.6 176.5L106.6 319.7M55.4 180.7L84.7 326.2M43 184L62.3 331.2M30.4 186.5L39.6 334.7M17.6 188.2L16.7 336.6"/><text class="label" x="87.1" y="369.4" text-anchor="start">Playbook</text></g>
+<g class="area" data-area="7" tabindex="0" role="button" aria-label="Docs"><path class="hit" d="M0,184L0,344A344 344 0 0 1 -159.9,304.6L-85.5,162.9A184 184 0 0 0 0,184Z"/><path class="wire base" d="M-9.4 188.8L-31.4 335.5M-22.2 187.7L-54.1 332.6M-34.9 185.7L-76.6 328.2M-47.5 182.9L-98.8 322.2M-59.8 179.3L-120.5 314.7M-71.9 174.8L-141.6 305.8"/><path class="wire body" d="M-9.4 188.8L-31.4 335.5M-22.2 187.7L-54.1 332.6M-34.9 185.7L-76.6 328.2M-47.5 182.9L-98.8 322.2M-59.8 179.3L-120.5 314.7M-71.9 174.8L-141.6 305.8"/><path class="wire shine" d="M-9.4 188.8L-31.4 335.5M-22.2 187.7L-54.1 332.6M-34.9 185.7L-76.6 328.2M-47.5 182.9L-98.8 322.2M-59.8 179.3L-120.5 314.7M-71.9 174.8L-141.6 305.8"/><text class="label" x="-87.1" y="369.4" text-anchor="end">Docs</text></g>
+<g class="area" data-area="8" tabindex="0" role="button" aria-label="Decisions"><path class="hit" d="M-85.5,162.9L-159.9,304.6A344 344 0 0 1 -283.1,195.4L-151.4,104.5A184 184 0 0 0 -85.5,162.9Z"/><path class="wire base" d="M-96 162.8L-183.7 282.5M-106.9 155.9L-202.5 269.4M-117.2 148.2L-220.4 255M-127.1 139.9L-237.2 239.4M-136.3 131L-252.9 222.7M-144.9 121.4L-267.5 205"/><path class="wire body" d="M-96 162.8L-183.7 282.5M-106.9 155.9L-202.5 269.4M-117.2 148.2L-220.4 255M-127.1 139.9L-237.2 239.4M-136.3 131L-252.9 222.7M-144.9 121.4L-267.5 205"/><path class="wire shine" d="M-96 162.8L-183.7 282.5M-106.9 155.9L-202.5 269.4M-117.2 148.2L-220.4 255M-127.1 139.9L-237.2 239.4M-136.3 131L-252.9 222.7M-144.9 121.4L-267.5 205"/><text class="label" x="-241.4" y="288.5" text-anchor="end">Decisions</text></g>
+<g class="area" data-area="9" tabindex="0" role="button" aria-label="Specs"><path class="hit" d="M-151.4,104.5L-283.1,195.4A344 344 0 0 1 -341.5,41.5L-182.7,22.2A184 184 0 0 0 -151.4,104.5Z"/><path class="wire base" d="M-160.7 99.5L-294 164.8M-167.1 88.3L-304.5 144.4M-172.7 76.8L-313.6 123.4M-177.5 64.8L-321.3 101.7M-181.5 52.6L-327.5 79.6M-184.7 40.2L-332.1 57.2"/><path class="wire body" d="M-160.7 99.5L-294 164.8M-167.1 88.3L-304.5 144.4M-172.7 76.8L-313.6 123.4M-177.5 64.8L-321.3 101.7M-181.5 52.6L-327.5 79.6M-184.7 40.2L-332.1 57.2"/><path class="wire shine" d="M-160.7 99.5L-294 164.8M-167.1 88.3L-304.5 144.4M-172.7 76.8L-313.6 123.4M-177.5 64.8L-321.3 101.7M-181.5 52.6L-327.5 79.6M-184.7 40.2L-332.1 57.2"/><text class="label" x="-340.3" y="138.1" text-anchor="end">Specs</text></g>
+<g class="area" data-area="10" tabindex="0" role="button" aria-label="Queue"><path class="hit" d="M-182.7,22.2L-341.5,41.5A344 344 0 0 1 -321.6,-122L-172,-65.2A184 184 0 0 0 -182.7,22.2Z"/><path class="wire base" d="M-188.5 13.4L-336.9 9.3M-189 0.6L-336.7 -13.6M-188.6 -12.3L-335 -36.5M-187.3 -25.1L-331.8 -59.2M-185.2 -37.8L-327 -81.7M-182.2 -50.3L-320.6 -103.7"/><path class="wire body" d="M-188.5 13.4L-336.9 9.3M-189 0.6L-336.7 -13.6M-188.6 -12.3L-335 -36.5M-187.3 -25.1L-331.8 -59.2M-185.2 -37.8L-327 -81.7M-182.2 -50.3L-320.6 -103.7"/><path class="wire shine" d="M-188.5 13.4L-336.9 9.3M-189 0.6L-336.7 -13.6M-188.6 -12.3L-335 -36.5M-187.3 -25.1L-331.8 -59.2M-185.2 -37.8L-327 -81.7M-182.2 -50.3L-320.6 -103.7"/><text class="label" x="-361.3" y="-34.9" text-anchor="end">Queue</text></g>
+<g class="area" data-area="11" tabindex="0" role="button" aria-label="Builds and releases"><path class="hit" d="M-172,-65.2L-321.6,-122A344 344 0 0 1 -228.1,-257.5L-122,-137.7A184 184 0 0 0 -172,-65.2Z"/><path class="wire base" d="M-173.2 -75.7L-302.6 -148.3M-167.6 -87.3L-291.8 -168.6M-161.3 -98.5L-279.7 -188M-154.2 -109.3L-266.2 -206.6M-146.4 -119.5L-251.6 -224.2M-138 -129.2L-235.7 -240.8"/><path class="wire body" d="M-173.2 -75.7L-302.6 -148.3M-167.6 -87.3L-291.8 -168.6M-161.3 -98.5L-279.7 -188M-154.2 -109.3L-266.2 -206.6M-146.4 -119.5L-251.6 -224.2M-138 -129.2L-235.7 -240.8"/><path class="wire shine" d="M-173.2 -75.7L-302.6 -148.3M-167.6 -87.3L-291.8 -168.6M-161.3 -98.5L-279.7 -188M-154.2 -109.3L-266.2 -206.6M-146.4 -119.5L-251.6 -224.2M-138 -129.2L-235.7 -240.8"/><text class="label" x="-299.6" y="-206.8" text-anchor="end">Builds and releases</text></g>
+<g class="area" data-area="12" tabindex="0" role="button" aria-label="Audit"><path class="hit" d="M-122,-137.7L-228.1,-257.5A344 344 0 0 1 -82.3,-334L-44,-178.7A184 184 0 0 0 -122,-137.7Z"/><path class="wire base" d="M-118.1 -147.5L-199 -272M-107.8 -155.2L-180.1 -284.9M-97 -162.2L-160.3 -296.5M-85.8 -168.4L-139.7 -306.7M-74.1 -173.9L-118.5 -315.5M-62.1 -178.5L-96.8 -322.8"/><path class="wire body" d="M-118.1 -147.5L-199 -272M-107.8 -155.2L-180.1 -284.9M-97 -162.2L-160.3 -296.5M-85.8 -168.4L-139.7 -306.7M-74.1 -173.9L-118.5 -315.5M-62.1 -178.5L-96.8 -322.8"/><path class="wire shine" d="M-118.1 -147.5L-199 -272M-107.8 -155.2L-180.1 -284.9M-97 -162.2L-160.3 -296.5M-85.8 -168.4L-139.7 -306.7M-74.1 -173.9L-118.5 -315.5M-62.1 -178.5L-96.8 -322.8"/><text class="label" x="-169.2" y="-322.3" text-anchor="end">Audit</text></g>
+<circle class="agent" r="15" cx="0" cy="-263"/></svg>
+<div class="hole" aria-live="polite"><b>Toroid</b></div>
+</div></aside>
+<main class="doc">
+<section><h1>Software Factory Logical Framework</h1><p class="lead">A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.</p>
+<table class="areas"><thead><tr><th>#</th><th>Area</th><th>Owns</th><th>For example</th></tr></thead><tbody>
+<tr><td>1</td><td><button>Pure Visuals</button></td><td>How the product looks: whatever a retheme throws out</td><td>Color, type, spacing, icon and animation style</td></tr>
+<tr><td>2</td><td><button>UX/User Flow</button></td><td>What people see, read and do in the product: whatever survives a retheme</td><td>Screens, controls, labels, in-app help</td></tr>
+<tr><td>3</td><td><button>Functional code</button></td><td>How the product works underneath</td><td>Logic, calculations, saving and loading</td></tr>
+<tr><td>4</td><td><button>Tools/scripts</button></td><td>What helps build the product but never ships</td><td>Generators, one-off scripts</td></tr>
+<tr><td>5</td><td><button>Dependencies</button></td><td>What the product relies on but doesn’t control</td><td>Packages, tax rates</td></tr>
+<tr><td>6</td><td><button>Tests</button></td><td>What the product gets checked against</td><td>Acceptance checks, benchmarks, old sample files</td></tr>
+<tr><td>7</td><td><button>Playbook</button></td><td>How humans and agents work in the project</td><td>Skills, instructions, permissions, guardrails, budgets, area owners</td></tr>
+<tr><td>8</td><td><button>Docs</button></td><td>Recorded information that doesn’t live elsewhere</td><td>Research, background, how-tos</td></tr>
+<tr><td>9</td><td><button>Decisions</button></td><td>What was chosen and why</td><td>Choices made, options rejected</td></tr>
+<tr><td>10</td><td><button>Specs</button></td><td>How each part of the product is meant to work, in enough detail to rebuild it</td><td>A feature’s behavior, architecture, file formats, rules every part follows</td></tr>
+<tr><td>11</td><td><button>Queue</button></td><td>Actionable content</td><td>Features, bugs, testable predictions</td></tr>
+<tr><td>12</td><td><button>Builds and releases</button></td><td>How the product gets built, and what’s in each version</td><td>Build setup, automated checks, version contents</td></tr>
+<tr><td>13</td><td><button>Audit</button></td><td>Risks and gaps that no single area can see</td><td>Security holes, areas that contradict each other, work nobody owns</td></tr>
+</tbody></table></section>
+<section><h2>Operations and usage</h2><p>This software factory framework is intended for building and maintaining software products. It does not cover those products’ deployment, service or other aspects of live operations. Your operations should send any relevant items to the factory’s Queue or Docs areas.</p></section>
+<section><h2>Processes</h2><p>Eleven processes, in four domains, can happen across the areas: Learn, Choose, Balance and Refine.</p>
+<div class="domain" style="--live:var(--Learn)"><p><b>Learn</b> processes produce findings and change nothing, including provenance.</p>
+<article class="process"><h3><button data-process="Observe">Observe</button></h3><p class="text">Establishes what is true.</p><ul><li>Does not care about what <em>should</em> be true (Search).</li><li>Human/agent provenance is irrelevant. Only the truth of the observation matters.</li></ul></article>
+<article class="process"><h3><button data-process="Search">Search</button></h3><p class="text">Establishes what <em>should</em> be true.</p><ul><li>Does not care about what <em>is</em> true (Observe).</li><li>Findings are ranked by provenance, then by area:<ol><li>Human-ratified decisions, the ultimate arbiter of what should be true</li><li>Other human-ratified artifacts</li><li>Unratified human</li><li>Unratified agent intent</li><li>Unratified agent code</li><li>Unratified outside source</li></ol></li><li>Within a rank, Docs and Queue come last.</li></ul><p class="suggested"><em>Suggested:</em> report conflicts, even when the ranking settles them.</p></article>
+<article class="process"><h3><button data-process="Ponder">Ponder</button></h3><p class="text">Establishes what <em>could</em> be true.</p><ul><li>Needs no recorded intent.</li><li>Its findings are speculation until Observed or Decided.</li></ul><p class="suggested"><em>Suggested:</em> direct its output, such as predict, compare or brainstorm.</p></article>
+<article class="process"><h3><button data-process="Prove">Prove</button></h3><p class="text">Establishes whether what is true matches what should be true, and why.</p><ul><li>Needs both an Observe and a Search.</li></ul><p class="suggested"><em>Suggested:</em> use a different agent from the one that did the work.</p><p class="suggested"><em>Suggested:</em> cut Prove out of routine process chains by Proving tests and components once and then reusing them.</p></article></div>
+<div class="domain" style="--live:var(--Choose)"><p><b>Choose</b> produces intent.</p>
+<article class="process"><h3><button data-process="Decide">Decide</button></h3><p class="text">Establishes what should be true from now on.</p><ul><li>Comes after a Search.</li><li>Must record its own provenance.</li><li>A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.</li></ul><p class="suggested"><em>Suggested:</em> bound each Decide by its area and context, including who can make it.</p></article></div>
+<div class="domain" style="--live:var(--Balance)"><p><b>Balance</b> processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.</p>
+<article class="process"><h3><button data-process="Add">Add</button></h3><p class="text">Creates new artifacts.</p><p class="suggested"><em>Suggested:</em> chain after Observe and Search, to find any existing artifact that already does it.</p></article>
+<article class="process"><h3><button data-process="Prune">Prune</button></h3><p class="text">Removes unneeded artifacts.</p><p class="suggested"><em>Suggested:</em> chain after Prove, to confirm it’s unneeded.</p><p class="suggested"><em>Suggested:</em> chain after a human Decide when removing human-made content.</p></article>
+<article class="process"><h3><button data-process="Deduplicate">Deduplicate</button></h3><p class="text">Merges redundant artifacts.</p></article>
+<article class="process"><h3><button data-process="Split">Split</button></h3><p class="text">Separates multipurpose artifacts into single-purpose artifacts.</p></article>
+<article class="process"><h3><button data-process="Replace">Replace</button></h3><p class="text">Swaps an artifact for a different one.</p><p class="suggested"><em>Suggested:</em> include in an automated chain with Observe and Search, to catch outdated or superseded artifacts.</p></article></div>
+<div class="domain" style="--live:var(--Refine)"><p><b>Refine</b> processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.</p>
+<article class="process"><h3><button data-process="Revise">Revise</button></h3><p class="text">Alters an artifact’s content, form or location.</p><div class="suggested-list"><em>Suggested:</em><ul><li>Set whether the result may change. If not, chain into Prove to confirm it didn’t.</li><li>Scope each Revise to one side: function (code, tests) or intent (specs, decisions).</li><li>If intent has levels, limit a Revise to its own level and below.</li><li>Limit its Search to the intent its scope needs. A function Revise needs its spec and any broader specs that govern it.</li><li>Add problems outside its scope to the Queue instead of revising them.</li><li>Chain after a human Decide when changing human-ratified content.</li></ul></div></article></div>
+</section>
+<section><h2>Child forms</h2><p>A child form is a process with a preset configuration.</p>
+<ul class="forms"><li style="--live:var(--Learn)"><button data-process="Predict">Predict:</button> a Ponder whose output is testable predictions</li>
+<li style="--live:var(--Learn)"><button data-process="Review">Review:</button> a Prove by someone other than whoever did the work</li>
+<li style="--live:var(--Choose)"><button data-process="Ratify">Ratify:</button> a human Decide that changes nothing but provenance</li>
+<li style="--live:var(--Choose)"><button data-process="Triage">Triage:</button> a Decide limited to the Queue</li>
+<li style="--live:var(--Balance)"><button data-process="Append">Append:</button> an Add with the existing content locked</li>
+<li style="--live:var(--Balance)"><button data-process="Fork">Fork:</button> an Add that starts as a copy of an existing artifact</li>
+<li style="--live:var(--Balance)"><button data-process="Upgrade">Upgrade:</button> a Replace with a newer version of the same artifact</li>
+<li style="--live:var(--Balance)"><button data-process="Revert">Revert:</button> a Replace with an earlier version of the same artifact</li>
+<li style="--live:var(--Refine)"><button data-process="Fix">Fix:</button> a Revise with the intent locked</li>
+<li style="--live:var(--Refine)"><button data-process="Reorganize">Reorganize:</button> a Revise with the result locked</li>
+<li style="--live:var(--Refine)"><button data-process="Move">Move:</button> a Revise where only the location changes</li></ul></section>
+<section><h2>The hard rule</h2><p class="rule">Artifacts carry provenance labels, and every process must define how it handles provenance.</p><p>An artifact is any item in an area. They carry provenance labels (agent, human, outside source - all 3 can be human-ratified or not).</p></section>
+<section><h2>Example process chains</h2><p>A process chain is a trigger and a sequence of processes, each with its areas and configuration.</p>
+<article class="chain"><header><h3>Dependencies agent</h3><button class="play">Play</button></header><p><b>Trigger:</b> schedule</p>
+<table class="steps"><thead><tr><th>Process</th><th>Areas</th><th>Config</th></tr></thead><tbody>
+<tr data-step="0-0" style="--live:var(--Learn)"><td><button>Observe</button></td><td>Dependencies, Functional code</td><td></td></tr>
+<tr data-step="0-1" style="--live:var(--Learn)"><td><button>Search</button></td><td>Decisions, Specs, Queue</td><td></td></tr>
+<tr data-step="0-2" style="--live:var(--Learn)"><td><button>Ponder</button></td><td>Dependencies</td><td>Compare alternatives, predict what breaks</td></tr>
+<tr data-step="0-3" style="--live:var(--Choose)"><td><button>Decide</button></td><td>Dependencies</td><td>Agent: minor versions, unused packages</td></tr>
+<tr data-step="0-4" style="--live:var(--Balance)"><td><button>Add, Revise</button></td><td>Queue</td><td>Anything needing a human Decide. Ends the chain for that item</td></tr>
+<tr data-step="0-5" style="--live:var(--Balance)"><td><button>Add, Prune, Deduplicate, Replace</button></td><td>Dependencies</td><td>Only what the agent Decided</td></tr>
+<tr data-step="0-6" style="--live:var(--Refine)"><td><button>Revise</button></td><td>Functional code</td><td>Function only, limited to what the change broke</td></tr>
+<tr data-step="0-7" style="--live:var(--Learn)"><td><button>Prove</button></td><td>Tests, Specs</td><td>Different agent</td></tr>
+</tbody></table><div><b>Upgrade branch</b><ul><li><b>Observe:</b> a newer version exists</li><li><b>Ponder:</b> its release notes, for anything that affects the project</li><li><b>Upgrade:</b> on a trial copy</li><li><b>Observe:</b> Proven tests still pass</li><li><b>Nothing new and all pass:</b> keep it, end of chain</li><li><b>Anything else:</b> back to the full chain, at Decide</li></ul></div></article>
+<article class="chain"><header><h3>Fix agent, using Decision Tree Engineering (DTE)</h3><button class="play">Play</button></header><p>DTE keeps decisions in rings, with A at the core. Each ring answers to the ones above it.</p><p><b>Trigger:</b> bug in the Queue. <b>Scope:</b> function side only. <b>Ring:</b> C</p>
+<table class="steps"><thead><tr><th>Process</th><th>Areas</th><th>Config</th></tr></thead><tbody>
+<tr data-step="1-0" style="--live:var(--Learn)"><td><button>Search</button></td><td>Queue, Decisions, Specs</td><td>Only the governing decision, its parents and its spec</td></tr>
+<tr data-step="1-1" style="--live:var(--Learn)"><td><button>Observe</button></td><td>Functional code, Tests</td><td>Reproduce the bug</td></tr>
+<tr data-step="1-2" style="--live:var(--Learn)"><td><button>Prove</button></td><td>Functional code, Specs</td><td>Must say which side is wrong</td></tr>
+<tr data-step="1-3" style="--live:var(--Balance)"><td><button>Add</button></td><td>Queue (DTE inbox)</td><td>If the intent is wrong or missing. Ends the chain</td></tr>
+<tr data-step="1-4" style="--live:var(--Choose)"><td><button>Decide</button></td><td>Functional code</td><td>How to fix it, within the governing decision</td></tr>
+<tr data-step="1-5" style="--live:var(--Balance)"><td><button>Add</button></td><td>Tests</td><td>The check that would have caught it</td></tr>
+<tr data-step="1-6" style="--live:var(--Refine)"><td><button>Revise</button></td><td>Functional code</td><td>Cites the decision it serves</td></tr>
+<tr data-step="1-7" style="--live:var(--Learn)"><td><button>Prove</button></td><td>Tests, Specs</td><td>Different agent, one ring deeper</td></tr>
+<tr data-step="1-8" style="--live:var(--Refine)"><td><button>Revise</button></td><td>Queue</td><td>Close the item</td></tr>
+</tbody></table></article>
+<article class="chain"><header><h3>Intent agent, using DTE</h3><button class="play">Play</button></header><p><b>Trigger:</b> DTE inbox item. <b>Scope:</b> intent side only. <b>Ring:</b> C</p>
+<table class="steps"><thead><tr><th>Process</th><th>Areas</th><th>Config</th></tr></thead><tbody>
+<tr data-step="2-0" style="--live:var(--Learn)"><td><button>Search</button></td><td>Decisions, Specs</td><td>Its parents, plus everything the change would affect</td></tr>
+<tr data-step="2-1" style="--live:var(--Choose)"><td><button>Decide</button></td><td>Decisions</td><td>Ring C or deeper. Anything above that, or human-ratified, needs a human</td></tr>
+<tr data-step="2-2" style="--live:var(--Balance)"><td><button>Add, Revise, Replace</button></td><td>Decisions, Specs</td><td>Records who decided</td></tr>
+<tr data-step="2-3" style="--live:var(--Balance)"><td><button>Add</button></td><td>Queue</td><td>The function work this creates</td></tr>
+</tbody></table></article>
+</section>
+</main>
+</div>
+<script type="application/json" id="framework">{"title":"Software Factory Logical Framework","intro":"A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.","areas":[{"name":"Pure Visuals","owns":"How the product looks: whatever a retheme throws out","example":"Color, type, spacing, icon and animation style"},{"name":"UX/User Flow","owns":"What people see, read and do in the product: whatever survives a retheme","example":"Screens, controls, labels, in-app help"},{"name":"Functional code","owns":"How the product works underneath","example":"Logic, calculations, saving and loading"},{"name":"Tools/scripts","owns":"What helps build the product but never ships","example":"Generators, one-off scripts"},{"name":"Dependencies","owns":"What the product relies on but doesn’t control","example":"Packages, tax rates"},{"name":"Tests","owns":"What the product gets checked against","example":"Acceptance checks, benchmarks, old sample files"},{"name":"Playbook","owns":"How humans and agents work in the project","example":"Skills, instructions, permissions, guardrails, budgets, area owners"},{"name":"Docs","owns":"Recorded information that doesn’t live elsewhere","example":"Research, background, how-tos"},{"name":"Decisions","owns":"What was chosen and why","example":"Choices made, options rejected"},{"name":"Specs","owns":"How each part of the product is meant to work, in enough detail to rebuild it","example":"A feature’s behavior, architecture, file formats, rules every part follows"},{"name":"Queue","owns":"Actionable content","example":"Features, bugs, testable predictions"},{"name":"Builds and releases","owns":"How the product gets built, and what’s in each version","example":"Build setup, automated checks, version contents"},{"name":"Audit","owns":"Risks and gaps that no single area can see","example":"Security holes, areas that contradict each other, work nobody owns"}],"operations":{"title":"Operations and usage","text":"This software factory framework is intended for building and maintaining software products. It does not cover those products’ deployment, service or other aspects of live operations. Your operations should send any relevant items to the factory’s Queue or Docs areas."},"processes":{"title":"Processes","text":"Eleven processes, in four domains, can happen across the areas: Learn, Choose, Balance and Refine.","domains":[{"name":"Learn","text":"processes produce findings and change nothing, including provenance.","processes":[{"name":"Observe","text":"Establishes what is true.","bounds":["Does not care about what *should* be true (Search).","Human/agent provenance is irrelevant. Only the truth of the observation matters."],"suggested":[]},{"name":"Search","text":"Establishes what *should* be true.","bounds":["Does not care about what *is* true (Observe).",{"text":"Findings are ranked by provenance, then by area:","ranks":["Human-ratified decisions, the ultimate arbiter of what should be true","Other human-ratified artifacts","Unratified human","Unratified agent intent","Unratified agent code","Unratified outside source"]},"Within a rank, Docs and Queue come last."],"suggested":["report conflicts, even when the ranking settles them."]},{"name":"Ponder","text":"Establishes what *could* be true.","bounds":["Needs no recorded intent.","Its findings are speculation until Observed or Decided."],"suggested":["direct its output, such as predict, compare or brainstorm."]},{"name":"Prove","text":"Establishes whether what is true matches what should be true, and why.","bounds":["Needs both an Observe and a Search."],"suggested":["use a different agent from the one that did the work.","cut Prove out of routine process chains by Proving tests and components once and then reusing them."]}]},{"name":"Choose","text":"produces intent.","processes":[{"name":"Decide","text":"Establishes what should be true from now on.","bounds":["Comes after a Search.","Must record its own provenance.","A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec."],"suggested":["bound each Decide by its area and context, including who can make it."]}]},{"name":"Balance","text":"processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.","processes":[{"name":"Add","text":"Creates new artifacts.","bounds":[],"suggested":["chain after Observe and Search, to find any existing artifact that already does it."]},{"name":"Prune","text":"Removes unneeded artifacts.","bounds":[],"suggested":["chain after Prove, to confirm it’s unneeded.","chain after a human Decide when removing human-made content."]},{"name":"Deduplicate","text":"Merges redundant artifacts.","bounds":[],"suggested":[]},{"name":"Split","text":"Separates multipurpose artifacts into single-purpose artifacts.","bounds":[],"suggested":[]},{"name":"Replace","text":"Swaps an artifact for a different one.","bounds":[],"suggested":["include in an automated chain with Observe and Search, to catch outdated or superseded artifacts."]}]},{"name":"Refine","text":"processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.","processes":[{"name":"Revise","text":"Alters an artifact’s content, form or location.","bounds":[],"suggested":["Set whether the result may change. If not, chain into Prove to confirm it didn’t.","Scope each Revise to one side: function (code, tests) or intent (specs, decisions).","If intent has levels, limit a Revise to its own level and below.","Limit its Search to the intent its scope needs. A function Revise needs its spec and any broader specs that govern it.","Add problems outside its scope to the Queue instead of revising them.","Chain after a human Decide when changing human-ratified content."]}]}]},"childForms":{"title":"Child forms","text":"A child form is a process with a preset configuration.","forms":[{"name":"Predict","parent":"Ponder","text":"a Ponder whose output is testable predictions"},{"name":"Review","parent":"Prove","text":"a Prove by someone other than whoever did the work"},{"name":"Ratify","parent":"Decide","text":"a human Decide that changes nothing but provenance"},{"name":"Triage","parent":"Decide","text":"a Decide limited to the Queue"},{"name":"Append","parent":"Add","text":"an Add with the existing content locked"},{"name":"Fork","parent":"Add","text":"an Add that starts as a copy of an existing artifact"},{"name":"Upgrade","parent":"Replace","text":"a Replace with a newer version of the same artifact"},{"name":"Revert","parent":"Replace","text":"a Replace with an earlier version of the same artifact"},{"name":"Fix","parent":"Revise","text":"a Revise with the intent locked"},{"name":"Reorganize","parent":"Revise","text":"a Revise with the result locked"},{"name":"Move","parent":"Revise","text":"a Revise where only the location changes"}]},"rule":{"title":"The hard rule","rule":"Artifacts carry provenance labels, and every process must define how it handles provenance.","text":"An artifact is any item in an area. They carry provenance labels (agent, human, outside source - all 3 can be human-ratified or not)."},"chains":{"title":"Example process chains","text":"A process chain is a trigger and a sequence of processes, each with its areas and configuration.","chains":[{"name":"Dependencies agent","facts":[["Trigger","schedule"]],"steps":[["Observe","Dependencies, Functional code",""],["Search","Decisions, Specs, Queue",""],["Ponder","Dependencies","Compare alternatives, predict what breaks"],["Decide","Dependencies","Agent: minor versions, unused packages"],["Add, Revise","Queue","Anything needing a human Decide. Ends the chain for that item"],["Add, Prune, Deduplicate, Replace","Dependencies","Only what the agent Decided"],["Revise","Functional code","Function only, limited to what the change broke"],["Prove","Tests, Specs","Different agent"]],"branch":{"name":"Upgrade branch","steps":[["Observe","a newer version exists"],["Ponder","its release notes, for anything that affects the project"],["Upgrade","on a trial copy"],["Observe","Proven tests still pass"],["Nothing new and all pass","keep it, end of chain"],["Anything else","back to the full chain, at Decide"]]}},{"name":"Fix agent, using Decision Tree Engineering (DTE)","text":"DTE keeps decisions in rings, with A at the core. Each ring answers to the ones above it.","facts":[["Trigger","bug in the Queue"],["Scope","function side only"],["Ring","C"]],"steps":[["Search","Queue, Decisions, Specs","Only the governing decision, its parents and its spec"],["Observe","Functional code, Tests","Reproduce the bug"],["Prove","Functional code, Specs","Must say which side is wrong"],["Add","Queue (DTE inbox)","If the intent is wrong or missing. Ends the chain"],["Decide","Functional code","How to fix it, within the governing decision"],["Add","Tests","The check that would have caught it"],["Revise","Functional code","Cites the decision it serves"],["Prove","Tests, Specs","Different agent, one ring deeper"],["Revise","Queue","Close the item"]]},{"name":"Intent agent, using DTE","facts":[["Trigger","DTE inbox item"],["Scope","intent side only"],["Ring","C"]],"steps":[["Search","Decisions, Specs","Its parents, plus everything the change would affect"],["Decide","Decisions","Ring C or deeper. Anything above that, or human-ratified, needs a human"],["Add, Revise, Replace","Decisions, Specs","Records who decided"],["Add","Queue","The function work this creates"]]}]}}</script>
+<script type="module">
+const F = JSON.parse(document.getElementById("framework").textContent);
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const stage = $(".stage"), hole = $(".hole"), agent = $(".agent"), idle = hole.innerHTML;
+const groups = $$(".area"), rows = $$(".areas tbody tr");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const track = +stage.dataset.track, N = F.areas.length;
+const defs = {};
+for (const d of F.processes.domains) for (const p of d.processes) defs[p.name] = { domain: d.name, text: p.text };
+for (const f of F.childForms.forms) defs[f.name] = { domain: defs[f.parent].domain, text: f.text };
+
+const plain = (s) => s.replace(/\*/g, "");
+const areasIn = (s) => s.split(", ").map((a) => F.areas.findIndex((x) => x.name === a.replace(/ \(.*\)$/, "")));
+let position = 0, walk = 0, playing = null, pinned = null;
+
+function light(areas, domain, title, text) {
+  stage.classList.toggle("busy", areas.length < N && areas.length > 0);
+  stage.style.setProperty("--live", domain ? `var(--${domain})` : "var(--ink)");
+  groups.forEach((g, i) => g.classList.toggle("on", areas.includes(i)));
+  rows.forEach((r, i) => r.classList.toggle("on", areas.length < N && areas.includes(i)));
+  hole.replaceChildren();
+  if (!title) return void (hole.innerHTML = idle);
+  const b = document.createElement("b"), p = document.createElement("p");
+  b.textContent = title; p.textContent = text; hole.append(b, p);
+}
+const reset = () => { cancelAnimationFrame(walk); stage.classList.remove("walking"); $$(".steps tr.on").forEach((r) => r.classList.remove("on")); pinned ? pinned() : light([]); };
+const showArea = (i) => light([i], null, F.areas[i].name, F.areas[i].owns);
+const showProcess = (name) => light(F.areas.map((_, i) => i), defs[name].domain, name, plain(defs[name].text));
+
+function place(deg) { const a = ((deg - 90) * Math.PI) / 180; agent.setAttribute("cx", track * Math.cos(a)); agent.setAttribute("cy", track * Math.sin(a)); }
+function go(stops) {
+  cancelAnimationFrame(walk);
+  stage.classList.add("walking");
+  const next = () => {
+    if (!stops.length) return;
+    const to = (stops.shift() * 360) / N, from = position, by = ((to - from + 540) % 360) - 180, t0 = performance.now(), ms = still.matches ? 0 : 260 + Math.abs(by) * 3;
+    const frame = (t) => {
+      const k = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1, e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      place((position = from + by * e));
+      if (k < 1) walk = requestAnimationFrame(frame); else { position = (to + 360) % 360; next(); }
+    };
+    walk = requestAnimationFrame(frame);
+  };
+  next();
+}
+function step(c, s) {
+  const [process, areas, config] = F.chains.chains[c].steps[s], first = process.split(", ")[0];
+  $$(".steps tr.on").forEach((r) => r.classList.remove("on"));
+  $(`tr[data-step="${c}-${s}"]`).classList.add("on");
+  light(areasIn(areas), defs[first].domain, process, config || plain(defs[first].text));
+  go(areasIn(areas));
+}
+function stop() { if (!playing) return; clearTimeout(playing.timer); playing.button.textContent = "Play"; playing = null; }
+function play(button, c) {
+  const again = playing?.button === button; stop(); if (again) return;
+  pinned = null; playing = { button }; button.textContent = "Stop";
+  const tick = (s) => {
+    if (s === F.chains.chains[c].steps.length) { stop(); return reset(); }
+    step(c, s); playing.timer = setTimeout(tick, 3200, s + 1);
+  };
+  tick(0);
+}
+function pin(show) { stop(); reset(); pinned = show; show(); }
+
+const preview = (el, show) => { el.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && !playing && show()); el.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !playing && reset()); };
+groups.forEach((g, i) => {
+  const show = () => showArea(i); preview(g, show);
+  g.addEventListener("click", () => pin(show));
+  g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pin(show); } });
+});
+rows.forEach((r, i) => { const show = () => showArea(i); preview(r, show); $("button", r).addEventListener("click", () => pin(show)); });
+$$("[data-process]").forEach((b) => { const show = () => showProcess(b.dataset.process); preview(b, show); b.addEventListener("click", () => pin(show)); });
+$$("[data-step] button").forEach((b) => { const [c, s] = b.closest("tr").dataset.step.split("-").map(Number); b.addEventListener("click", () => pin(() => step(c, s))); });
+$$(".play").forEach((b, c) => b.addEventListener("click", () => play(b, c)));
+addEventListener("keydown", (e) => { if (e.key === "Escape") { stop(); pinned = null; reset(); } });
+</script>
+</body>
+</html>
