@@ -1,20 +1,29 @@
 // Draws the toroid: one winding per area around a powdered-iron core, seen from above.
-const R = 330, r = 196, TURNS = 6;
+const R = 330, r = 196, TURNS = 6, FULL = 10;
+export const TRACK = (R + r) / 2;
 const rad = (d) => ((d - 90) * Math.PI) / 180;
 const at = (radius, deg) => [radius * Math.cos(rad(deg)), radius * Math.sin(rad(deg))].map((n) => +n.toFixed(1));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 export const angleOf = (i, n) => (i * 360) / n;
 
-export function ring(areas, { interactive = true } = {}) {
-  const n = areas.length, span = 360 / n, pitch = span / (TURNS + 1.1);
+/** The winding of area `i` of `n`, as a path of `count` turns. */
+export function winding(i, n, count = TURNS) {
+  const pitch = 360 / n / (Math.max(TURNS, count) + 1.1);
+  return Array.from({ length: count }, (_, t) => {
+    const d = angleOf(i, n) + (t - (count - 1) / 2) * pitch;
+    const [x1, y1] = at(r - 7, d - pitch * 0.32), [x2, y2] = at(R + 7, d + pitch * 0.32);
+    return `M${x1} ${y1}L${x2} ${y2}`;
+  }).join("");
+}
+/** Turns for an area holding `count` artifacts: none for none, then one more each time the count doubles. */
+export const turnsFor = (count) => (count ? Math.min(FULL, 1 + Math.round(Math.log2(count))) : 0);
+
+export function ring(areas, { interactive = true, counts } = {}) {
+  const n = areas.length, span = 360 / n;
   const windings = areas.map((a, i) => {
     const mid = angleOf(i, n);
-    const turns = Array.from({ length: TURNS }, (_, t) => {
-      const d = mid + (t - (TURNS - 1) / 2) * pitch;
-      const [x1, y1] = at(r - 7, d - pitch * 0.32), [x2, y2] = at(R + 7, d + pitch * 0.32);
-      return `M${x1} ${y1}L${x2} ${y2}`;
-    }).join("");
+    const turns = winding(i, n, counts ? turnsFor(counts[i]) : TURNS);
     const [lx, ly] = at(R + 34, mid);
     const side = Math.sin(rad(mid + 90));
     const anchor = Math.abs(side) < 0.12 ? "middle" : side > 0 ? "start" : "end";
@@ -33,4 +42,3 @@ export function ring(areas, { interactive = true } = {}) {
 ${windings}
 ${interactive ? `<circle class="agent" r="15" cx="0" cy="${-mid}"/>` : ""}</svg>`;
 }
-export const TRACK = (R + r) / 2;

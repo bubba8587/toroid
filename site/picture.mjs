@@ -1,0 +1,2 @@
+// The styles a drawing carries when it stands alone as an SVG file.
+export const STYLE = `<style>circle{fill:none}.shadow{stroke:#0002}.core{stroke:#f2c01d}.core-edge{stroke:#d39f06;stroke-width:10;opacity:.55}.hit{fill:none}.wire{fill:none;stroke-linecap:round}.base{stroke:#6e3413;stroke-width:14}.body{stroke:#b8622c;stroke-width:10}.shine{stroke:#f0b58b;stroke-width:2.5}.label{fill:#15211e;font:600 25px system-ui,sans-serif}@media(prefers-color-scheme:dark){.label{fill:#e4ebe8}}</style>`;

@@ -49,6 +49,17 @@ section { display: grid; gap: 1.25rem; min-width: 0; }
 .hole { position: absolute; left: 50%; top: 50%; width: 27%; translate: -50% -50%; text-align: center; font-size: clamp(.66rem, 2cqi, 1rem); line-height: 1.3; pointer-events: none; }
 .hole p { max-width: none; } .hole b { display: block; font-size: 1.75em; line-height: 1.05; font-stretch: 78%; font-weight: 800; color: var(--live); margin-bottom: .3em; overflow-wrap: anywhere; }
 
+.hole button { pointer-events: auto; font-weight: 700; padding: .25em 1em; border-radius: 99px; background: var(--ink); color: var(--paper); margin-top: .5em; }
+.board { display: grid; gap: .55em; } .board p { --live: var(--soft); } .board p b { font-size: 1.05em; font-weight: 700; font-stretch: 88%; color: var(--ink); margin: 0; } .board span { color: var(--live); font-weight: 700; display: block; min-height: 1.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.walker circle { fill: var(--paper) !important; stroke: var(--live); stroke-width: 7; } .walker text { fill: var(--ink); font: 800 25px Archivo, sans-serif; } .walker { transition: opacity .3s; pointer-events: none; } .walker.off { opacity: .35; }
+
+/* a project's files */
+.map form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; } .map form label:first-child { flex: 1 1 14rem; display: grid; gap: .25rem; font-weight: 600; font-size: .9rem; color: var(--soft); }
+.map .verb { padding: .5rem 1.2rem; } .folder { cursor: pointer; position: relative; } .folder input { position: absolute; inset: 0; opacity: 0; padding: 0; cursor: pointer; } .folder:focus-within { outline: 3px solid var(--Balance); outline-offset: 3px; }
+.said { font-weight: 700; } .said:empty { display: none; }
+.found details { border-bottom: 1px solid var(--line); } .found summary { display: flex; justify-content: space-between; padding: .5rem 0; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; } .found summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.found .bare summary { color: var(--soft); font-weight: 400; } .found ul { font-size: .92rem; color: var(--soft); padding-bottom: .8rem; overflow-wrap: anywhere; max-height: 40vh; overflow-y: auto; }
+
 /* tables */
 .areas, .steps { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.4; }
 th { font-weight: 600; color: var(--soft); font-size: .9rem; text-align: left; }
@@ -77,8 +88,8 @@ td:last-child, th:last-child { padding-right: 0; }
 .chain header { display: flex; gap: 1rem; justify-content: space-between; align-items: start; }
 .play { flex: none; background: var(--ink); color: var(--paper); font-weight: 700; padding: .45rem 1.1rem; border-radius: 99px; min-width: 5.2rem; text-align: center; }
 .verbs { display: flex; flex-wrap: wrap; gap: .5rem; }
-.fork, .copy, .verb, .add { font-weight: 700; padding: .45rem 1.1rem; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--line); text-align: center; }
-:is(.fork, .copy, .verb, .add):hover:enabled { box-shadow: inset 0 0 0 2px var(--ink); } .verb:disabled { opacity: .4; cursor: default; }
+.fork, .copy, .as-agent, .verb, .add { font-weight: 700; padding: .45rem 1.1rem; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--line); text-align: center; }
+.folder:hover, :is(.fork, .copy, .as-agent, .verb, .add):hover:enabled { box-shadow: inset 0 0 0 2px var(--ink); } .verb:disabled { opacity: .4; cursor: default; }
 .verb { padding: .3rem .9rem; }
 .maker { display: grid; gap: 1.25rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 6px solid var(--copper); scroll-margin-top: 2rem; }
 .maker header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
@@ -99,6 +110,7 @@ input { font: inherit; font-size: 1rem; color: var(--ink); background: light-dar
   .layout { grid-template-columns: minmax(0, 1fr); }
   .bench { height: auto; padding: .4rem 0 .5rem; background: var(--paper); z-index: 2; border-bottom: 1px solid var(--line); }
   .stage { width: min(100%, 52vh); }
+  .board { gap: .3em; } .board p b { font-size: .95em; font-stretch: 72%; } .hole { width: 25%; }
   .label { font-size: 34px; } .hole { font-size: clamp(.5rem, 2.5cqi, .8rem); }
   .doc { padding-top: 2.5rem; gap: 4.5rem; } .doc :is(section, .chain, .process, .maker) { scroll-margin-top: 45vh; }
   .areas thead { display: none; } .areas tr { display: grid; grid-template-columns: 2rem 1fr; padding: .8rem 0; border-bottom: 1px solid var(--line); } .areas td { border: 0; padding: 0; } .areas td:nth-child(n+3) { grid-column: 2; }

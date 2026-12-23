@@ -58,6 +58,17 @@ section { display: grid; gap: 1.25rem; min-width: 0; }
 .hole { position: absolute; left: 50%; top: 50%; width: 27%; translate: -50% -50%; text-align: center; font-size: clamp(.66rem, 2cqi, 1rem); line-height: 1.3; pointer-events: none; }
 .hole p { max-width: none; } .hole b { display: block; font-size: 1.75em; line-height: 1.05; font-stretch: 78%; font-weight: 800; color: var(--live); margin-bottom: .3em; overflow-wrap: anywhere; }
 
+.hole button { pointer-events: auto; font-weight: 700; padding: .25em 1em; border-radius: 99px; background: var(--ink); color: var(--paper); margin-top: .5em; }
+.board { display: grid; gap: .55em; } .board p { --live: var(--soft); } .board p b { font-size: 1.05em; font-weight: 700; font-stretch: 88%; color: var(--ink); margin: 0; } .board span { color: var(--live); font-weight: 700; display: block; min-height: 1.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.walker circle { fill: var(--paper) !important; stroke: var(--live); stroke-width: 7; } .walker text { fill: var(--ink); font: 800 25px Archivo, sans-serif; } .walker { transition: opacity .3s; pointer-events: none; } .walker.off { opacity: .35; }
+
+/* a project's files */
+.map form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; } .map form label:first-child { flex: 1 1 14rem; display: grid; gap: .25rem; font-weight: 600; font-size: .9rem; color: var(--soft); }
+.map .verb { padding: .5rem 1.2rem; } .folder { cursor: pointer; position: relative; } .folder input { position: absolute; inset: 0; opacity: 0; padding: 0; cursor: pointer; } .folder:focus-within { outline: 3px solid var(--Balance); outline-offset: 3px; }
+.said { font-weight: 700; } .said:empty { display: none; }
+.found details { border-bottom: 1px solid var(--line); } .found summary { display: flex; justify-content: space-between; padding: .5rem 0; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; } .found summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.found .bare summary { color: var(--soft); font-weight: 400; } .found ul { font-size: .92rem; color: var(--soft); padding-bottom: .8rem; overflow-wrap: anywhere; max-height: 40vh; overflow-y: auto; }
+
 /* tables */
 .areas, .steps { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.4; }
 th { font-weight: 600; color: var(--soft); font-size: .9rem; text-align: left; }
@@ -86,8 +97,8 @@ td:last-child, th:last-child { padding-right: 0; }
 .chain header { display: flex; gap: 1rem; justify-content: space-between; align-items: start; }
 .play { flex: none; background: var(--ink); color: var(--paper); font-weight: 700; padding: .45rem 1.1rem; border-radius: 99px; min-width: 5.2rem; text-align: center; }
 .verbs { display: flex; flex-wrap: wrap; gap: .5rem; }
-.fork, .copy, .verb, .add { font-weight: 700; padding: .45rem 1.1rem; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--line); text-align: center; }
-:is(.fork, .copy, .verb, .add):hover:enabled { box-shadow: inset 0 0 0 2px var(--ink); } .verb:disabled { opacity: .4; cursor: default; }
+.fork, .copy, .as-agent, .verb, .add { font-weight: 700; padding: .45rem 1.1rem; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--line); text-align: center; }
+.folder:hover, :is(.fork, .copy, .as-agent, .verb, .add):hover:enabled { box-shadow: inset 0 0 0 2px var(--ink); } .verb:disabled { opacity: .4; cursor: default; }
 .verb { padding: .3rem .9rem; }
 .maker { display: grid; gap: 1.25rem; margin-top: 3rem; padding-top: 1.75rem; border-top: 6px solid var(--copper); scroll-margin-top: 2rem; }
 .maker header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
@@ -108,6 +119,7 @@ input { font: inherit; font-size: 1rem; color: var(--ink); background: light-dar
   .layout { grid-template-columns: minmax(0, 1fr); }
   .bench { height: auto; padding: .4rem 0 .5rem; background: var(--paper); z-index: 2; border-bottom: 1px solid var(--line); }
   .stage { width: min(100%, 52vh); }
+  .board { gap: .3em; } .board p b { font-size: .95em; font-stretch: 72%; } .hole { width: 25%; }
   .label { font-size: 34px; } .hole { font-size: clamp(.5rem, 2.5cqi, .8rem); }
   .doc { padding-top: 2.5rem; gap: 4.5rem; } .doc :is(section, .chain, .process, .maker) { scroll-margin-top: 45vh; }
   .areas thead { display: none; } .areas tr { display: grid; grid-template-columns: 2rem 1fr; padding: .8rem 0; border-bottom: 1px solid var(--line); } .areas td { border: 0; padding: 0; } .areas td:nth-child(n+3) { grid-column: 2; }
@@ -138,7 +150,7 @@ input { font: inherit; font-size: 1rem; color: var(--ink); background: light-dar
 <g class="area" data-area="11" tabindex="0" role="button" aria-label="Builds and releases"><path class="hit" d="M-172,-65.2L-321.6,-122A344 344 0 0 1 -228.1,-257.5L-122,-137.7A184 184 0 0 0 -172,-65.2Z"/><path class="wire base" d="M-173.2 -75.7L-302.6 -148.3M-167.6 -87.3L-291.8 -168.6M-161.3 -98.5L-279.7 -188M-154.2 -109.3L-266.2 -206.6M-146.4 -119.5L-251.6 -224.2M-138 -129.2L-235.7 -240.8"/><path class="wire body" d="M-173.2 -75.7L-302.6 -148.3M-167.6 -87.3L-291.8 -168.6M-161.3 -98.5L-279.7 -188M-154.2 -109.3L-266.2 -206.6M-146.4 -119.5L-251.6 -224.2M-138 -129.2L-235.7 -240.8"/><path class="wire shine" d="M-173.2 -75.7L-302.6 -148.3M-167.6 -87.3L-291.8 -168.6M-161.3 -98.5L-279.7 -188M-154.2 -109.3L-266.2 -206.6M-146.4 -119.5L-251.6 -224.2M-138 -129.2L-235.7 -240.8"/><text class="label" x="-299.6" y="-206.8" text-anchor="end">Builds and releases</text></g>
 <g class="area" data-area="12" tabindex="0" role="button" aria-label="Audit"><path class="hit" d="M-122,-137.7L-228.1,-257.5A344 344 0 0 1 -82.3,-334L-44,-178.7A184 184 0 0 0 -122,-137.7Z"/><path class="wire base" d="M-118.1 -147.5L-199 -272M-107.8 -155.2L-180.1 -284.9M-97 -162.2L-160.3 -296.5M-85.8 -168.4L-139.7 -306.7M-74.1 -173.9L-118.5 -315.5M-62.1 -178.5L-96.8 -322.8"/><path class="wire body" d="M-118.1 -147.5L-199 -272M-107.8 -155.2L-180.1 -284.9M-97 -162.2L-160.3 -296.5M-85.8 -168.4L-139.7 -306.7M-74.1 -173.9L-118.5 -315.5M-62.1 -178.5L-96.8 -322.8"/><path class="wire shine" d="M-118.1 -147.5L-199 -272M-107.8 -155.2L-180.1 -284.9M-97 -162.2L-160.3 -296.5M-85.8 -168.4L-139.7 -306.7M-74.1 -173.9L-118.5 -315.5M-62.1 -178.5L-96.8 -322.8"/><text class="label" x="-169.2" y="-322.3" text-anchor="end">Audit</text></g>
 <circle class="agent" r="15" cx="0" cy="-263"/></svg>
-<div class="hole" aria-live="polite"><b>Toroid</b></div>
+<div class="hole" aria-live="polite"><b>Toroid</b><button class="run">Play</button></div>
 </div></aside>
 <main class="doc">
 <section><h1>Software Factory Logical Framework</h1><p class="lead">A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.</p>
@@ -157,6 +169,9 @@ input { font: inherit; font-size: 1rem; color: var(--ink); background: light-dar
 <tr><td>12</td><td><button>Builds and releases</button></td><td>How the product gets built, and what’s in each version</td><td>Build setup, automated checks, version contents</td></tr>
 <tr><td>13</td><td><button>Audit</button></td><td>Risks and gaps that no single area can see</td><td>Security holes, areas that contradict each other, work nobody owns</td></tr>
 </tbody></table></section>
+<section class="map"><h2>An artifact is any item in an area.</h2>
+<form><label>GitHub <input name="repo" placeholder="owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="verb">Map</button><label class="verb folder">Folder<input type="file" webkitdirectory multiple></label></form>
+<p class="said" role="status"></p><div class="found"></div></section>
 <section><h2>Operations and usage</h2><p>This software factory framework is intended for building and maintaining software products. It does not cover those products’ deployment, service or other aspects of live operations. Your operations should send any relevant items to the factory’s Queue or Docs areas.</p></section>
 <section><h2>Processes</h2><p>Eleven processes, in four domains, can happen across the areas: Learn, Choose, Balance and Refine.</p>
 <div class="domain" style="--live:var(--Learn)"><p><b>Learn</b> processes produce findings and change nothing, including provenance.</p>
@@ -219,7 +234,7 @@ input { font: inherit; font-size: 1rem; color: var(--ink); background: light-dar
 <tr data-step="2-2" style="--live:var(--Balance)"><td><button>Add, Revise, Replace</button></td><td>Decisions, Specs</td><td>Records who decided</td></tr>
 <tr data-step="2-3" style="--live:var(--Balance)"><td><button>Add</button></td><td>Queue</td><td>The function work this creates</td></tr>
 </tbody></table></article>
-<article class="maker"><header><h3>Process chain</h3><span class="verbs"><button class="copy">Copy</button><button class="play">Play</button></span></header>
+<article class="maker"><header><h3>Process chain</h3><span class="verbs"><button class="copy">Copy</button><button class="as-agent">Agent</button><button class="play">Play</button></span></header>
 <div class="facts"><label>Name <input name="chain" autocomplete="off"></label><label>Trigger <input name="trigger" autocomplete="off"></label></div>
 <ol></ol><button class="add">Add</button></article>
 </section>
@@ -244,21 +259,135 @@ function chainMarkdown(c) {
   return [`### ${c.name}`, ...(c.text ? ["", c.text] : []), "", c.facts.map(([k, v]) => `**${k}:** ${v}`).join(". "), "", "| Process | Areas | Config |", "|---|---|---|", ...c.steps.map((s) => `| ${s.map((x) => x.replace(/\|/g, "\\|")).join(" | ")} |`)].join("\n");
 }
 
+// Draws the toroid: one winding per area around a powdered-iron core, seen from above.
+const R = 330, r = 196, TURNS = 6, FULL = 10;
+const TRACK = (R + r) / 2;
+const rad = (d) => ((d - 90) * Math.PI) / 180;
+const at = (radius, deg) => [radius * Math.cos(rad(deg)), radius * Math.sin(rad(deg))].map((n) => +n.toFixed(1));
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+const angleOf = (i, n) => (i * 360) / n;
+
+/** The winding of area `i` of `n`, as a path of `count` turns. */
+function winding(i, n, count = TURNS) {
+  const pitch = 360 / n / (Math.max(TURNS, count) + 1.1);
+  return Array.from({ length: count }, (_, t) => {
+    const d = angleOf(i, n) + (t - (count - 1) / 2) * pitch;
+    const [x1, y1] = at(r - 7, d - pitch * 0.32), [x2, y2] = at(R + 7, d + pitch * 0.32);
+    return `M${x1} ${y1}L${x2} ${y2}`;
+  }).join("");
+}
+/** Turns for an area holding `count` artifacts: none for none, then one more each time the count doubles. */
+const turnsFor = (count) => (count ? Math.min(FULL, 1 + Math.round(Math.log2(count))) : 0);
+
+function ring(areas, { interactive = true, counts } = {}) {
+  const n = areas.length, span = 360 / n;
+  const windings = areas.map((a, i) => {
+    const mid = angleOf(i, n);
+    const turns = winding(i, n, counts ? turnsFor(counts[i]) : TURNS);
+    const [lx, ly] = at(R + 34, mid);
+    const side = Math.sin(rad(mid + 90));
+    const anchor = Math.abs(side) < 0.12 ? "middle" : side > 0 ? "start" : "end";
+    const dy = ly > 200 ? 16 : ly < -200 ? 0 : 9;
+    const hit = [at(r - 12, mid - span / 2), at(R + 14, mid - span / 2), at(R + 14, mid + span / 2), at(r - 12, mid + span / 2)];
+    const attrs = interactive ? ` data-area="${i}" tabindex="0" role="button" aria-label="${esc(a.name)}"` : "";
+    return `<g class="area"${attrs}><path class="hit" d="M${hit[0]}L${hit[1]}A${R + 14} ${R + 14} 0 0 1 ${hit[2]}L${hit[3]}A${r - 12} ${r - 12} 0 0 0 ${hit[0]}Z"/>` +
+      `<path class="wire base" d="${turns}"/><path class="wire body" d="${turns}"/><path class="wire shine" d="${turns}"/>` +
+      `<text class="label" x="${lx}" y="${ly + dy}" text-anchor="${anchor}">${esc(a.name)}</text></g>`;
+  }).join("\n");
+  const mid = (R + r) / 2, w = R - r;
+  return `<svg class="ring" viewBox="-600 -425 1200 850" xmlns="http://www.w3.org/2000/svg"${interactive ? ' role="group" aria-label="13 areas"' : ""}>
+<circle class="shadow" r="${mid}" cy="14" stroke-width="${w + 10}"/>
+<circle class="core" r="${mid}" stroke-width="${w}"/>
+<circle class="core-edge" r="${R - 5}"/><circle class="core-edge" r="${r + 5}"/>
+${windings}
+${interactive ? `<circle class="agent" r="15" cx="0" cy="${-mid}"/>` : ""}</svg>`;
+}
+
+// Which area a file belongs to, read from its path. The first pattern that fits wins, and a project's
+// own toroid.json ({ "Docs": ["notes/**"] }) is read before any of these.
+const SKIP = /(^|\/)(\.git|node_modules|target|dist|out|coverage|\.next|\.venv|venv|__pycache__|\.DS_Store)(\/|$)/;
+const GUESS = [
+  ["Playbook", /(^|\/)agents\/[^/]+\.md$|(^|\/)(\.claude|\.cursor|\.codex|\.gemini|skills|playbooks?|\.husky)\/|(^|\/)(CLAUDE|AGENTS|GEMINI|CONTRIBUTING|CODE_OF_CONDUCT|GOVERNANCE)(\.\w+)?$|(^|\/)(CODEOWNERS|\.cursorrules|copilot-instructions\.md)$/i],
+  ["Decisions", /(^|\/)(decisions?|adrs?|decision-records?)\//i],
+  ["Tests", /(^|\/)(tests?|__tests__|__mocks__|e2e|fixtures|testdata|bench(es|marks?)?|cypress|playwright)\/|[._-](test|spec|bench)\.\w+$|_test\.\w+$|(^|\/)test_[^/]+\.py$|(^|\/)(vitest|jest|playwright|cypress)\.config/i],
+  ["Audit", /(^|\/)(audits?|security)\/|(^|\/)SECURITY(\.\w+)?$/i],
+  ["Queue", /(^|\/)(backlog|queue|todos?|roadmap|issues?)\/|(^|\/)(TODO|BACKLOG|ROADMAP|DEFERRALS|KNOWN_ISSUES)(\.\w+)?$|(^|\/)\.github\/ISSUE_TEMPLATE|[-_](plan|roadmap|backlog)\.md$/i],
+  ["Specs", /(^|\/)(specs?|specifications?|rfcs?|schemas?|architecture)\/|(^|\/)(SPEC|DESIGN|ARCHITECTURE)(\.\w+)?$|(openapi|swagger)[^/]*\.(ya?ml|json)$|\.(proto|graphql|schema\.json)$/i],
+  ["Dependencies", /(^|\/)(vendor|third[-_]party|deps)\/|(^|\/)(package(-lock)?\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-(lock|workspace)\.yaml|bun\.lockb?|Cargo\.(toml|lock)|go\.(mod|sum)|requirements[^/]*\.txt|pyproject\.toml|poetry\.lock|uv\.lock|Pipfile(\.lock)?|Gemfile(\.lock)?|composer\.(json|lock)|pom\.xml|build\.gradle(\.kts)?|renovate\.json|\.npmrc)$|(^|\/)\.github\/dependabot/i],
+  ["Builds and releases", /(^|\/)(\.github|\.gitlab|\.circleci|release-notes?|changelogs?)\/|(^|\/)(CHANGELOG|CHANGES|RELEASES?|NEWS)(\.\w+)?$|release-notes[^/]*$|(^|\/)(Dockerfile[^/]*|docker-compose[^/]*|Makefile|CMakeLists\.txt|Jenkinsfile|vercel\.json|netlify\.toml|\.gitlab-ci\.yml|build\.(rs|mjs|js|ts|sh)|rust-toolchain[^/]*|tsconfig[^/]*\.json|\.nvmrc)$|(^|\/)(vite|webpack|rollup|esbuild|babel|next|turbo|tsup)\.(config\.\w+|json)$/i],
+  ["Tools/scripts", /(^|\/)(scripts?|tools?|bin|hack|devtools|generators?)\//i],
+  ["Pure Visuals", /(^|\/)(styles?|themes?|icons?|fonts?|images?|img)\/|\.(css|scss|sass|less|styl|svg|png|jpe?g|gif|webp|ico|avif|woff2?|ttf|otf)$/i],
+  ["UX/User Flow", /(^|\/)(components?|pages|screens|views|layouts?|locales?|i18n|templates?|public)\/|\.(tsx|jsx|vue|svelte|astro|html?|xib|storyboard|strings)$/i],
+  ["Docs", /(^|\/)docs?\/|\.(md|mdx|rst|adoc|txt|pdf)$|(^|\/)(README|LICENSE|LICENCE|NOTICE|AUTHORS)[^/]*$/i],
+  ["Functional code", /\.(m?[jt]s|c[jt]s|rs|py|go|rb|java|kts?|swift|c|cc|cpp|cxx|h|hpp|cs|php|scala|clj|cljs|ex|exs|erl|hs|ml|lua|dart|jl|r|sql|wasm|zig|nim|sol|m|mm|sh)$/i],
+];
+const glob = (g) => new RegExp("^" + g.replace(/[.+^${}()|[\]\\?]/g, "\\$&").replace(/\*\*\/?|\*/g, (m) => (m === "*" ? "[^/]*" : ".*")) + "$");
+
+/** Sorts `paths` into the areas: `{ areas: [[path…]…], rest: [path…] }`. */
+function mapPaths(F, paths, own = {}) {
+  const names = F.areas.map((a) => a.name);
+  const mineFirst = Object.entries(own).filter(([name, globs]) => names.includes(name) && Array.isArray(globs)).flatMap(([name, globs]) => globs.map((g) => [name, glob(String(g))]));
+  const out = { areas: names.map(() => []), rest: [] };
+  for (const p of [...paths].sort()) {
+    if (SKIP.test(p)) continue;
+    const hit = [...mineFirst, ...GUESS].find(([, re]) => re.test(p));
+    (hit ? out.areas[names.indexOf(hit[0])] : out.rest).push(p);
+  }
+  return out;
+}
+
+// An agent file for a chain: the chain, then the framework's own text for everything it uses.
+
+const slug = (s) => s.toLowerCase().replace(/\([^)]*\)/g, "").replace(/, using .*$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "process-chain";
+
+function processMarkdown(p, level = "###") {
+  const out = [`${level} ${p.name}`, "", p.text];
+  if (p.bounds.length) out.push("");
+  for (const b of p.bounds) {
+    if (typeof b === "string") out.push(`- ${b}`);
+    else { out.push(`- ${b.text}`); b.ranks.forEach((r, i) => out.push(`    ${i + 1}. ${r}`)); }
+  }
+  if (p.suggested.length > 2) out.push("", "*Suggested:*", "", ...p.suggested.map((s) => `- ${s}`));
+  else for (const s of p.suggested) out.push("", `*Suggested:* ${s}`);
+  return out.join("\n");
+}
+
+function agentMarkdown(F, c) {
+  const names = [...new Set(c.steps.flatMap((s) => s[0].split(", ").filter(Boolean)))];
+  const branch = c.branch?.steps.map((s) => s[0]).filter((n) => F.childForms.forms.some((f) => f.name === n)) ?? [];
+  const forms = F.childForms.forms.filter((f) => names.includes(f.name) || branch.includes(f.name));
+  const used = new Set([...names, ...branch].map((n) => parentOf(F, n)));
+  const places = new Set(c.steps.flatMap((s) => s[1].split(", ").map((a) => a.replace(/ \(.*\)$/, ""))));
+  const facts = c.facts.map(([k, v]) => `${k}: ${v}`).join(". ");
+  const out = ["---", `name: ${slug(c.name)}`, `description: ${JSON.stringify(`${c.name}. ${facts}`)}`, "---", "", chainMarkdown(c)];
+  if (c.branch) out.push("", `**${c.branch.name}**`, "", ...c.branch.steps.map(([k, v]) => `- **${k}:** ${v}`));
+  out.push("", `## ${F.rule.title}`, "", `**${F.rule.rule}**`, "", F.rule.text, "", `## ${F.processes.title}`);
+  for (const d of F.processes.domains) {
+    const mine = d.processes.filter((p) => used.has(p.name));
+    if (mine.length) out.push("", `**${d.name}** ${d.text}`, ...mine.flatMap((p) => ["", processMarkdown(p)]));
+  }
+  if (forms.length) out.push("", `## ${F.childForms.title}`, "", ...forms.map((f) => `- **${f.name}:** ${f.text}`));
+  out.push("", "## Areas", "", "| Area | Owns | For example |", "|---|---|---|", ...F.areas.filter((a) => places.has(a.name)).map((a) => `| ${a.name} | ${a.owns} | ${a.example} |`));
+  return out.join("\n") + "\n";
+}
+
 const F = JSON.parse(document.getElementById("framework").textContent);
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const stage = $(".stage"), hole = $(".hole"), agent = $(".agent"), idle = hole.innerHTML;
 const groups = $$(".area"), rows = $$(".areas tbody tr");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const track = +stage.dataset.track, N = F.areas.length;
+const track = TRACK, N = F.areas.length;
 const defs = {};
 for (const d of F.processes.domains) for (const p of d.processes) defs[p.name] = { domain: d.name, text: p.text };
 for (const f of F.childForms.forms) defs[f.name] = { domain: defs[f.parent].domain, text: f.text };
 
 const plain = (s) => s.replace(/\*/g, "");
 const areasIn = (s) => s.split(", ").filter(Boolean).map((a) => F.areas.findIndex((x) => x.name === a.replace(/ \(.*\)$/, "")));
-let position = 0, walk = 0, playing = null, pinned = null;
+let position = 0, walk = 0, playing = null, pinned = null, running = null, mapped = null;
 
 function light(areas, domain, title, text) {
+  halt();
   stage.classList.toggle("busy", areas.length < N && areas.length > 0);
   stage.style.setProperty("--live", domain ? `var(--${domain})` : "var(--ink)");
   groups.forEach((g, i) => g.classList.toggle("on", areas.includes(i)));
@@ -268,8 +397,8 @@ function light(areas, domain, title, text) {
   const b = document.createElement("b"), p = document.createElement("p");
   b.textContent = title; p.textContent = text; hole.append(b, p);
 }
-const reset = () => { cancelAnimationFrame(walk); stage.classList.remove("walking"); $$("[data-step].on").forEach((r) => r.classList.remove("on")); pinned ? pinned() : light([]); };
-const showArea = (i) => light([i], null, F.areas[i].name, F.areas[i].owns);
+const reset = () => { cancelAnimationFrame(walk); if (running) return; stage.classList.remove("walking"); $$("[data-step].on").forEach((r) => r.classList.remove("on")); pinned ? pinned() : light([]); };
+const showArea = (i) => light([i], null, F.areas[i].name, mapped ? `${mapped.areas[i].length}` : F.areas[i].owns);
 const showProcess = (name) => light(F.areas.map((_, i) => i), defs[name].domain, name, plain(defs[name].text));
 
 function place(deg) { const a = ((deg - 90) * Math.PI) / 180; agent.setAttribute("cx", track * Math.cos(a)); agent.setAttribute("cy", track * Math.sin(a)); }
@@ -309,7 +438,8 @@ function play(button, c) {
 }
 function pin(show) { stop(); reset(); pinned = show; show(); }
 
-const preview = (el, show) => { el.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && !playing && show()); el.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !playing && reset()); };
+const quiet = () => !playing && !running;
+const preview = (el, show) => { el.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && quiet() && show()); el.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && quiet() && reset()); };
 groups.forEach((g, i) => {
   const show = () => showArea(i); preview(g, show);
   const press = () => (editing === null ? pin(show) : toggle(1, F.areas[i].name));
@@ -374,9 +504,101 @@ nameBox.addEventListener("input", () => { mine.name = nameBox.value; keep(); });
 triggerBox.addEventListener("input", () => { mine.facts[0][1] = triggerBox.value; keep(); });
 $(".add").addEventListener("click", () => { mine.steps.push(["", "", ""]); edit(mine.steps.length - 1); keep(); list.lastElementChild.querySelector(".chip").focus(); });
 $(".maker .play").addEventListener("click", (e) => { edit(null); play(e.currentTarget, "mine"); });
-$(".copy").addEventListener("click", async (e) => { const b = e.currentTarget; await navigator.clipboard.writeText(chainMarkdown({ ...mine, name: mine.name || "Process chain" })); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1600); });
+const copy = async (b, text) => { const was = b.textContent; await navigator.clipboard.writeText(text); b.textContent = "Copied"; setTimeout(() => (b.textContent = was), 1600); };
+const named = () => ({ ...mine, name: mine.name || "Process chain" });
+$(".as-agent").addEventListener("click", (e) => copy(e.currentTarget, agentMarkdown(F, named())));
+$(".copy").addEventListener("click", (e) => copy(e.currentTarget, chainMarkdown(named())));
 $$(".fork").forEach((b, c) => b.addEventListener("click", () => { stop(); pinned = null; editing = null; mine = clean(structuredClone(F.chains.chains[c])); keep(); draw(); reset(); maker.scrollIntoView({ block: "start" }); }));
 draw();
+
+// The whole factory: every example chain at once. An agent that adds to the DTE inbox stops there and sets off the
+// chain that inbox triggers, which adds work to the Queue and sets off the next.
+function halt() {
+  if (!running) return;
+  running.timers.forEach(clearTimeout); cancelAnimationFrame(running.frame); running.walkers.forEach((w) => w.dot.remove()); running = null;
+  groups.forEach((g) => { g.classList.remove("on"); g.style.removeProperty("--live"); }); stage.classList.remove("busy");
+}
+function runFactory() {
+  stop(); edit(null); pinned = null; light([]);
+  const chains = F.chains.chains, inbox = chains.findIndex((c) => /inbox/.test(c.facts[0][1])), queue = chains.findIndex((c) => /in the Queue/.test(c.facts[0][1]));
+  const run = (running = { timers: new Set(), frame: 0, walkers: [], fixes: 0 });
+  const later = (f, ms) => { const t = setTimeout(() => { run.timers.delete(t); f(); }, ms); run.timers.add(t); };
+  const board = make("div", { className: "board" });
+  hole.replaceChildren(board, make("button", { className: "run", textContent: "Stop" }));
+  chains.forEach((c, i) => {
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "g"); dot.setAttribute("class", "walker");
+    dot.innerHTML = '<circle r="21"/><text text-anchor="middle" y="9"></text>'; dot.lastChild.textContent = c.name[0]; $(".ring").append(dot);
+    const line = make("p", {}, make("b", { textContent: c.name.replace(/,.*/, "") }), make("span")); board.append(line);
+    run.walkers.push({ c, i, dot, line, at: 0, to: 0, lane: (i - 1) * 40, step: -1, busy: false });
+  });
+  const show = () => {
+    groups.forEach((g) => { g.classList.remove("on"); });
+    for (const w of run.walkers) {
+      const s = w.busy && w.c.steps[w.step], first = s && s[0].split(", ")[0], color = s ? `var(--${defs[first].domain})` : "var(--soft)";
+      w.line.lastChild.textContent = s ? s[0] : w.c.facts[0][1]; w.line.style.setProperty("--live", color); w.dot.style.setProperty("--live", color); w.dot.classList.toggle("off", !w.busy);
+      if (s) for (const a of areasIn(s[1])) { groups[a].classList.add("on"); groups[a].style.setProperty("--live", color); }
+    }
+    stage.classList.add("busy");
+  };
+  const begin = (i) => { const w = run.walkers[i]; if (w.busy) return later(() => begin(i), 1500); w.busy = true; w.step = -1; if (i === queue) run.fixes++; advance(w); };
+  const end = (w) => { w.busy = false; show(); if (w.i === inbox) later(() => begin(queue), 700); else if (w.i !== queue) later(() => begin(w.i), 5000); else if (run.fixes % 2 === 0) later(() => begin(queue), 4000); };
+  const advance = (w) => {
+    w.step++;
+    const s = w.c.steps[w.step];
+    if (!s) return end(w);
+    const hands = w.i === queue && /inbox/.test(s[1]);
+    if (hands && run.fixes % 2 === 0) return advance(w);
+    const stops = areasIn(s[1]); show();
+    stops.forEach((a, k) => later(() => { w.to = (a * 360) / N; }, k * 750));
+    later(() => { if (!hands) return advance(w); w.busy = false; show(); later(() => begin(inbox), 500); }, stops.length * 750 + 1100);
+  };
+  const move = () => {
+    for (const w of run.walkers) {
+      w.at += (((w.to - w.at + 540) % 360) - 180) * (still.matches ? 1 : 0.085);
+      const a = ((w.at - 90) * Math.PI) / 180, rr = track + w.lane; w.dot.setAttribute("transform", `translate(${(rr * Math.cos(a)).toFixed(1)} ${(rr * Math.sin(a)).toFixed(1)})`);
+    }
+    run.frame = requestAnimationFrame(move);
+  };
+  move(); show(); begin(0); later(() => begin(queue), 1200);
+}
+hole.addEventListener("click", (e) => { if (!e.target.closest(".run")) return; if (running) { halt(); light([]); } else runFactory(); });
+
+// A project's own files, sorted into the areas and wound onto the core. Nothing is uploaded.
+const mapper = $(".map"), said = $(".said"), found = $(".found");
+function wind(m, title) {
+  mapped = m; halt(); pinned = null; reset();
+  groups.forEach((g, i) => { const d = winding(i, N, turnsFor(m.areas[i].length)); $$(".wire", g).forEach((w) => w.setAttribute("d", d)); });
+  said.textContent = `${title}: ${m.areas.reduce((n, a) => n + a.length, 0)}`;
+  const box = (name, paths, i) => {
+    const el = make("details", {}, make("summary", {}, make("span", { textContent: name }), make("span", { textContent: paths.length })), make("ul", {}, ...paths.slice(0, 300).map((p) => make("li", { textContent: p })), ...(paths.length > 300 ? [make("li", { textContent: `+${paths.length - 300}` })] : [])));
+    if (!paths.length) el.classList.add("bare");
+    if (i !== undefined) { preview(el, () => showArea(i)); }
+    return el;
+  };
+  found.replaceChildren(...F.areas.map((a, i) => box(a.name, m.areas[i], i)), ...(m.rest.length ? [box("No area", m.rest)] : []));
+}
+async function mapGitHub(repo) {
+  const name = repo.trim().replace(/^https?:\/\/github\.com\//, "").replace(/(\.git)?\/*$/, "");
+  if (!/^[\w.-]+\/[\w.-]+$/.test(name)) return void (said.textContent = "owner/repo");
+  said.textContent = "…";
+  try {
+    const res = await fetch(`https://api.github.com/repos/${name}/git/trees/HEAD?recursive=1`);
+    if (!res.ok) throw new Error(`GitHub: ${res.status}`);
+    const { tree, truncated } = await res.json(), paths = tree.filter((t) => t.type === "blob").map((t) => t.path);
+    let own = {};
+    if (paths.includes("toroid.json")) own = await fetch(`https://raw.githubusercontent.com/${name}/HEAD/toroid.json`).then((r) => r.json()).catch(() => ({}));
+    wind(mapPaths(F, paths, own ?? {}), name + (truncated ? " (part)" : ""));
+    history.replaceState(null, "", `#map=${name}`);
+  } catch (e) { said.textContent = e.message; }
+}
+$("form", mapper).addEventListener("submit", (e) => { e.preventDefault(); mapGitHub($("[name=repo]").value); });
+$("[type=file]", mapper).addEventListener("change", async (e) => {
+  const picked = [...e.target.files]; if (!picked.length) return;
+  const path = (f) => f.webkitRelativePath.split("/").slice(1).join("/"), own = picked.find((f) => path(f) === "toroid.json");
+  let globs = {}; try { if (own) globs = JSON.parse(await own.text()) ?? {}; } catch { /* a toroid.json that doesn't read is skipped */ }
+  wind(mapPaths(F, picked.map(path), globs), picked[0].webkitRelativePath.split("/")[0]);
+});
+const asked = location.hash.match(/^#map=(.+)/); if (asked) { $("[name=repo]").value = decodeURIComponent(asked[1]); mapGitHub(decodeURIComponent(asked[1])); }
 </script>
 </body>
 </html>
