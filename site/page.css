@@ -11,6 +11,7 @@ section { display: grid; gap: 1.6rem; min-width: 0; scroll-margin-top: 3rem; } .
 
 .top { min-height: 100vh; display: grid; align-content: center; gap: clamp(1.6rem, 4vh, 2.8rem); padding: 3rem 0; }
 h1 { font-size: clamp(5rem, 26.5vw, 21rem); letter-spacing: -.03em; line-height: .82; margin-left: -.03em; white-space: nowrap; } .toroid { display: inline-block; width: .62em; height: .62em; vertical-align: -.06em; margin: 0 .012em 0 -.068em; }
+.toroid .inlay { stroke: light-dark(var(--ink), var(--paper)); }
 .tagline { font-size: clamp(1.6rem, 3.3vw, 3rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.08; max-width: none; } .about { font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.42; max-width: 47ch; }
 
 .icon { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

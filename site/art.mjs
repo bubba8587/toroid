@@ -1,11 +1,12 @@
 // The drawings: the toroid icon, an icon per area, and a diagram per process of what it does to an artifact.
 const f1 = (n) => +n.toFixed(1);
 
-/** The toroid: an ink core wound in copper, few enough turns to read when small. Standing alone it carries its own ink, light on a dark page. */
+/** The toroid: an ink core wound in copper, few enough turns to read when small. Standing alone it carries its own ink, light on a dark page, where the core
+ * stays black inside a light border. */
 export function toroid(alone = false) {
   const turns = Array.from({ length: 6 }, (_, i) => { const a = (i / 6) * 2 * Math.PI - 1.3, b = a + 0.2; return `M${f1(23.4 * Math.cos(a))} ${f1(23.4 * Math.sin(a))}L${f1(44.8 * Math.cos(b))} ${f1(44.8 * Math.sin(b))}`; }).join("");
-  const style = alone ? "<style>svg{color:#1a1a1a}@media(prefers-color-scheme:dark){svg{color:#ededed}}</style>" : "";
-  return `<svg class="toroid" viewBox="-46 -46 92 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${style}<circle r="34" fill="none" stroke="currentColor" stroke-width="18"/><path d="${turns}" fill="none" stroke="#ee7a1f" stroke-width="9.5"/></svg>`;
+  const style = alone ? "<style>svg{color:#1a1a1a}@media(prefers-color-scheme:dark){svg{color:#ededed}.inlay{stroke:#121212}}</style>" : "";
+  return `<svg class="toroid" viewBox="-46 -46 92 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${style}<circle r="34" fill="none" stroke="currentColor" stroke-width="18"/><circle class="inlay" r="34" fill="none" stroke="currentColor" stroke-width="9.6"/><path d="${turns}" fill="none" stroke="#ee7a1f" stroke-width="9.5"/></svg>`;
 }
 
 const AREA = {
