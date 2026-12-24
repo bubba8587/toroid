@@ -1,0 +1,49 @@
+// The mark: a ring wound with the coils of Solenoid's logo, and the wordmark its two loose wires run through.
+import { readFileSync } from "node:fs";
+
+// From Solenoid's logo: one whole coil, and the first coil, which breaks halfway into a straight wire.
+const COIL = "M6.245,4.848C6.245,7.592 5.609,8.756 5.609,8.756C5.609,8.756 5.45,9.081 5.181,9.341C4.974,9.542 4.701,9.697 4.398,9.697C3.864,9.697 3.583,9.438 3.437,9.177C3.303,8.936 3.293,8.696 3.293,8.696L3.284,8.508L4.007,8.508C4.152,8.205 4.556,7.158 4.556,4.848C4.556,2.063 5.14,1.035 5.202,0.933C5.229,0.88 5.383,0.591 5.626,0.356C5.833,0.155 6.106,0 6.409,0C6.943,0 7.224,0.258 7.37,0.52C7.504,0.76 7.514,1.001 7.514,1.001L7.523,1.189L6.795,1.189C6.649,1.491 6.245,2.539 6.245,4.848Z";
+const LEAD = "M0.008,16L-0,4.848C0.006,2.098 0.592,1.034 0.654,0.933C0.681,0.88 0.834,0.591 1.077,0.356C1.285,0.155 1.557,-0 1.861,-0C2.395,-0 2.676,0.258 2.822,0.52C2.955,0.76 2.966,1.001 2.966,1.001L2.974,1.189L2.246,1.189C2.101,1.491 1.697,2.539 1.697,4.848C1.697,4.93 1.694,16 1.694,16L0.008,16Z";
+// Atkinson Hyperlegible Next at weight 800, a thousand units to the em.
+const LETTERS = JSON.parse(readFileSync(new URL("letters.json", import.meta.url), "utf8"));
+
+const INNER = 25, OUTER = 43, HALF = 2.1195; // the core's edges, and half a coil's width in the logo
+const f = (n) => +n.toFixed(2), put = (d, to) => d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => to(+x, +y).map(f).join(","));
+// A coil's tails sit at y 1.189 and 8.508, which land on the core's inner and outer edges.
+const core = `<circle class="core" r="34" fill="none" stroke-width="18"/>`;
+
+/** A winding of `coils`, two of them evenly above and below the x axis. Across a coil is measured along the arc at each
+ * point's own radius, so the wire is as thick inside the ring as outside. At full size the coils are as wide as makes each
+ * one's inner tail point at the next one's outer tail, as in the logo. The small one is drawn to look the same, not to
+ * add up: nearly the same coil, so it keeps its lean, with the wire fattened by `fat` until orange and black balance as
+ * they do at full size, and shortened by `short` to make room for that. */
+function winding({ coils, scale, fat = 0, short = 0 }) {
+  const step = (2 * Math.PI) / coils, wire = 1.6867 * scale, copper = `class="copper"${fat ? ` stroke="#f5590a" stroke-width="${fat}" stroke-linejoin="round"` : ""}`;
+  const radius = (y) => 34 + (((y - 4.8485) * (OUTER - INNER)) / 7.319) * (1 - short);
+  const coil = (turn) => put(COIL, (x, y) => { const r = radius(y), a = turn + ((x - 5.4035) * scale) / r; return [r * Math.cos(a), -r * Math.sin(a)]; });
+  // The broken coil keeps its inner tail where a whole one's would be, then runs level.
+  const level = INNER * Math.sin(step / 2 + (HALF * scale) / INNER) - HALF * scale;
+  const lead = (end) => put(LEAD, (x, y) => { const h = level + (x - 0.851) * scale; return [y === 16 ? end : Math.sqrt(radius(y) ** 2 - h * h), -h]; });
+  const all = Array.from({ length: coils - 1 }, (_, i) => coil(step * (i + 1.5))).join("");
+  return {
+    closed: `<path ${copper} d="${all}${coil(step / 2)}"/>`,
+    open: (end) => `<path ${copper} d="${all}${lead(end)}"/>`,
+    behind: (end) => `<path ${copper} d="M30 ${f(level - wire / 2)}H${f(end)}v${f(wire)}H30z"/>`,
+  };
+}
+export const FULL = { coils: 22, scale: (2 * Math.PI) / 22 / (HALF * (1 / INNER + 1 / OUTER)) }, SMALL = { coils: 14, scale: 2.45, fat: 1.7, short: 0.05 };
+const ALONE = "<style>.ink{fill:#1a1a1a}.core{stroke:#1a1a1a}.copper{fill:#f5590a;}@media(prefers-color-scheme:dark){.ink{fill:#ededed}.core{stroke:#121212}}</style>";
+
+/** The ring by itself. SMALL is for the browser tab and nothing bigger. */
+export const icon = (size = FULL) => `<svg viewBox="-51 -51 102 102" xmlns="http://www.w3.org/2000/svg">${ALONE}${core}${winding(size).closed}</svg>`;
+
+/** The wordmark. One wire runs over the letters and one behind them, `tail` units past the last. */
+export function wordmark({ alone = false, tail = 110 } = {}) {
+  const gap = -30, unit = 6.734, centre = LETTERS.T.w + 215;
+  let x = centre + 317, letters = `<path d="${LETTERS.T.d}"/>`;
+  for (const c of "roid") { letters += `<path transform="translate(${f(x)})" d="${LETTERS[c].d}"/>`; x += LETTERS[c].w + gap; }
+  const end = x - gap + tail, reach = (end - centre) / unit, ring = (body) => `<g transform="translate(${f(centre)} -250) scale(${unit})">${body}</g>`;
+  const { open, behind } = winding(FULL);
+  return `<svg class="wordmark" viewBox="22 -742 ${f(alone ? end - 22 : x - gap - 22)} 842" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${alone ? ALONE : ""}` +
+    `${ring(behind(reach))}<g class="ink">${letters}</g>${ring(core + open(reach))}</svg>`;
+}

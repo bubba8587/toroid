@@ -1,6 +1,4 @@
-<img src="toroid.svg" width="96" alt="Toroid">
-
-# Toroid
+# <img src="wordmark.svg" width="560" alt="Toroid">
 
 **A logical framework for software factories**
 

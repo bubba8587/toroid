@@ -1,7 +1,8 @@
-// Builds README.md, toroid.svg and index.html from framework.json. Run: node build.mjs
+// Builds README.md, the drawings and index.html from framework.json. Run: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { areaIcon, blankChain, processArt, toroid } from "./site/art.mjs";
+import { areaIcon, blankChain, processArt } from "./site/art.mjs";
+import { icon, SMALL, wordmark } from "./site/mark.mjs";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 export const F = JSON.parse(read("framework.json"));
@@ -13,7 +14,7 @@ for (const f of F.childForms.forms) domainOf[f.name] = domainOf[f.parent];
 const listed = (p) => p.suggested.length > 2;
 
 function readme() {
-  const out = ['<img src="toroid.svg" width="96" alt="Toroid">', "", `# ${F.title}`, "", `**${F.tagline}**`, "", F.about, "", F.intro, "", "| # | Area | Owns | For example |", "|---|---|---|---|"];
+  const out = ['# <img src="wordmark.svg" width="560" alt="Toroid">', "", `**${F.tagline}**`, "", F.about, "", F.intro, "", "| # | Area | Owns | For example |", "|---|---|---|---|"];
   F.areas.forEach((a, i) => out.push(`| ${i + 1} | ${a.name} | ${a.owns} | ${a.example} |`));
   out.push("", `## ${F.operations.title}`, "", F.operations.text, "", `## ${F.processes.title}`, "", F.processes.text);
   for (const d of F.processes.domains) {
@@ -75,12 +76,12 @@ function page() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${F.title}: ${F.tagline}</title>
 <meta name="description" content="${esc(F.about)}">
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(toroid(true))}">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon(SMALL))}">
 <style>
 ${read("site/page.css")}</style>
 </head>
 <body>
-<header class="top"><h1 aria-label="${F.title}"><span aria-hidden="true">${F.title.replace("o", toroid())}</span></h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
+<header class="top"><h1>${wordmark()}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
 <section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${html(F.intro)}</p></header>
 ${F.areas.map((a, i) => `<article class="area">${areaIcon(a.name)}<h3><span>${i + 1}</span>${esc(a.name)}</h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p></article>`).join("\n")}
 </div></section>
@@ -103,5 +104,5 @@ ${read("site/page.js")}</script>
 `;
 }
 
-export const outputs = () => ({ "README.md": readme(), "toroid.svg": toroid(true) + "\n", "index.html": page() });
+export const outputs = () => ({ "README.md": readme(), "toroid.svg": icon() + "\n", "wordmark.svg": wordmark({ alone: true }) + "\n", "index.html": page() });
 if (process.argv[1] === fileURLToPath(import.meta.url)) for (const [name, text] of Object.entries(outputs())) writeFileSync(new URL(name, import.meta.url), text);

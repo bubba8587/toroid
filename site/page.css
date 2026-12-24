@@ -1,5 +1,5 @@
 @font-face { font-family: Atkinson; src: url(fonts/atkinson.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-:root { color-scheme: light dark; --paper: light-dark(#fafafa, #121212); --dot: light-dark(#d6d6d6, #303030); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #ee7a1f; }
+:root { color-scheme: light dark; --paper: light-dark(#fafafa, #121212); --dot: light-dark(#d6d6d6, #303030); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #f5590a; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper) radial-gradient(circle, var(--dot) 1.2px, #0000 1.7px) 0 0 / 32px 32px; }
 body { margin: 0 auto; max-width: 1480px; padding: 0 clamp(1.25rem, 4.5vw, 5rem) 6rem; display: grid; gap: clamp(8rem, 22vh, 15rem); color: var(--ink); font: 400 1.0625rem/1.5 Atkinson, system-ui, sans-serif; }
@@ -10,8 +10,7 @@ a { color: inherit; text-decoration: underline var(--amber) .16em; text-underlin
 section { display: grid; gap: 1.6rem; min-width: 0; scroll-margin-top: 3rem; } .lead { font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.42; }
 
 .top { min-height: 100vh; display: grid; align-content: center; gap: clamp(1.6rem, 4vh, 2.8rem); padding: 3rem 0; }
-h1 { font-size: clamp(5rem, 26.5vw, 21rem); letter-spacing: -.03em; line-height: .82; margin-left: -.03em; white-space: nowrap; } .toroid { display: inline-block; width: .62em; height: .62em; vertical-align: -.06em; margin: 0 .012em 0 -.068em; }
-.toroid .inlay { stroke: light-dark(var(--ink), var(--paper)); }
+h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; } .wordmark .ink { fill: var(--ink); } .wordmark .core { stroke: light-dark(var(--ink), var(--paper)); } .wordmark .copper { fill: var(--amber); }
 .tagline { font-size: clamp(1.6rem, 3.3vw, 3rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.08; max-width: none; } .about { font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.42; max-width: 47ch; }
 
 .icon { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
