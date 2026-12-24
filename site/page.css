@@ -15,8 +15,8 @@ h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; }
 .tagline { font-size: clamp(1.6rem, 3.3vw, 3rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.08; max-width: none; } .about { font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.42; max-width: 47ch; }
 
 .icon { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4.6rem clamp(1.6rem, 3.4vw, 3.4rem); } .areas > header { grid-column: span 3; display: grid; gap: 1.6rem; align-content: start; } .area { display: grid; align-content: start; gap: .5rem; } .area .icon { width: 46px; height: 46px; stroke-width: 1.15; margin: 0 0 .7rem -4px; }
-.area h3 { font-size: 1.42rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; } .area h3 span { font-weight: 400; color: var(--soft); letter-spacing: 0; margin-right: .35em; } .area p { line-height: 1.4; } .example { color: var(--soft); }
+.areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4.6rem clamp(1.6rem, 3.4vw, 3.4rem); } .areas > header { grid-column: span 2; display: grid; gap: 1.6rem; align-content: start; } .area { display: grid; align-content: start; gap: .5rem; } .area .icon { width: 46px; height: 46px; stroke-width: 1.15; margin: 0 0 .7rem -4px; }
+.area h3 { font-size: 1.42rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; } .area h3 span { font-weight: 400; color: var(--soft); letter-spacing: 0; margin-right: .35em; } .area p { line-height: 1.4; } .example { color: var(--soft); } .first { grid-column: span 2; } .first .icon { width: 92px; height: 92px; margin-left: -10px; } .first h3 { font-size: clamp(1.9rem, 2.7vw, 2.5rem); letter-spacing: -.035em; } .first p { font-size: 1.25rem; } .first .example { font-size: 1rem; } .first .link { font-size: 1.0625rem; max-width: 46ch; margin-top: .6rem; }
 
 /* solid is, dashed should be, dotted could be; gray was there, amber is new */
 .art { display: block; width: 100%; max-width: 250px; } .is { fill: var(--ink); } .was { fill: var(--faint); } .new { fill: var(--amber); }
@@ -49,26 +49,23 @@ h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; }
 
 /* copper: rods wound once per process, and the ring at every size but the tab's */
 ::selection { background: var(--amber); color: #121212; } li::marker { color: var(--amber); }
-.rod { --h: 34px; height: var(--h); display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: clamp(1.6rem, 3.4vw, 3.4rem); background: linear-gradient(light-dark(#1a1a1a, #2c2c2c) 0 0) center / 100% 75.5% no-repeat; }
-.rod i { background: url("COIL_TILE") 0 0 / calc(var(--h) * .4371) 100% round; }
-.bleed { --h: clamp(44px, 6vw, 84px); width: 100vw; margin-left: calc(50% - 50vw); }
+.rod { height: 34px; background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat; }
+.rod i { display: block; height: 100%; width: calc(var(--loops) * 14.86px + 18px); background: url("COIL_TILE") 9px 0 / 14.86px 100% repeat-x content-box, linear-gradient(light-dark(#1a1a1a, #2c2c2c) 0 0) center / 100% 75.5% no-repeat; background-clip: content-box, border-box; padding: 0 9px; background-origin: content-box, border-box; background-position: 0 0, center; }
 .ring { display: block; overflow: visible; } .ring .core, .core { stroke: light-dark(var(--ink), var(--paper)); } .copper { fill: var(--amber); }
-.cables { z-index: 1; } .stop { z-index: 2; } .trigger .stop { z-index: 0; } .top .rod { margin-top: 1.4rem; }
+.cables { z-index: 1; } .stop { z-index: 2; } .trigger .stop { z-index: 0; }
 .source { position: absolute; width: 54px; height: 54px; left: -18px; top: -18px; }
 .area h3 span { justify-self: start; width: fit-content; background: var(--amber); color: #121212; font-weight: 650; padding: .08em .42em; margin-bottom: .55rem; }
 .hard { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding: clamp(3.5rem, 9vw, 8rem) max(clamp(1.25rem, 4.5vw, 5rem), calc(50vw - 740px + clamp(1.25rem, 4.5vw, 5rem))); background: var(--amber); color: #121212; overflow: clip; --copper: #121212; }
-.hard > * { position: relative; } .hard .lead { max-width: 44ch; } .slab { position: absolute; width: clamp(20rem, 46vw, 46rem); right: -9vw; bottom: -22vw; }
-footer { width: 100vw; margin: -4rem 0 -6rem calc(50% - 50vw); height: 46vw; overflow: clip; } .last { width: 84vw; margin: 3vw auto 0; }
+.hard > * { position: relative; } .hard .lead { max-width: 44ch; } .slab { position: absolute; width: clamp(15rem, 27vw, 28rem); right: -4vw; bottom: -10vw; }
 @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
-  @keyframes wind { from { clip-path: inset(0 100% 0 0); } } @keyframes turn { from { rotate: -50deg; } to { rotate: 50deg; } }
-  .domain .rod i { animation: wind linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
-  .slab, .last { animation: turn linear both; animation-timeline: view(); }
+  @keyframes turn { from { rotate: -50deg; } to { rotate: 50deg; } }
+  .slab { animation: turn linear both; animation-timeline: view(); }
 } }
 
-@media (max-width: 1150px) { .areas > header { grid-column: span 2; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fork .step:nth-of-type(6) { grid-column: 3; } }
+@media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fork .step:nth-of-type(6) { grid-column: 3; } }
 @media (min-width: 1151px) { .fork .step:nth-of-type(6) { grid-column: 5; } }
 @media (max-width: 700px) {
-  .hard { padding-bottom: 62vw; } .slab { width: 92vw; right: -22vw; bottom: -46vw; }
+  .first { grid-column: span 2; } .hard { padding-bottom: 42vw; } .slab { width: 62vw; right: -14vw; bottom: -30vw; }
   body { gap: 7rem; } .top { min-height: 92vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.8rem 1.4rem; } .area h3, .form h3 { font-size: 1.22rem; } 
   .domain > header, .set, .set.many, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .set.one .words { grid-column: 1; } .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 2.4rem; } .set { gap: 3.4rem; } .domains { margin-top: 3rem; }
   .fork .step:nth-of-type(6) { grid-column: 1; } .graph { gap: 2.1rem; } .step { padding: 0 0 0 2.6rem; } .step h5 { min-height: 18px; margin-top: -2px; } .step.dead { margin-left: 2.6rem; }

@@ -9,7 +9,7 @@ const AREA = {
   Tests: '<path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9"/>'.replace(/(\d)\.(\d)00/g, "$1.$2"),
   Playbook: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="15" r="2"/><path d="M14.500 7.500l4 4M18.500 7.500l-4 4M10 13.500c1.500-2.500 3-3 5-3.500"/>'.replace(/(\d)\.500/g, "$1.5"),
   Docs: '<path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/>',
-  Decisions: '<path d="M12 21v-8M12 13L5 6M12 13l7-7M5 11V6h5M14 6h5v5"/>',
+  Decisions: '<path d="M12 21.5V8M12 17.5L6.5 14M12 14.5L17.5 11"/><circle cx="12" cy="5.2" r="2.7"/><circle cx="4.6" cy="12.6" r="2.2"/><circle cx="19.4" cy="9.7" r="2.2"/><path d="M8 21.5h8"/>',
   Specs: '<path d="M4 20V4l16 16zM8 16v-3l3 3z"/>',
   Queue: '<path d="M4 6h16M4 11h16M4 16h9M16 18l2 2 4-4"/>',
   "Builds and releases": '<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>'.replace(/(\d)\.500/g, "$1.5"),

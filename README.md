@@ -4,23 +4,25 @@
 
 Toroid is an effort to break down the nebulous concept of “software factories” into 13 areas and 11 distinct processes for you to chain together for your own creations.
 
-A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.
+A software project breaks into 13 areas, listed in order of importance. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.
 
 | # | Area | Owns | For example |
 |---|---|---|---|
-| 1 | Pure Visuals | How the product looks: whatever a retheme throws out | Color, type, spacing, icon and animation style |
-| 2 | UX/User Flow | What people see, read and do in the product: whatever survives a retheme | Screens, controls, labels, in-app help |
-| 3 | Functional code | How the product works underneath | Logic, calculations, saving and loading |
-| 4 | Tools/scripts | What helps build the product but never ships | Generators, one-off scripts |
-| 5 | Dependencies | What the product relies on but doesn’t control | Packages, tax rates |
-| 6 | Tests | What the product gets checked against | Acceptance checks, benchmarks, old sample files |
-| 7 | Playbook | How humans and agents work in the project | Skills, instructions, permissions, guardrails, budgets, area owners |
-| 8 | Docs | Recorded information that doesn’t live elsewhere | Research, background, how-tos |
-| 9 | Decisions | What was chosen and why | Choices made, options rejected |
-| 10 | Specs | How each part of the product is meant to work, in enough detail to rebuild it | A feature’s behavior, architecture, file formats, rules every part follows |
-| 11 | Queue | Actionable content | Features, bugs, testable predictions |
-| 12 | Builds and releases | How the product gets built, and what’s in each version | Build setup, automated checks, version contents |
-| 13 | Audit | Risks and gaps that no single area can see | Security holes, areas that contradict each other, work nobody owns |
+| 1 | Decisions | What was chosen and why | Choices made, options rejected |
+| 2 | Specs | How each part of the product is meant to work, in enough detail to rebuild it | A feature’s behavior, architecture, file formats, rules every part follows |
+| 3 | UX/User Flow | What people see, read and do in the product: whatever survives a retheme | Screens, controls, labels, in-app help |
+| 4 | Functional code | How the product works underneath | Logic, calculations, saving and loading |
+| 5 | Tests | What the product gets checked against | Acceptance checks, benchmarks, old sample files |
+| 6 | Playbook | How humans and agents work in the project | Skills, instructions, permissions, guardrails, budgets, area owners |
+| 7 | Audit | Risks and gaps that no single area can see | Security holes, areas that contradict each other, work nobody owns |
+| 8 | Dependencies | What the product relies on but doesn’t control | Packages, tax rates |
+| 9 | Pure Visuals | How the product looks: whatever a retheme throws out | Color, type, spacing, icon and animation style |
+| 10 | Builds and releases | How the product gets built, and what’s in each version | Build setup, automated checks, version contents |
+| 11 | Tools/scripts | What helps build the product but never ships | Generators, one-off scripts |
+| 12 | Docs | Recorded information that doesn’t live elsewhere | Research, background, how-tos |
+| 13 | Queue | Actionable content | Features, bugs, testable predictions |
+
+Toroid recommends [Decision Tree Engineering (DTE)](https://github.com/bubba8587/decision-tree-engineering) to structure hierarchical decisions. It includes the Python tools you can vendor into your repo.
 
 ## Operations and usage
 

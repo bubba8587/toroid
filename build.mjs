@@ -10,12 +10,14 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const html = (s) => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
 export const domainOf = Object.fromEntries(F.processes.domains.flatMap((d) => d.processes.map((p) => [p.name, d.name])));
 for (const f of F.childForms.forms) domainOf[f.name] = domainOf[f.parent];
+const linked = ({ text, name }, wrap) => esc(text).replace(name, wrap);
 // Suggestions that stand as sentences are listed; the rest follow the word inline.
 const listed = (p) => p.suggested.length > 2;
 
 function readme() {
   const out = ['# <img src="wordmark.svg" width="560" alt="Toroid">', "", `**${F.tagline}**`, "", F.about, "", F.intro, "", "| # | Area | Owns | For example |", "|---|---|---|---|"];
   F.areas.forEach((a, i) => out.push(`| ${i + 1} | ${a.name} | ${a.owns} | ${a.example} |`));
+  for (const { link } of F.areas) if (link) out.push("", linked(link, (t) => `[${t}](${link.url})`));
   out.push("", `## ${F.operations.title}`, "", F.operations.text, "", `## ${F.processes.title}`, "", F.processes.text);
   for (const d of F.processes.domains) {
     out.push("", `**${d.name}** ${d.text}`);
@@ -49,8 +51,8 @@ function processHtml(p, alone) {
   return `<article class="process">${processArt(p.name)}${alone ? `<div class="words">${words}</div>` : words}</article>`;
 }
 const places = (text) => `<div class="places">${text.split(", ").map((t) => `<span>${areaIcon(t.replace(/ \(.*\)$/, ""))}${esc(t)}</span>`).join("")}</div>`;
-// A rod with `n` windings on it, out of `columns` places for one.
-const rod = (n, columns = n, kind = "") => `<div class="rod${kind}" style="--columns:${columns}" aria-hidden="true">${"<i></i>".repeat(n)}</div>`;
+// A small coil with a loop per process.
+const coil = (n) => `<div class="rod" aria-hidden="true"><i style="--loops:${n}"></i></div>`;
 // A stop on a chain: `from` is the stop the line reaches it from.
 const stop = (name, body, from = "", kind = "") => `<div class="step ${kind}" data-from="${from}"><i class="stop">${kind === "trigger" ? ring("source") : ""}</i><h5>${name}</h5>${body}</div>`;
 const graph = (stops, kind = "") => `<div class="graph${kind}"><svg class="cables" aria-hidden="true"></svg>${stops.join("\n")}</div>`;
@@ -84,14 +86,14 @@ ${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComp
 </head>
 <body>
 ${ringDefs()}
-<header class="top"><h1>${wordmark()}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p>${rod(1, 1, " bleed")}</header>
+<header class="top"><h1>${wordmark()}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
 <section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${html(F.intro)}</p></header>
-${F.areas.map((a, i) => `<article class="area">${areaIcon(a.name)}<h3><span${i < 9 ? ' data-pad="0"' : ""}>${i + 1}</span>${esc(a.name)}</h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p></article>`).join("\n")}
+${F.areas.map((a, i) => `<article class="area${a.link ? " first" : ""}">${areaIcon(a.name)}<h3><span${i < 9 ? ' data-pad="0"' : ""}>${i + 1}</span>${esc(a.name)}</h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p>${a.link ? `<p class="link">${linked(a.link, (t) => `<a href="${a.link.url}">${t}</a>`)}</p>` : ""}</article>`).join("\n")}
 </div></section>
 <section><h2>${F.operations.title}</h2><p class="lead">${esc(F.operations.text)}</p></section>
 <section id="processes"><h2>${F.processes.title}</h2><p class="lead">${esc(F.processes.text)}</p>
 <div class="domains">
-${F.processes.domains.map((d) => `<div class="domain">${rod(d.processes.length, Math.max(4, d.processes.length))}<header><p><b>${d.name}</b> <span>${esc(d.text)}</span></p></header><div class="set${setKind(d.processes.length)}">\n${d.processes.map((p) => processHtml(p, d.processes.length === 1)).join("\n")}</div></div>`).join("\n")}
+${F.processes.domains.map((d) => `<div class="domain">${coil(d.processes.length)}<header><p><b>${d.name}</b> <span>${esc(d.text)}</span></p></header><div class="set${setKind(d.processes.length)}">\n${d.processes.map((p) => processHtml(p, d.processes.length === 1)).join("\n")}</div></div>`).join("\n")}
 </div></section>
 <section><h2>${F.childForms.title}</h2><p class="lead">${esc(F.childForms.text)}</p>
 <div class="forms">${F.childForms.forms.map((f) => `<article class="form">${processArt(f.name)}<h3>${f.name}</h3><p>${esc(f.text)}</p></article>`).join("\n")}</div></section>
@@ -100,7 +102,6 @@ ${F.processes.domains.map((d) => `<div class="domain">${rod(d.processes.length, 
 ${F.chains.chains.map(chain).join("\n")}
 ${blankChain()}
 </section>
-<footer>${ring("last")}</footer>
 <script type="module">
 ${read("site/page.js")}</script>
 </body>
