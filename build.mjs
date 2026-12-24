@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { areaIcon, blankChain, processArt } from "./site/art.mjs";
-import { coilTile, icon, ring, ringDefs, SMALL, wordmark } from "./site/mark.mjs";
+import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 export const F = JSON.parse(read("framework.json"));
@@ -54,8 +54,8 @@ const places = (text) => `<div class="places">${text.split(", ").map((t) => `<sp
 // A small coil with a loop per process.
 const coil = (n) => `<div class="rod" aria-hidden="true"><i style="--loops:${n}"></i></div>`;
 // A stop on a chain: `from` is the stop the line reaches it from.
-const stop = (name, body, from = "", kind = "") => `<div class="step ${kind}" data-from="${from}"><i class="stop">${kind === "trigger" ? ring("source") : ""}</i><h5>${name}</h5>${body}</div>`;
-const graph = (stops, kind = "") => `<div class="graph${kind}"><svg class="cables" aria-hidden="true"></svg>${stops.join("\n")}</div>`;
+const stop = (name, body, from = "", kind = "") => `<div class="step ${kind}" data-from="${from}"><i class="stop">${kind === "trigger" ? source() : ""}</i><h5>${name}</h5>${body}</div>`;
+const graph = (stops, kind = "") => `<div class="graph${kind}"><svg class="cables" aria-hidden="true"></svg>${stops.join("\n")}<svg class="cables front" aria-hidden="true"></svg></div>`;
 function chain(c) {
   const [[key, value], ...facts] = c.facts;
   // A step that ends the chain hangs off the one before it, and the chain goes on past it.
@@ -103,6 +103,7 @@ ${F.chains.chains.map(chain).join("\n")}
 ${blankChain()}
 </section>
 <script type="module">
+const LEADS = ${JSON.stringify(LEADS)};
 ${read("site/page.js")}</script>
 </body>
 </html>

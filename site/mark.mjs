@@ -8,7 +8,7 @@ const LEAD = "M0.008,16L-0,4.848C0.006,2.098 0.592,1.034 0.654,0.933C0.681,0.88 
 const LETTERS = JSON.parse(readFileSync(new URL("letters.json", import.meta.url), "utf8"));
 
 const INNER = 25, OUTER = 43, HALF = 2.1195; // the core's edges, and half a coil's width in the logo
-const f = (n) => +n.toFixed(2), put = (d, to) => d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => to(+x, +y).map(f).join(","));
+const f4 = (n) => +n.toFixed(4), f = (n) => +n.toFixed(2), put = (d, to) => d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => to(+x, +y).map(f).join(","));
 // A coil's tails sit at y 1.189 and 8.508, which land on the core's inner and outer edges.
 const core = `<circle class="core" r="34" fill="none" stroke-width="18"/>`;
 
@@ -28,6 +28,7 @@ function winding({ coils, scale, fat = 0, short = 0 }) {
   return {
     closed: `<path ${copper} d="${all}${coil(step / 2)}"/>`,
     open: (end) => `<path ${copper} d="${all}${lead(end)}"/>`,
+    level, wire,
     behind: (end) => `<path ${copper} d="M30 ${f(level - wire / 2)}H${f(end)}v${f(wire)}H30z"/>`,
   };
 }
@@ -38,8 +39,12 @@ const ALONE = "<style>.ink{fill:#1a1a1a}.core{stroke:#1a1a1a}.copper{fill:#f5590
 export const icon = (size = FULL) => `<svg viewBox="-51 -51 102 102" xmlns="http://www.w3.org/2000/svg">${ALONE}${core}${winding(size).closed}</svg>`;
 
 /** The ring once per page, for `ring()` to draw anywhere at any size. */
-export const ringDefs = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ring" viewBox="-47 -47 94 94">${core}${winding(FULL).closed}</symbol></svg>`;
-export const ring = (kind) => `<svg class="ring ${kind}" viewBox="0 0 94 94" aria-hidden="true"><use href="#ring"/></svg>`;
+export const ringDefs = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ring" viewBox="-47 -47 94 94">${core}${winding(FULL).closed}</symbol><symbol id="source" viewBox="-47 -47 94 94" overflow="visible">${winding(FULL).behind(47)}${core}${winding(FULL).open(47)}</symbol></svg>`;
+/** A ring its two wires leave as they do in the wordmark. Whatever they run on into continues them at this height either
+ * side of the axis and this width, both as shares of the ring's size. */
+export const LEADS = { level: f4(winding(FULL).level / 94), wire: f4(winding(FULL).wire / 94) };
+export const source = () => ring("source", "source");
+export const ring = (kind, id = "ring") => `<svg class="ring ${kind}" viewBox="0 0 94 94" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 /** One coil of a straight winding: exactly one pitch wide, so it repeats into a coil of any length. */
 export const coilTile = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.284 0 4.239 9.697" preserveAspectRatio="none"><path fill="#f5590a" d="${COIL}"/></svg>`;

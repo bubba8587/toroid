@@ -36,7 +36,7 @@ h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; }
 
 /* chains: a line with a stop per step */
 .chains { gap: clamp(5rem, 12vh, 8rem); } .chains > header { display: grid; gap: 1.6rem; } .chain { display: grid; gap: 1rem; } .chain h3 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; } h4 { font-size: 1.32rem; font-weight: 800; letter-spacing: -.015em; margin-top: 3rem; }
-.graph { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4.6rem 0; margin-top: 2.4rem; } .cables { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .cables path { fill: none; stroke: var(--amber); stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; } .bead { fill: var(--ink); stroke: var(--paper); stroke-width: 3; }
+.graph { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4.6rem 0; margin-top: 2.4rem; } .cables { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .cables path { fill: none; stroke: var(--amber); stroke-linecap: square; } .bead { fill: var(--ink); stroke: var(--paper); stroke-width: 3; }
 .step { position: relative; padding: 38px 1.7rem 0 0; display: grid; align-content: start; gap: .6rem; } .stop { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); } .trigger .stop { background: none; } .end-stop .stop { background: var(--paper); border: 3px solid var(--ink); }
 .step h5 { margin: 0; font-size: 1.26rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; } .places { display: grid; gap: .3rem; } .places span { display: flex; align-items: center; gap: .5rem; line-height: 1.22; } .places .icon { width: 21px; height: 21px; } .config { color: var(--soft); line-height: 1.38; }
 .blank { display: block; width: 100%; height: 88px; } .gap { fill: var(--paper); stroke: var(--soft); stroke-width: 2.4; stroke-dasharray: .1 5.2; stroke-linecap: round; }
@@ -52,8 +52,8 @@ h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; }
 .rod { height: 34px; background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat; }
 .rod i { display: block; height: 100%; width: calc(var(--loops) * 14.86px + 18px); background: url("COIL_TILE") 9px 0 / 14.86px 100% repeat-x content-box, linear-gradient(light-dark(#1a1a1a, #2c2c2c) 0 0) center / 100% 75.5% no-repeat; background-clip: content-box, border-box; padding: 0 9px; background-origin: content-box, border-box; background-position: 0 0, center; }
 .ring { display: block; overflow: visible; } .ring .core, .core { stroke: light-dark(var(--ink), var(--paper)); } .copper { fill: var(--amber); }
-.cables { z-index: 1; } .stop { z-index: 2; } .trigger .stop { z-index: 0; }
-.source { position: absolute; width: 54px; height: 54px; left: -18px; top: -18px; }
+.cables { z-index: 0; } .stop { z-index: 1; } .cables.front { z-index: 2; }
+.source { position: absolute; --size: 60px; width: var(--size); height: var(--size); left: calc(9px - var(--size) / 2); top: calc(9px - var(--size) / 2); }
 .area h3 span { justify-self: start; width: fit-content; background: var(--amber); color: #121212; font-weight: 650; padding: .08em .42em; margin-bottom: .55rem; }
 .hard { position: relative; width: 100vw; margin-left: calc(50% - 50vw); padding: clamp(3.5rem, 9vw, 8rem) max(clamp(1.25rem, 4.5vw, 5rem), calc(50vw - 740px + clamp(1.25rem, 4.5vw, 5rem))); background: var(--amber); color: #121212; overflow: clip; --copper: #121212; }
 .hard > * { position: relative; } .hard .lead { max-width: 44ch; } .slab { position: absolute; width: clamp(15rem, 27vw, 28rem); right: -4vw; bottom: -10vw; }
@@ -65,7 +65,7 @@ h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; }
 @media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fork .step:nth-of-type(6) { grid-column: 3; } }
 @media (min-width: 1151px) { .fork .step:nth-of-type(6) { grid-column: 5; } }
 @media (max-width: 700px) {
-  .first { grid-column: span 2; } .hard { padding-bottom: 42vw; } .slab { width: 62vw; right: -14vw; bottom: -30vw; }
+  .source { --size: 54px; rotate: 90deg; } .first { grid-column: span 2; } .hard { padding-bottom: 42vw; } .slab { width: 62vw; right: -14vw; bottom: -30vw; }
   body { gap: 7rem; } .top { min-height: 92vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.8rem 1.4rem; } .area h3, .form h3 { font-size: 1.22rem; } 
   .domain > header, .set, .set.many, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .set.one .words { grid-column: 1; } .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 2.4rem; } .set { gap: 3.4rem; } .domains { margin-top: 3rem; }
   .fork .step:nth-of-type(6) { grid-column: 1; } .graph { gap: 2.1rem; } .step { padding: 0 0 0 2.6rem; } .step h5 { min-height: 18px; margin-top: -2px; } .step.dead { margin-left: 2.6rem; }
