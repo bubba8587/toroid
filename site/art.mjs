@@ -1,10 +1,11 @@
 // The drawings: the toroid icon, an icon per area, and a diagram per process of what it does to an artifact.
 const f1 = (n) => +n.toFixed(1);
 
-/** The toroid: a gold core with copper wound all the way round. */
-export function toroid() {
-  const turns = Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * 2 * Math.PI, b = a + 0.1; return `M${f1(23 * Math.cos(a))} ${f1(23 * Math.sin(a))}L${f1(46 * Math.cos(b))} ${f1(46 * Math.sin(b))}`; }).join("");
-  return `<svg class="toroid" viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid"><circle r="34.5" fill="none" stroke="#f5b914" stroke-width="19"/><path d="${turns}" fill="none" stroke="#74390f" stroke-width="6.4" stroke-linecap="round"/><path d="${turns}" fill="none" stroke="#c96f35" stroke-width="4.2" stroke-linecap="round"/><path d="${turns}" fill="none" stroke="#f3bd95" stroke-width="1" stroke-linecap="round"/></svg>`;
+/** The toroid: an amber core wound in ink. Standing alone it carries its own ink, light on a dark page. */
+export function toroid(alone = false) {
+  const turns = Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * 2 * Math.PI, b = a + 0.13; return `M${f1(22 * Math.cos(a))} ${f1(22 * Math.sin(a))}L${f1(46 * Math.cos(b))} ${f1(46 * Math.sin(b))}`; }).join("");
+  const style = alone ? "<style>svg{color:#1a1a1a}@media(prefers-color-scheme:dark){svg{color:#ededed}}</style>" : "";
+  return `<svg class="toroid" viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${style}<circle r="34" fill="none" stroke="#f5b914" stroke-width="18"/><path d="${turns}" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/></svg>`;
 }
 
 const AREA = {
@@ -24,38 +25,42 @@ const AREA = {
 };
 export const areaIcon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${AREA[name]}</svg>`;
 
-// Solid is what is, dashed what should be, dotted what could be; gray is what was there, color what the process made.
-const box = (cls, x, y, w = 34, h = w, r = 6) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
-const wire = (x1, y1, x2, y2) => `<path class="wire" d="M${x1} ${y1}${y1 === y2 ? "" : `L${x1 + 10} ${y1}L${x2 - 10} ${y2}`}H${x2}"/>`;
-const end = (x, y) => `<circle class="end" cx="${x}" cy="${y}" r="4"/>`;
-const link = (y1 = 40, y2 = 40) => wire(79, y1, 121, y2) + end(79, y1) + end(121, y2);
-const frame = (x, y, s) => `<path class="look" d="M${x} ${y + 11}v-11h11M${x + s - 11} ${y}h11v11M${x + s} ${y + s - 11}v11h-11M${x + 11} ${y + s}h-11v-11"/>`;
-const L = 40, R = 126, Y = 23;
-const nest = (x, cls = "is") => box("should", x - 7, Y - 7, 48, 48, 10) + box(cls, x, Y);
-const tick = (x, y) => `<path class="tick" d="M${x} ${y}l5 5 9-10"/>`;
-const tiles = (spots, cls) => spots.map(([x, y], i) => box(i === 0 ? "is" : cls, x, y, 15, 15, 3)).join("");
+// Solid is what is, dashed what should be, dotted what could be. Gray was already there; amber is new content.
+const box = (cls, x, y, w = 34, h = w, r = 5) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const wire = (x1, y1, x2, y2) => `<path class="wire" d="M${x1} ${y1}${y1 === y2 ? "" : `L${x1 + 9} ${y1}L${x2 - 9} ${y2}`}H${x2}"/><circle class="end" cx="${x2}" cy="${y2}" r="3.2"/>`;
+const link = (y1 = 40, y2 = 40) => wire(80, y1, 119, y2);
+const frame = (x, y, s) => `<path class="wire" d="M${x} ${y + 11}v-11h11M${x + s - 11} ${y}h11v11M${x + s} ${y + s - 11}v11h-11M${x + 11} ${y + s}h-11v-11"/>`;
+const L = 40, R = 128, Y = 23;
+const nest = (x, cls) => box("should", x - 7, Y - 7, 48, 48, 9) + box(cls, x, Y);
+const tick = (x, y, cls = "tick") => `<path class="${cls}" d="M${x} ${y}l5 5 9-10"/>`;
+const tiles = (spots) => spots.map(([x, y], i) => box(i ? "was" : "is", x, y, 15, 15, 3)).join("");
+const bars = (first) => [14, 33, 52].map((y, i) => box(i === first ? "is" : "was", first ? 36 : 128, y, 38, 13, 3)).join("");
 const ART = {
   Observe: box("is", 83, Y) + frame(70, 10, 60),
   Search: box("should", 83, Y) + frame(70, 10, 60),
-  Ponder: box("could", 40, 30, 28) + box("could", 84, 12, 38, 38, 7) + box("could", 136, 36, 24, 24, 5),
-  Prove: box("is", 28, 4, 30) + box("should", 28, 46, 30) + wire(65, 19, 119, 40) + wire(65, 61, 119, 40) + end(65, 19) + end(65, 61) + end(119, 40) + nest(133),
-  Decide: box("could", 44, 1, 22, 22, 5) + box("could", 44, 29, 22, 22, 5) + box("could", 44, 57, 22, 22, 5) + link() + box("should", R + 2, Y),
-  Add: link() + box("is", R + 2, Y),
-  Prune: box("was", L, Y) + link(),
-  Deduplicate: box("was", 40, 2) + box("was", 40, 44) + wire(79, 19, 121, 40) + wire(79, 61, 121, 40) + end(79, 19) + end(79, 61) + end(121, 40) + box("is", R + 2, Y),
-  Split: `<path class="was" d="M46 16h28v24H40V22a6 6 0 0 1 6-6z"/><path class="is" d="M40 42h34v16a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6z"/>` + wire(81, 28, 121, 19) + wire(81, 53, 121, 61) + end(81, 28) + end(81, 53) + end(121, 19) + end(121, 61) + box("was", 128, 5, 34, 28) + box("is", 128, 47, 34, 28),
-  Replace: box("was", L, Y) + link() + `<circle class="is" cx="146" cy="40" r="18"/>`,
-  Revise: box("was", L, Y) + link() + box("was", R + 2, Y) + `<path class="is" d="M128 42h34v9a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6z"/>`,
-  Predict: box("could", L, Y) + link() + box("could", R + 2, Y) + tick(138, 40),
-  Review: box("was", 40, 23) + `<circle class="who" cx="57" cy="70" r="6"/>` + link() + nest(135) + `<circle class="who live" cx="152" cy="75" r="0"/>` + tick(145, 40).replace("tick", "tick on"),
-  Ratify: box("was", L, Y) + link() + box("was", R + 2, Y) + `<circle class="is" cx="161" cy="24" r="12"/>` + tick(154, 24).replace("tick", "tick on"),
-  Triage: [14, 33, 52].map((y, i) => box(i === 2 ? "is" : "was", 36, y, 38, 13, 4)).join("") + link() + [14, 33, 52].map((y, i) => box(i === 0 ? "is" : "was", 128, y, 38, 13, 4)).join(""),
-  Append: box("was", L, 16, 34, 34) + link(33, 33) + box("was", R + 2, 16) + box("is", R + 2, 53, 34, 14, 4),
-  Fork: box("was", L, Y) + wire(79, 40, 121, 19) + wire(79, 40, 121, 61) + end(79, 40) + end(121, 19) + end(121, 61) + box("was", 128, 2) + box("is", 128, 44),
-  Upgrade: box("was", L, 34) + link(51, 29) + box("is", R + 2, 12) + `<path class="tick on" d="M138 33l7-8 7 8"/>`,
-  Revert: box("was", L, 12) + link(29, 51) + box("is", R + 2, 34) + `<path class="tick on" d="M149 44l-8 7 8 7"/>`,
-  Fix: box("should", 34, 16, 48, 48, 10) + box("was", 27, 32) + wire(90, 40, 118, 40) + end(90, 40) + end(118, 40) + nest(135),
-  Reorganize: tiles([[30, 8], [58, 20], [36, 44], [62, 54]], "was") + wire(86, 40, 121, 40) + end(86, 40) + end(121, 40) + tiles([[130, 24], [148, 24], [130, 42], [148, 42]], "was"),
-  Move: box("place", 28, 12, 56, 56, 9) + box("could", 39, 23) + wire(84, 40, 116, 40) + end(84, 40) + end(116, 40) + box("place", 116, 12, 56, 56, 9) + box("is", 127, 23),
+  Ponder: box("could", 40, 30, 28) + box("could", 84, 12, 38, 38, 6) + box("could", 136, 36, 24, 24, 5),
+  Prove: box("is", 28, 4, 30) + box("should", 28, 46, 30) + wire(64, 19, 118, 40) + wire(64, 61, 118, 40) + nest(133, "is"),
+  Decide: [1, 29, 57].map((y) => box("could", 44, y, 22, 22, 4)).join("") + link() + box("should made", R, Y),
+  Add: wire(66, 40, 119, 40) + box("new", R, Y),
+  Prune: box("was", L, Y) + wire(80, 40, 134, 40),
+  Deduplicate: box("was", L, 2) + box("was", L, 44) + wire(80, 19, 119, 40) + wire(80, 61, 119, 40) + box("was", R, Y),
+  Split: '<path class="was" d="M45 14h24a5 5 0 0 1 5 5v20H40V19a5 5 0 0 1 5-5z"/><path class="is" d="M40 41h34v20a5 5 0 0 1-5 5H45a5 5 0 0 1-5-5z"/>' + wire(80, 27, 119, 19) + wire(80, 53, 119, 61) + box("was", R, 6, 34, 26) + box("is", R, 48, 34, 26),
+  Replace: box("was", L, Y) + link() + '<circle class="new" cx="146" cy="40" r="18"/>',
+  Revise: box("was", L, Y) + link() + box("was", R, Y) + `<path class="new" d="M${R} 42h34v10a5 5 0 0 1-5 5h-24a5 5 0 0 1-5-5z"/>`,
+  Predict: box("could", L, Y) + link() + box("could", R, Y) + tick(R + 11, 40),
+  Review: box("is", L, Y) + '<circle class="who" cx="57" cy="70" r="5"/>' + link() + nest(135, "is") + tick(145, 40, "tick on"),
+  Ratify: box("was", L, Y) + link() + box("was", R, Y) + `<circle class="new" cx="${R + 34}" cy="24" r="12"/>` + tick(R + 27, 24, "tick ink"),
+  Triage: bars(2) + link() + bars(0),
+  Append: box("was", L, 14) + link(31, 31) + box("was", R, 14) + box("new", R, 51, 34, 14, 4),
+  Fork: box("was", L, Y) + wire(80, 40, 119, 19) + wire(80, 40, 119, 61) + box("was", R, 2) + box("was", R, 44),
+  Upgrade: box("was", L, 34) + link(51, 29) + box("new", R, 12) + `<path class="tick ink" d="M${R + 10} 33l7-8 7 8"/>`,
+  Revert: box("was", L, 12) + link(29, 51) + box("is", R, 34) + `<path class="tick on" d="M${R + 21} 43l-8 8 8 8"/>`,
+  Fix: box("should", 34, 16, 48, 48, 9) + box("was", 25, 34) + wire(90, 40, 119, 40) + nest(135, "new"),
+  Reorganize: tiles([[30, 8], [58, 20], [36, 44], [62, 54]]) + wire(86, 40, 120, 40) + tiles([[130, 24], [148, 24], [130, 42], [148, 42]]),
+  Move: box("place", 26, 12, 56, 56, 8) + box("could", 37, 23) + wire(86, 40, 112, 40) + box("place", 118, 12, 56, 56, 8) + box("was", 129, 23),
 };
-export const processArt = (name) => `<svg class="art" viewBox="0 0 200 80" aria-hidden="true">${ART[name]}</svg>`;
+// Where each drawing starts, so it lines up with the words under it.
+const LEFT = { Observe: 69, Search: 69, Prove: 27, Decide: 43, Add: 65, Triage: 35, Fix: 24, Reorganize: 29, Move: 25 };
+export const processArt = (name) => `<svg class="art" viewBox="${LEFT[name] ?? 39} -2 158 84" aria-hidden="true">${ART[name]}</svg>`;
+// A chain not made yet, in the dots of what could be.
+export const blankChain = () => `<svg class="blank" viewBox="0 0 1320 90" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><circle class="new" cx="14" cy="45" r="9"/><path class="could" d="M30 45H1302"/>${[1, 2, 3, 4, 5].map((i) => `<circle class="gap" cx="${i * 256 + 14}" cy="45" r="9"/>`).join("")}</svg>`;

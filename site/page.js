@@ -1,27 +1,24 @@
-// Draws each chain's cables between its cards, angled as Solenoid's are, with a bead for the agent walking them.
-const still = matchMedia("(prefers-reduced-motion: reduce)"), NS = "http://www.w3.org/2000/svg";
+// Draws the line through each chain's stops, with a bead for the agent walking it.
+const still = matchMedia("(prefers-reduced-motion: reduce)"), NS = "http://www.w3.org/2000/svg", K = 12;
 const make = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
 function draw(graph) {
-  const svg = graph.querySelector(".cables"), base = graph.getBoundingClientRect();
-  const cards = [...graph.querySelectorAll(".step")].map((el) => { const r = el.getBoundingClientRect(); return { el, l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, b: r.bottom - base.top }; });
+  const svg = graph.querySelector(".cables"), base = graph.getBoundingClientRect(), column = getComputedStyle(graph).gridTemplateColumns.split(" ").length === 1;
+  const stops = [...graph.querySelectorAll(".step")].map((el) => { const r = el.querySelector(".stop").getBoundingClientRect(); return { el, x: r.left + 9 - base.left, y: r.top + 9 - base.top, top: el.getBoundingClientRect().top - base.top }; });
   svg.replaceChildren();
   let walk = "";
-  for (const { el, ...b } of cards) for (const from of (el.dataset.from ?? "").split(",").filter(Boolean)) {
-    const a = cards[from], ya = a.t + 24, yb = b.t + 24;
-    let d;
-    if (a.r <= b.l && (ya === yb || b.l - a.r < 90)) {
-      const mid = (a.r + b.l) / 2, k = Math.min(12, Math.abs(yb - ya) / 2), s = Math.sign(yb - ya);
-      d = `M${a.r} ${ya}` + (ya === yb ? "" : `H${mid - k}L${mid} ${ya + s * k}V${yb - s * k}L${mid + k} ${yb}`) + `H${b.l}`;
-    }
-    else if (Math.abs(a.l - b.l) < 4) d = `M${a.l + 19} ${a.b}V${b.t}`;
-    else if (el.classList.contains("end") && b.l - a.l < 60) d = `M${a.l + 19} ${a.b}V${yb - 12}L${a.l + 31} ${yb}H${b.l}`;
-    else { const mid = b.t - 24, k = 12, out = Math.min(a.r + 22, base.width + 14), into = Math.max(b.l - 22, -14); d = `M${a.r} ${ya}H${out - k}L${out} ${ya + k}V${mid - k}L${out - k} ${mid}H${into + k}L${into} ${mid + k}V${yb - k}L${into + k} ${yb}H${b.l}`; }
-    svg.append(make("path", { d, style: `--live:${getComputedStyle(a.el).getPropertyValue("--live")}` }));
-    if (el.querySelector(".out") || el === cards.at(-1).el) walk += (walk ? "L" : "M") + d.slice(1);
-  }
+  stops.forEach((b, i) => { for (const from of b.el.dataset.from.split(",").filter(Boolean)) {
+    const a = stops[from], into = b.x - 26;
+    let d = `M${a.x} ${a.y}`;
+    if (column) d += b.x === a.x ? `V${b.y}` : `V${b.y - K}L${a.x + K} ${b.y}H${b.x}`;
+    else if (a.y === b.y) d += i - from === 1 ? `H${b.x}` : `L${a.x + 24} ${a.y - 24}H${b.x - 24}L${b.x} ${b.y}`; // over a dead end
+    else if (b.x > a.x) d += `H${into - K}L${into} ${a.y + K}V${b.y - K}L${into + K} ${b.y}H${b.x}`;
+    else { const out = base.width + (matchMedia("(max-width: 1150px)").matches ? 8 : 22), edge = stops.some((s) => s.y === a.y && s.x > a.x + 1) ? Math.min(...stops.filter((s) => s.y === a.y && s.x > a.x + 1).map((s) => s.x)) - 26 : out, mid = b.top - 38; d += `H${edge - K}L${edge} ${a.y + K}V${mid - K}L${edge - K} ${mid}H${into + K}L${into} ${mid + K}V${b.y - K}L${into + K} ${b.y}H${b.x}`; }
+    svg.append(make("path", { d }));
+    if (!b.el.classList.contains("dead")) walk += (walk ? "L" : "M") + d.slice(1);
+  } });
   if (walk && !still.matches && !graph.classList.contains("fork")) {
-    const bead = make("circle", { r: 7, class: "bead" });
-    bead.append(make("animateMotion", { path: walk, dur: `${cards.length * 1.9}s`, repeatCount: "indefinite" }));
+    const bead = make("circle", { r: 8, class: "bead" });
+    bead.append(make("animateMotion", { path: walk, dur: `${stops.length * 2}s`, repeatCount: "indefinite" }));
     svg.append(bead);
   }
 }

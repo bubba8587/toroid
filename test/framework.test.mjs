@@ -8,6 +8,7 @@ const processes = F.processes.domains.flatMap((d) => d.processes.map((p) => p.na
 
 test("the text's counts match the lists", () => {
   assert.match(F.intro, new RegExp(`\\b${areas.length} areas\\b`));
+  assert.ok(F.about.includes(`${areas.length} areas and ${processes.length} distinct processes`));
   assert.equal(processes.length, 11);
   assert.match(F.processes.text, /^Eleven processes, in four domains/);
   assert.equal(F.processes.domains.length, 4);

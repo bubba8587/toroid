@@ -1,5 +1,7 @@
 {
-  "title": "Software Factory Logical Framework",
+  "title": "Toroid",
+  "tagline": "A logical framework for software factories",
+  "about": "Toroid is an effort to break down the nebulous concept of “software factories” into 13 areas and 11 distinct processes for you to chain together for your own creations.",
   "intro": "A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.",
   "areas": [
     { "name": "Pure Visuals", "owns": "How the product looks: whatever a retheme throws out", "example": "Color, type, spacing, icon and animation style" },
