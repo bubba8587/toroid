@@ -80,7 +80,7 @@ function page() {
 ${read("site/page.css")}</style>
 </head>
 <body>
-<header class="top"><div class="brand">${toroid()}<h1>${F.title}</h1></div><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
+<header class="top"><h1 aria-label="${F.title}"><span aria-hidden="true">${F.title.replace("o", toroid())}</span></h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
 <section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${html(F.intro)}</p></header>
 ${F.areas.map((a, i) => `<article class="area">${areaIcon(a.name)}<h3><span>${i + 1}</span>${esc(a.name)}</h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p></article>`).join("\n")}
 </div></section>
