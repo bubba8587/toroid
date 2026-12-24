@@ -20,6 +20,7 @@ function draw(graph) {
   back.replaceChildren(); front.replaceChildren();
   const walk = [];
   stops.forEach((b, i) => { for (const n of from(b.el)) {
+    if (b.el.matches(".next.dead")) continue; // the endings' wires already run where its dots would
     const a = stops[n], into = b.x - 26, points = [[a.x, a.y]], to = (...p) => points.push(...p);
     if (column) { if (b.x !== a.x) to([a.x, b.y - K], [a.x + K, b.y]); }
     else if (a.y === b.y) { if (i - n > 1) to([a.x + 24, a.y - 24], [b.x - 24, a.y - 24]); } // over a dead end
@@ -36,11 +37,11 @@ function draw(graph) {
     if (!left.has(i)) trim(points, 10, true);
     for (const [svg, side] of [[back, -1], [front, 1]]) svg.append(make("path", { d: line(beside(points, side * LEADS.level * size)), "stroke-width": LEADS.wire * size }));
   } });
-  if (walk.length && !still.matches && !graph.classList.contains("fork")) {
+  if (walk.length && !still.matches && !graph.matches(".fork, .branch")) {
     const bead = make("circle", { r: 8, class: "bead" });
     bead.append(make("animateMotion", { path: line(walk), dur: `${stops.length * 2}s`, repeatCount: "indefinite" }));
     front.append(bead);
   }
 }
-const graphs = [...document.querySelectorAll(".graph")], all = () => graphs.forEach((g) => g && draw(g));
+const graphs = [...document.querySelectorAll(".graph")], all = () => graphs.forEach(draw);
 new ResizeObserver(all).observe(document.body); document.fonts.ready.then(all); all();
