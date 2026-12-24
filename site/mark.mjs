@@ -35,7 +35,8 @@ function winding({ coils, scale, fat = 0, short = 0 }) {
 export const FULL = { coils: 22, scale: (2 * Math.PI) / 22 / (HALF * (1 / INNER + 1 / OUTER)) }, SMALL = { coils: 14, scale: 2.45, fat: 1.7, short: 0.05 };
 const ALONE = "<style>.ink{fill:#1a1a1a}.core{stroke:#1a1a1a}.copper{fill:#f5590a;}@media(prefers-color-scheme:dark){.ink{fill:#ededed}.core{stroke:#121212}}</style>";
 
-/** The ring by itself. SMALL is for the browser tab and nothing bigger. */
+/** The ring by itself. FULL down to 52 pixels across, where its wire gets thinner than 2 pixels and starts to blur; SMALL
+ * below that. The wordmark is always FULL. */
 export const icon = (size = FULL) => `<svg viewBox="-51 -51 102 102" xmlns="http://www.w3.org/2000/svg">${ALONE}${core}${winding(size).closed}</svg>`;
 
 /** The ring once per page, for `ring()` to draw anywhere at any size. */
