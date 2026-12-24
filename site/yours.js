@@ -33,7 +33,10 @@ function pickProcess(name) {
   render();
 }
 const grow = (box) => { box.style.height = 0; box.style.height = `${box.scrollHeight + 2}px`; };
-const ending = (s) => /ends the chain/i.test(s.config);
+const ENDS = /\.?\s*ends the chain\.?/i, ending = (s) => ENDS.test(s.config);
+/** Whether a step ends the chain is part of its config, in the words the examples use. */
+const endIt = (s) => { s.config = ending(s) ? s.config.replace(ENDS, "") : (s.config ? s.config.replace(/\.?\s*$/, ". ") : "") + "Ends the chain"; };
+function shift(by) { const [s] = chain.steps.splice(at, 1); at += by; chain.steps.splice(at, 0, s); render(); }
 function render() {
   const key = yours.contains(document.activeElement) ? document.activeElement.dataset.key : null, { steps } = chain, step = steps[at];
   const trigger = el("textarea", { rows: 1, placeholder: "schedule", "aria-label": "Trigger", "data-key": "trigger", oninput: (e) => { chain.trigger = e.target.value.replace(/\s+/g, " "); grow(e.target); draw(graph); save(); } }, chain.trigger);
@@ -54,8 +57,8 @@ function render() {
   const notes = el("div", { class: "notes" }, forms.map((x) => drawn(`<div><h5>${x.name}</h5><p>${x.text}</p></div>`)), shown.map((p) => drawn(p.html)));
   const copy = el("button", { type: "button", "data-key": "copy", disabled: !steps.length, onclick: async () => { await navigator.clipboard.writeText(markdown()); copy.textContent = "Copied"; setTimeout(() => (copy.textContent = "Copy"), 1600); } }, "Copy");
   const panel = el("div", { class: "panel" }, el("div", { class: "groups" }, DATA.domains.map((d) => group(d.name, row(d.processes.map((p) => p.name)))), group("Child forms", row(DATA.forms.map((x) => x.name))),
-    el("fieldset", { disabled: !step }, group("Areas", everyArea.map((a) => chip(a, !!step?.areas.includes(a), () => { toggle(step.areas, a); render(); }, areaMark(a)))), el("div", { class: "group" }, el("label", { for: "config" }, "Config"), config)),
-    el("div", { class: "acts" }, copy, el("button", { type: "button", "data-key": "remove", disabled: !step, onclick: () => { steps.splice(at, 1); render(); } }, "Remove"), el("button", { type: "button", "data-key": "clear", disabled: !steps.length && !chain.trigger, onclick: () => { load(); render(); } }, "Clear"))), notes);
+    el("fieldset", { disabled: !step }, group("Areas", everyArea.map((a) => chip(a, !!step?.areas.includes(a), () => { toggle(step.areas, a); render(); }, areaMark(a)))), el("div", { class: "group" }, el("label", { for: "config" }, "Config"), el("div", {}, config, chip("Ends the chain", !!step && ending(step), () => { endIt(step); render(); })))),
+    el("div", { class: "acts" }, copy, ...[["Earlier", -1], ["Later", 1]].map(([name, by]) => el("button", { type: "button", "data-key": name, disabled: !step || !steps[at + by], onclick: () => shift(by) }, name)), el("button", { type: "button", "data-key": "remove", disabled: !step, onclick: () => { steps.splice(at, 1); render(); } }, "Remove"), el("button", { type: "button", "data-key": "clear", disabled: !steps.length && !chain.trigger, onclick: () => { load(); render(); } }, "Clear"))), notes);
   yours.replaceChildren(graph, panel);
   graphs[graphs.length - 1] = graph;
   grow(trigger); draw(graph); save();

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { areaIcon, blankChain, processArt } from "./site/art.mjs";
 import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
 
+const SITE = "https://bubba8587.github.io/toroid/";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 export const F = JSON.parse(read("framework.json"));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -17,7 +18,7 @@ export const NEEDS = { Decide: { after: ["Search"], bound: "Comes after a Search
 const listed = (p) => p.suggested.length > 2;
 
 function readme() {
-  const out = ['# <img src="wordmark.svg" width="560" alt="Toroid">', "", `**${F.tagline}**`, "", F.about, "", F.intro, "", "| # | Area | Owns | For example |", "|---|---|---|---|"];
+  const out = [`# <a href="${SITE}"><img src="wordmark.svg" width="560" alt="Toroid"></a>`, "", `**${F.tagline}**`, "", F.about, "", `[${SITE.slice(8, -1)}](${SITE})`, "", F.intro, "", "| # | Area | Owns | For example |", "|---|---|---|---|"];
   F.areas.forEach((a, i) => out.push(`| ${i + 1} | ${a.name} | ${a.owns} | ${a.example} |`));
   for (const { link } of F.areas) if (link) out.push("", linked(link, (t) => `[${t}](${link.url})`));
   out.push("", `## ${F.operations.title}`, "", F.operations.text, "", `## ${F.processes.title}`, "", F.processes.text);
@@ -89,6 +90,12 @@ function page() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${F.title}: ${F.tagline}</title>
 <meta name="description" content="${esc(F.about)}">
+<link rel="canonical" href="${SITE}">
+<meta property="og:type" content="website"><meta property="og:url" content="${SITE}">
+<meta property="og:title" content="${F.title}"><meta property="og:description" content="${F.tagline}">
+<meta property="og:image" content="${SITE}social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${F.title}: ${F.tagline}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon(SMALL))}">
 <style>
 ${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComponent(coilTile())}`)}</style>
