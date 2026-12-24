@@ -37,13 +37,20 @@ const ALONE = "<style>.ink{fill:#1a1a1a}.core{stroke:#1a1a1a}.copper{fill:#f5590
 /** The ring by itself. SMALL is for the browser tab and nothing bigger. */
 export const icon = (size = FULL) => `<svg viewBox="-51 -51 102 102" xmlns="http://www.w3.org/2000/svg">${ALONE}${core}${winding(size).closed}</svg>`;
 
+/** The ring once per page, for `ring()` to draw anywhere at any size. */
+export const ringDefs = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ring" viewBox="-47 -47 94 94">${core}${winding(FULL).closed}</symbol></svg>`;
+export const ring = (kind) => `<svg class="ring ${kind}" viewBox="0 0 94 94" aria-hidden="true"><use href="#ring"/></svg>`;
+
+/** One coil of a straight winding: exactly one pitch wide, so it repeats into a coil of any length. */
+export const coilTile = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.284 0 4.239 9.697" preserveAspectRatio="none"><path fill="#f5590a" d="${COIL}"/></svg>`;
+
 /** The wordmark. One wire runs over the letters and one behind them, `tail` units past the last. */
 export function wordmark({ alone = false, tail = 110 } = {}) {
   const gap = -30, unit = 6.734, centre = LETTERS.T.w + 215;
   let x = centre + 317, letters = `<path d="${LETTERS.T.d}"/>`;
   for (const c of "roid") { letters += `<path transform="translate(${f(x)})" d="${LETTERS[c].d}"/>`; x += LETTERS[c].w + gap; }
-  const end = x - gap + tail, reach = (end - centre) / unit, ring = (body) => `<g transform="translate(${f(centre)} -250) scale(${unit})">${body}</g>`;
+  const end = x - gap + tail, reach = (end - centre) / unit, place = (body) => `<g transform="translate(${f(centre)} -250) scale(${unit})">${body}</g>`;
   const { open, behind } = winding(FULL);
   return `<svg class="wordmark" viewBox="22 -742 ${f(alone ? end - 22 : x - gap - 22)} 842" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${alone ? ALONE : ""}` +
-    `${ring(behind(reach))}<g class="ink">${letters}</g>${ring(core + open(reach))}</svg>`;
+    `${place(behind(reach))}<g class="ink">${letters}</g>${place(core + open(reach))}</svg>`;
 }

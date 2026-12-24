@@ -8,7 +8,8 @@ function draw(graph) {
   let walk = "";
   stops.forEach((b, i) => { for (const from of b.el.dataset.from.split(",").filter(Boolean)) {
     const a = stops[from], into = b.x - 26;
-    let d = `M${a.x} ${a.y}`;
+    const off = a.el.classList.contains("trigger") ? 14 : 0; // the trigger's wire leaves its ring at the inner edge
+    let d = column ? `M${a.x} ${a.y + off}` : `M${a.x + off} ${a.y}`;
     if (column) d += b.x === a.x ? `V${b.y}` : `V${b.y - K}L${a.x + K} ${b.y}H${b.x}`;
     else if (a.y === b.y) d += i - from === 1 ? `H${b.x}` : `L${a.x + 24} ${a.y - 24}H${b.x - 24}L${b.x} ${b.y}`; // over a dead end
     else if (b.x > a.x) d += `H${into - K}L${into} ${a.y + K}V${b.y - K}L${into + K} ${b.y}H${b.x}`;
