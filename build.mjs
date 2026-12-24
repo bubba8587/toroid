@@ -83,7 +83,7 @@ ${read("site/page.css")}</style>
 <body>
 <header class="top"><h1>${wordmark()}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
 <section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${html(F.intro)}</p></header>
-${F.areas.map((a, i) => `<article class="area">${areaIcon(a.name)}<h3><span>${i + 1}</span>${esc(a.name)}</h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p></article>`).join("\n")}
+${F.areas.map((a, i) => `<article class="area">${areaIcon(a.name)}<h3><span${i < 9 ? ' data-pad="0"' : ""}>${i + 1}</span>${esc(a.name)}</h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p></article>`).join("\n")}
 </div></section>
 <section><h2>${F.operations.title}</h2><p class="lead">${esc(F.operations.text)}</p></section>
 <section id="processes"><h2>${F.processes.title}</h2><p class="lead">${esc(F.processes.text)}</p>

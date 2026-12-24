@@ -1,4 +1,5 @@
 @font-face { font-family: Atkinson; src: url(fonts/atkinson.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Atkinson Mono; src: url(fonts/atkinson-mono.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 :root { color-scheme: light dark; --paper: light-dark(#fafafa, #121212); --dot: light-dark(#d6d6d6, #303030); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #f5590a; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper) radial-gradient(circle, var(--dot) 1.2px, #0000 1.7px) 0 0 / 32px 32px; }
@@ -40,11 +41,17 @@ h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; }
 .step h5 { margin: 0; font-size: 1.26rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; } .places { display: grid; gap: .3rem; } .places span { display: flex; align-items: center; gap: .5rem; line-height: 1.22; } .places .icon { width: 21px; height: 21px; } .config { color: var(--soft); line-height: 1.38; }
 .blank { display: block; width: 100%; height: 88px; } .gap { fill: var(--paper); stroke: var(--soft); stroke-width: 2.4; stroke-dasharray: .1 5.2; stroke-linecap: round; }
 
+/* the plates: whatever labels, counts or sets something is in mono */
+.tagline, .area h3 span, .example, .suggested, .places, .config, .step > p, .ranks li::before, .facts { font-family: Atkinson Mono, ui-monospace, monospace; }
+.tagline { font-weight: 600; font-size: clamp(1.15rem, 2.35vw, 2.1rem); letter-spacing: -.045em; }
+.area h3 span { display: block; font-size: 1rem; font-weight: 500; margin-bottom: .3rem; } .area h3 span::before { content: attr(data-pad); }
+.example, .suggested, .config, .places, .step > p { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
+
 @media (max-width: 1150px) { .areas > header { grid-column: span 2; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fork .step:nth-of-type(6) { grid-column: 3; } }
 @media (min-width: 1151px) { .fork .step:nth-of-type(6) { grid-column: 5; } }
 @media (max-width: 700px) {
-  body { gap: 7rem; } .top { min-height: 92vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.8rem 1.4rem; } .area h3, .form h3 { font-size: 1.22rem; } .area h3 span { display: block; font-size: 1rem; }
+  body { gap: 7rem; } .top { min-height: 92vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.8rem 1.4rem; } .area h3, .form h3 { font-size: 1.22rem; } 
   .domain > header, .set, .set.many, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .set.one .words { grid-column: 1; } .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 2.4rem; } .set { gap: 3.4rem; } .domains { margin-top: 3rem; }
-  .graph { gap: 2.1rem; } .step { padding: 0 0 0 2.6rem; } .step h5 { min-height: 18px; margin-top: -2px; } .step.dead { margin-left: 2.6rem; }
+  .fork .step:nth-of-type(6) { grid-column: 1; } .graph { gap: 2.1rem; } .step { padding: 0 0 0 2.6rem; } .step h5 { min-height: 18px; margin-top: -2px; } .step.dead { margin-left: 2.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
