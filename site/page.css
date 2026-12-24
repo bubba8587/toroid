@@ -1,5 +1,5 @@
 @font-face { font-family: Atkinson; src: url(fonts/atkinson.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-:root { color-scheme: light dark; --paper: light-dark(#fafafa, #121212); --dot: light-dark(#d6d6d6, #303030); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #f5b914; }
+:root { color-scheme: light dark; --paper: light-dark(#fafafa, #121212); --dot: light-dark(#d6d6d6, #303030); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #ee7a1f; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper) radial-gradient(circle, var(--dot) 1.2px, #0000 1.7px) 0 0 / 32px 32px; }
 body { margin: 0 auto; max-width: 1480px; padding: 0 clamp(1.25rem, 4.5vw, 5rem) 6rem; display: grid; gap: clamp(8rem, 22vh, 15rem); color: var(--ink); font: 400 1.0625rem/1.5 Atkinson, system-ui, sans-serif; }

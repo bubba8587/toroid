@@ -5,7 +5,7 @@ const f1 = (n) => +n.toFixed(1);
 export function toroid(alone = false) {
   const turns = Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * 2 * Math.PI, b = a + 0.13; return `M${f1(22 * Math.cos(a))} ${f1(22 * Math.sin(a))}L${f1(46 * Math.cos(b))} ${f1(46 * Math.sin(b))}`; }).join("");
   const style = alone ? "<style>svg{color:#1a1a1a}@media(prefers-color-scheme:dark){svg{color:#ededed}}</style>" : "";
-  return `<svg class="toroid" viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${style}<circle r="34" fill="none" stroke="#f5b914" stroke-width="18"/><path d="${turns}" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/></svg>`;
+  return `<svg class="toroid" viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${style}<circle r="34" fill="none" stroke="#ee7a1f" stroke-width="18"/><path d="${turns}" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/></svg>`;
 }
 
 const AREA = {
