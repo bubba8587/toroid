@@ -62,9 +62,21 @@ h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; }
   .slab { animation: turn linear both; animation-timeline: view(); }
 } }
 
+/* the chain a visitor makes */
+button, input, textarea { font: 500 .93rem/1.3 Atkinson Mono, ui-monospace, monospace; letter-spacing: -.02em; color: inherit; } button { cursor: pointer; } :disabled { cursor: default; opacity: .38; } fieldset:disabled { opacity: .38; } fieldset:disabled :disabled { opacity: 1; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: inherit; }
+input, textarea { display: block; resize: none; overflow: hidden; width: 100%; min-width: 0; padding: .3em 0; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; } ::placeholder { color: var(--soft); opacity: 1; }
+#yours .step h5 button { font: inherit; letter-spacing: inherit; text-align: left; background: none; border: 0; padding: 0; } #yours .step h5 button::before { content: ""; position: absolute; inset: 0 1rem 0 -4px; } #yours .step h5 button:hover { text-decoration: underline var(--amber) .14em; text-underline-offset: .2em; }
+#yours .step.next h5 { color: var(--soft); } .next .stop { background: var(--paper); border: 2.4px dotted var(--soft); } #yours .at .stop { outline: 3px solid var(--amber); outline-offset: 4px; } .cables path.could { stroke: var(--soft); stroke-width: 2.4; stroke-linecap: round; }
+.unmet { justify-self: start; background: var(--amber); color: #121212; padding: .2em .5em; } #yours .config:empty, #yours .places:empty { display: none; }
+.panel { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem clamp(1.6rem, 3.4vw, 3.4rem); margin-top: 4rem; align-items: start; } .groups { display: grid; gap: 1.25rem; min-width: 0; } .group { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; gap: .5rem; } .group > div { display: flex; flex-wrap: wrap; gap: .45rem; } .group b, .group label { font-weight: 750; }
+.chip, .acts button, .use { display: inline-flex; align-items: center; gap: .45em; padding: .38em .65em; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 0; } .chip .icon { width: 18px; height: 18px; } .chip:hover:enabled, .acts button:hover:enabled, .use:hover { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); } .chip[aria-pressed=true] { background: var(--amber); border-color: var(--amber); color: #121212; }
+.acts { display: flex; gap: .45rem; margin-top: .8rem; } .use { vertical-align: middle; margin-left: 1rem; letter-spacing: -.02em; }
+.notes { display: grid; gap: 1.8rem; } .notes > div { display: grid; gap: .6rem; } .notes h5 { margin: 0; font-size: 1.42rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; } .notes .text { font-weight: 600; font-size: 1.15rem; } .notes ul { display: grid; gap: .35rem; }
+
 @media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fork .step:nth-of-type(6) { grid-column: 3; } }
 @media (min-width: 1151px) { .fork .step:nth-of-type(6) { grid-column: 5; } }
 @media (max-width: 700px) {
+  .panel { grid-template-columns: minmax(0, 1fr); margin-top: 3rem; } .group { grid-template-columns: minmax(0, 1fr); } .use { display: flex; margin: .8rem 0 0; }
   .source { --size: 54px; rotate: 90deg; } .first { grid-column: span 2; } .hard { padding-bottom: 42vw; } .slab { width: 62vw; right: -14vw; bottom: -30vw; }
   body { gap: 7rem; } .top { min-height: 92vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.8rem 1.4rem; } .area h3, .form h3 { font-size: 1.22rem; } 
   .domain > header, .set, .set.many, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .set.one .words { grid-column: 1; } .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 2.4rem; } .set { gap: 3.4rem; } .domains { margin-top: 3rem; }

@@ -16,7 +16,7 @@ function trim(points, by, end) {
 function draw(graph) {
   const [back, front] = graph.querySelectorAll(".cables"), base = graph.getBoundingClientRect(), column = getComputedStyle(graph).gridTemplateColumns.split(" ").length === 1;
   const stops = [...graph.querySelectorAll(".step")].map((el) => { const r = el.querySelector(".stop").getBoundingClientRect(); return { el, x: r.left + 9 - base.left, y: r.top + 9 - base.top, top: el.getBoundingClientRect().top - base.top }; });
-  const size = document.querySelector(".source").clientWidth, from = (el) => el.dataset.from.split(",").filter(Boolean), left = new Set(stops.flatMap((s) => from(s.el)).map(Number));
+  const size = document.querySelector(".source").clientWidth, from = (el) => el.dataset.from.split(",").filter(Boolean), left = new Set(stops.filter((s) => !s.el.classList.contains("next")).flatMap((s) => from(s.el)).map(Number));
   back.replaceChildren(); front.replaceChildren();
   const walk = [];
   stops.forEach((b, i) => { for (const n of from(b.el)) {
@@ -26,6 +26,11 @@ function draw(graph) {
     else if (b.x > a.x) to([into - K, a.y], [into, a.y + K], [into, b.y - K], [into + K, b.y]);
     else { const past = stops.filter((s) => s.y === a.y && s.x > a.x + 1).map((s) => s.x), edge = past.length ? Math.min(...past) - 26 : base.width + (matchMedia("(max-width: 1150px)").matches ? 8 : 22), mid = b.top - 38; to([edge - K, a.y], [edge, a.y + K], [edge, mid - K], [edge - K, mid], [into + K, mid], [into, mid + K], [into, b.y - K], [into + K, b.y]); }
     to([b.x, b.y]);
+    if (b.el.classList.contains("next")) { // not made yet, in the dots of what could be
+      trim(points, a.el.classList.contains("trigger") ? size * .62 : 17, false); trim(points, 17, true);
+      back.append(make("path", { d: line(points), class: "could" }));
+      continue;
+    }
     if (a.el.classList.contains("trigger")) trim(points, size * .49, false); else if (+n === 0) trim(points, 9, false);
     if (!b.el.classList.contains("dead")) walk.push(...points);
     if (!left.has(i)) trim(points, 10, true);
@@ -37,5 +42,5 @@ function draw(graph) {
     front.append(bead);
   }
 }
-const graphs = [...document.querySelectorAll(".graph")], all = () => graphs.forEach(draw);
+const graphs = [...document.querySelectorAll(".graph")], all = () => graphs.forEach((g) => g && draw(g));
 new ResizeObserver(all).observe(document.body); document.fonts.ready.then(all); all();

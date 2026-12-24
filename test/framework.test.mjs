@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { F, domainOf, outputs } from "../build.mjs";
+import { F, NEEDS, domainOf, outputs } from "../build.mjs";
 
 const areas = F.areas.map((a) => a.name);
 const processes = F.processes.domains.flatMap((d) => d.processes.map((p) => p.name));
@@ -32,10 +32,11 @@ test("every chain step uses defined processes and areas", () => {
   }
 });
 test("every Decide comes after a Search, every Prove after an Observe and a Search", () => {
-  const needs = { Decide: ["Search"], Prove: ["Observe", "Search"] };
+  const all = F.processes.domains.flatMap((d) => d.processes);
+  for (const [p, { bound }] of Object.entries(NEEDS)) assert.ok(all.find((x) => x.name === p).bounds.includes(bound), `${p}: ${bound}`);
   for (const c of F.chains.chains) c.steps.forEach(([p], i) => {
     const before = c.steps.slice(0, i).map((s) => s[0]);
-    for (const need of needs[p] ?? []) assert.ok(before.includes(need), `${c.name}, step ${i + 1}`);
+    for (const need of NEEDS[p]?.after ?? []) assert.ok(before.includes(need), `${c.name}, step ${i + 1}`);
   });
 });
 test("the built files are current (node build.mjs)", () => {
