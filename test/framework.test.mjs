@@ -33,11 +33,22 @@ test("every chain step uses defined processes and areas", () => {
 });
 test("every Decide comes after a Search, every Prove after an Observe and a Search", () => {
   const all = F.processes.domains.flatMap((d) => d.processes);
+  const parent = Object.fromEntries(F.childForms.forms.map((f) => [f.name, f.parent]));
   for (const [p, { bound }] of Object.entries(NEEDS)) assert.ok(all.find((x) => x.name === p).bounds.includes(bound), `${p}: ${bound}`);
   for (const c of F.chains.chains) c.steps.forEach(([p], i) => {
-    const before = c.steps.slice(0, i).map((s) => s[0]);
-    for (const need of NEEDS[p]?.after ?? []) assert.ok(before.includes(need), `${c.name}, step ${i + 1}`);
+    const before = c.steps.slice(0, i).filter(([, , cfg]) => !/\bends the chain\b/i.test(cfg)).flatMap(([names]) => names.split(", ").map((n) => parent[n] ?? n));
+    for (const name of p.split(", ").map((n) => parent[n] ?? n)) {
+      for (const need of NEEDS[name]?.after ?? []) assert.ok(before.includes(need), `${c.name}, step ${i + 1}`);
+    }
   });
+});
+test("internal links resolve and areas and domains are cross-linked", () => {
+  const html = outputs()["index.html"];
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(target), `broken anchor #${target}`);
+  for (const id of ["decisions", "specs", "functional-code", "tests", "dependencies", "docs", "queue", "learn", "choose", "balance", "refine"]) {
+    assert.ok(html.includes(`href="#${id}"`), `missing link to #${id}`);
+  }
 });
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);

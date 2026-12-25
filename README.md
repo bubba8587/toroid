@@ -6,20 +6,20 @@ Toroid is an effort to break down the nebulous concept of “software factories�
 
 [bubba8587.github.io/toroid](https://bubba8587.github.io/toroid/)
 
-A software project breaks into 13 areas, listed in order of importance. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area keeps its own owner, rules and scheduled automations.
+A software project breaks into 13 areas, listed in order of importance. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true—such as Decisions, Specs and UX/User Flow); others hold function (what implements and checks it—such as Functional code and Tests).
 
 | # | Area | Owns | For example |
 |---|---|---|---|
 | 1 | Decisions | What was chosen and why | Choices made, options rejected |
 | 2 | Specs | How each part of the product is meant to work, in enough detail to rebuild it | A feature’s behavior, architecture, file formats, rules every part follows |
-| 3 | UX/User Flow | What people see, read and do in the product: whatever survives a retheme | Screens, controls, labels, in-app help |
+| 3 | UX/User Flow | What users or agents see, read and do in the product, independent of code or theme | Flows, screens, CLI commands, API surfaces, labels, error messages, help |
 | 4 | Functional code | How the product works underneath | Logic, calculations, saving and loading |
 | 5 | Tests | What the product gets checked against | Acceptance checks, benchmarks, old sample files |
-| 6 | Playbook | How humans and agents work in the project | Skills, instructions, permissions, guardrails, budgets, area owners |
-| 7 | Audit | Risks and gaps that no single area can see | Security holes, areas that contradict each other, work nobody owns |
+| 6 | Playbook | How humans and agents work in the project | Skills, instructions, permissions, ratification rules, guardrails, budgets, area owners |
+| 7 | Audit | Meta-level checks and findings across areas | Commit-log provenance checks, security findings, areas out of sync, unowned work |
 | 8 | Dependencies | What the product relies on but doesn’t control | Packages, tax rates |
 | 9 | Pure Visuals | How the product looks: whatever a retheme throws out | Color, type, spacing, icon and animation style |
-| 10 | Builds and releases | How the product gets built, and what’s in each version | Build setup, automated checks, version contents |
+| 10 | Builds and releases | How the product gets built, and what’s in each version | Build setup, CI workflows, version contents |
 | 11 | Tools/scripts | What helps build the product but never ships | Generators, one-off scripts |
 | 12 | Docs | Recorded information that doesn’t live elsewhere | Research, background, how-tos |
 | 13 | Queue | Actionable content | Features, bugs, testable predictions |
@@ -48,12 +48,12 @@ Establishes what is true.
 Establishes what *should* be true.
 
 - Does not care about what *is* true (Observe).
-- Findings are ranked by provenance, then by area:
+- Findings are ranked by provenance:
     1. Human-ratified decisions, the ultimate arbiter of what should be true
     2. Other human-ratified artifacts
     3. Unratified human
     4. Unratified agent intent
-    5. Unratified agent code
+    5. Other unratified agent artifacts
     6. Unratified outside source
 - Within a rank, Docs and Queue come last.
 
@@ -143,19 +143,23 @@ A child form is a process with a preset configuration.
 - **Review:** a Prove by someone other than whoever did the work
 - **Ratify:** a human Decide that changes nothing but provenance
 - **Triage:** a Decide limited to the Queue
-- **Append:** an Add with the existing content locked
 - **Fork:** an Add that starts as a copy of an existing artifact
 - **Upgrade:** a Replace with a newer version of the same artifact
 - **Revert:** a Replace with an earlier version of the same artifact
+- **Append:** a Revise with the existing content locked
 - **Fix:** a Revise with the intent locked
 - **Reorganize:** a Revise with the result locked
 - **Move:** a Revise where only the location changes
 
-## The hard rule
+## The hard rules
 
 **Artifacts carry provenance labels, and every process must define how it handles provenance.**
 
-An artifact is any item in an area. They carry provenance labels (agent, human, outside source - all 3 can be human-ratified or not).
+An artifact is any item in an area. They carry provenance labels (agent, human, outside source - all 3 can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+
+**Your Playbook must define your ratification rules.**
+
+Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
 
 ## Example process chains
 
@@ -169,16 +173,17 @@ A process chain is a trigger and a sequence of processes, each with its areas an
 |---|---|---|
 | Observe | Dependencies, Functional code |  |
 | Search | Decisions, Specs, Queue |  |
-| Ponder | Dependencies | Compare alternatives, predict what breaks |
+| Ponder, Predict | Dependencies | Compare alternatives, predict what breaks |
 | Decide | Dependencies | Agent: minor versions, unused packages |
 | Add, Revise | Queue | Anything needing a human Decide. Ends the chain for that item |
 | Add, Prune, Deduplicate, Replace | Dependencies | Only what the agent Decided |
-| Revise | Functional code | Function only, limited to what the change broke |
-| Prove | Tests, Specs | Different agent |
+| Fix | Functional code | Limited to what the change broke |
+| Review | Tests, Specs |  |
 
 **Upgrade branch**
 
 - **Observe:** a newer version exists
+- **Search:** Decisions, Specs for any pin or rule on this dependency
 - **Ponder:** its release notes, for anything that affects the project
 - **Upgrade:** on a trial copy
 - **Observe:** Proven tests still pass
@@ -199,8 +204,8 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Add | Queue (DTE inbox) | If the intent is wrong or missing. Ends the chain |
 | Decide | Functional code | How to fix it, within the governing decision |
 | Add | Tests | The check that would have caught it |
-| Revise | Functional code | Cites the decision it serves |
-| Prove | Tests, Specs | Different agent, one ring deeper |
+| Fix | Functional code | Cites the decision it serves |
+| Review | Tests, Specs | Checks against the governing ring and its parent |
 | Revise | Queue | Close the item |
 
 ### Intent agent, using DTE
@@ -210,6 +215,8 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Process | Areas | Config |
 |---|---|---|
 | Search | Decisions, Specs | Its parents, plus everything the change would affect |
-| Decide | Decisions | Ring C or deeper. Anything above that, or human-ratified, needs a human |
+| Decide | Decisions | Ring C or deeper |
+| Add, Revise | Queue | Anything above Ring C, or human-ratified, needs a human. Ends the chain |
 | Add, Revise, Replace | Decisions, Specs | Records who decided |
 | Add | Queue | The function work this creates |
+| Revise | Queue | Close the DTE inbox item |

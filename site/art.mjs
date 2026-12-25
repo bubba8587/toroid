@@ -54,5 +54,14 @@ const ART = {
 // Where each drawing starts, so it lines up with the words under it.
 const LEFT = { Observe: 69, Search: 69, Prove: 27, Decide: 43, Add: 65, Triage: 35, Fix: 24, Reorganize: 29, Move: 25 };
 export const processArt = (name) => `<svg class="art" viewBox="${LEFT[name] ?? 39} -2 158 84" aria-hidden="true">${ART[name]}</svg>`;
+// A key for the five shapes used across all process and child-form diagrams.
+const SWATCHES = [
+  ["is", "What is"],
+  ["should", "What should be"],
+  ["could", "What could be"],
+  ["was", "Existing"],
+  ["new", "New"],
+];
+export const artLegend = () => `<ul class="legend" aria-label="Diagram key">${SWATCHES.map(([cls, label]) => `<li><svg class="swatch" viewBox="0 0 24 24" aria-hidden="true"><rect class="${cls}" x="3" y="3" width="18" height="18" rx="3.5"/></svg>${label}</li>`).join("")}</ul>`;
 // A chain not made yet, in the dots of what could be.
 export const blankChain = () => `<svg class="blank" viewBox="0 0 1320 90" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><use href="#ring" x="0" y="15" width="60" height="60"/><path class="could" d="M72 45H1302"/>${[1, 2, 3, 4, 5].map((i) => `<circle class="gap" cx="${i * 256 + 14}" cy="45" r="9"/>`).join("")}</svg>`;

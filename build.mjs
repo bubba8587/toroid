@@ -1,7 +1,7 @@
 // Builds README.md, the drawings and index.html from framework.json. Run: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { areaIcon, blankChain, processArt } from "./site/art.mjs";
+import { areaIcon, artLegend, blankChain, processArt } from "./site/art.mjs";
 import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
 
 const SITE = "https://bubba8587.github.io/toroid/";
@@ -13,11 +13,13 @@ const html = (s) => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
 export const domainOf = Object.fromEntries(F.processes.domains.flatMap((d) => d.processes.map((p) => [p.name, d.name])));
 for (const f of F.childForms.forms) domainOf[f.name] = domainOf[f.parent];
 const idOf = (name) => name.toLowerCase().replace(/[^a-z]+/g, "-");
-const NAMES = new RegExp(`\\b(${Object.keys(domainOf).join("|")})\\b`, "g");
-/** Every process or child form named in some text, linked to its definition, but for the one the text belongs to. */
+const NAMES = new RegExp(`\\b(${[...Object.keys(domainOf), ...F.areas.map((a) => a.name)].sort((a, b) => b.length - a.length).join("|")})\\b`, "g");
+const DOMAINS = new RegExp(`\\b(${F.processes.domains.map((d) => d.name).join("|")})\\b`, "g");
+/** Every process, child form or area named in some text, linked to its definition, but for the one the text belongs to. */
 const refs = (text, own) => text.replace(NAMES, (name) => (name === own ? name : `<a class="ref" href="#${idOf(name)}">${name}</a>`));
+const domainRefs = (text) => text.replace(DOMAINS, (name) => `<a class="ref" href="#${idOf(name)}">${name}</a>`);
 const linked = ({ text, name }, wrap) => esc(text).replace(name, wrap);
-// The bounds that put one process after others, for the chain a visitor makes and for the tests.
+// The bounds that put one process after others, verified by the tests.
 export const NEEDS = { Decide: { after: ["Search"], bound: "Comes after a Search." }, Prove: { after: ["Observe", "Search"], bound: "Needs both an Observe and a Search." } };
 // Suggestions that stand as sentences are listed; the rest follow the word inline.
 const listed = (p) => p.suggested.length > 2;
@@ -43,7 +45,7 @@ function readme() {
     for (const p of d.processes) out.push("", processMd(p));
   }
   out.push("", `## ${F.childForms.title}`, "", F.childForms.text, "", ...F.childForms.forms.map((f) => `- **${f.name}:** ${f.text}`));
-  out.push("", `## ${F.rule.title}`, "", `**${F.rule.rule}**`, "", F.rule.text, "", `## ${F.chains.title}`, "", F.chains.text);
+  out.push("", `## ${F.rules.title}`, ...F.rules.rules.flatMap((r) => ["", `**${r.rule}**`, "", r.text]), "", `## ${F.chains.title}`, "", F.chains.text);
   for (const c of F.chains.chains) {
     out.push("", `### ${c.name}`);
     if (c.text) out.push("", c.text);
@@ -61,7 +63,7 @@ function processHtml(p, alone) {
   const words = processWords(p).replace(/<(ul|p class="suggested"|div class="suggested")>[^]*$/, (rest) => refs(rest, p.name));
   return `<article class="process" id="${idOf(p.name)}">${processArt(p.name)}${alone ? `<div class="words">${words}</div>` : words}</article>`;
 }
-const places = (text) => `<div class="places">${text.split(", ").map((t) => `<span>${areaIcon(t.replace(/ \(.*\)$/, ""))}${esc(t)}</span>`).join("")}</div>`;
+const places = (text) => `<div class="places">${text.split(", ").map((t) => { const area = t.replace(/ \(.*\)$/, ""); return `<a class="ref" href="#${idOf(area)}">${areaIcon(area)}${esc(t)}</a>`; }).join("")}</div>`;
 // A small coil with a loop per process.
 const coil = (n) => `<div class="rod" aria-hidden="true"><i style="--loops:${n}"></i></div>`;
 // A stop on a chain: `from` is the stop the line reaches it from.
@@ -70,27 +72,20 @@ const graph = (stops, kind = "") => `<div class="graph${kind}"><svg class="cable
 function chain(c) {
   const [[key, value], ...facts] = c.facts;
   // A step that ends the chain hangs off the one before it, and the chain goes on past it.
-  const ends = (i) => /Ends the chain/.test(c.steps[i][2]);
+  const ends = (i) => /\bends the chain\b/i.test(c.steps[i][2]);
   const steps = c.steps.map(([p, a, config], i) => {
     let before = i - 1;
     while (before >= 0 && ends(before)) before--;
-    return stop(p, places(a) + (config ? `<p class="config">${esc(config)}</p>` : ""), before + 1, ends(i) ? "dead end-stop" : "");
+    return stop(p, places(a) + (config ? `<p class="config">${refs(esc(config))}</p>` : ""), before + 1, ends(i) ? "dead end-stop" : "");
   });
   const start = stop(`${key}:`, `<p>${esc(value)}</p>${facts.map(([k, v]) => `<p>${k}: ${esc(v)}</p>`).join("")}`, "", "trigger");
   const b = c.branch, acts = b ? b.steps.filter(([k]) => domainOf[k]).length : 0;
-  const branch = b ? `<h4>${b.name}</h4>${graph(b.steps.map(([k, v], i) => stop(`${k}:`, `<p>${esc(v)}</p>`, i ? Math.min(i, acts) - 1 : "", i < acts ? "" : `end-stop${i < b.steps.length - 1 ? " dead" : ""}`, "h5")), " fork")}` : "";
-  return `<article class="chain" data-chain="${esc(plain(c)).replace(/"/g, "&quot;")}"><h3>${esc(c.name)}</h3>${c.text ? `<p>${esc(c.text)}</p>` : ""}${graph([start, ...steps])}${branch}</article>`;
+  const branch = b ? `<h4>${b.name}</h4>${graph(b.steps.map(([k, v], i) => stop(`${k}:`, `<p>${refs(esc(v))}</p>`, i ? Math.min(i, acts) - 1 : "", i < acts ? "" : `ending end-stop${i < b.steps.length - 1 ? " dead" : ""}`, "h5")), " fork")}` : "";
+  return `<article class="chain"><h3>${esc(c.name)}</h3>${c.text ? `<p>${esc(c.text)}</p>` : ""}${graph([start, ...steps])}${branch}</article>`;
 }
-// What the page's own chain needs to know of the framework.
-export const data = () => ({
-  domains: F.processes.domains.map((d) => ({ name: d.name, processes: d.processes.map((p) => ({ name: p.name, md: processMd(p), html: `<div>${processWords(p)}</div>` })) })),
-  forms: F.childForms.forms, areas: F.areas.map((a) => ({ name: a.name, icon: areaIcon(a.name), owns: a.owns })), needs: NEEDS, rule: F.rule, ring: ring("source"),
-});
-const plain = (c) => JSON.stringify(savedChain(c));
-export const savedChain = (c) => [c.facts.map(([k, v], i) => (i ? `${k}: ${v}` : v)).join(". "), c.steps.map(([p, a, config]) => [p.split(", "), a.split(", ").map((x) => x.replace(/ \(.*\)$/, "")), config]),
-  ...(c.branch ? [[[c.branch.name, c.branch.steps.filter(([k]) => domainOf[k]).map(([k, v]) => [[k], [], v]), c.branch.steps.filter(([k]) => !domainOf[k])]]] : [])];
 const setKind = (n) => (n === 1 ? " one" : n > 4 ? " many" : "");
 const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="#own">$&</a>');
+const markRule = (s) => esc(s).replace(/provenance labels|ratification rules/, "<mark>$&</mark>");
 function page() {
   return `<!doctype html>
 <html lang="en">
@@ -109,31 +104,30 @@ function page() {
 <style>
 ${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComponent(coilTile())}`)}</style>
 </head>
-<body>
+<body id="top">
 ${ringDefs()}
 <header class="top"><h1>${wordmark()}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
 <main>
-<section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${html(F.intro)}</p></header>
+<section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${refs(html(F.intro))}</p></header>
 ${F.areas.map((a, i) => `<article class="area${a.link ? " first" : ""}" id="${idOf(a.name)}">${areaIcon(a.name)}<h3><span${i < 9 ? ' data-pad="0"' : ""}>${i + 1}</span>${esc(a.name)}</h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p>${a.link ? `<p class="link">${linked(a.link, (t) => `<a href="${a.link.url}">${t}</a>`)}</p>` : ""}</article>`).join("\n")}
 </div></section>
-<section><h2>${F.operations.title}</h2><p class="lead">${esc(F.operations.text)}</p></section>
-<section id="processes"><h2>${F.processes.title}</h2><p class="lead">${esc(F.processes.text)}</p>
+<section id="operations" class="ops"><h2>${F.operations.title}</h2><p class="lead">${refs(esc(F.operations.text))}</p></section>
+<section id="processes"><h2>${F.processes.title}</h2><p class="lead">${domainRefs(esc(F.processes.text))}</p>${artLegend()}
 <div class="domains">
-${F.processes.domains.map((d) => `<div class="domain">${coil(d.processes.length)}<header><p><b>${d.name}</b> <span>${esc(d.text)}</span></p></header><div class="set${setKind(d.processes.length)}">\n${d.processes.map((p) => processHtml(p, d.processes.length === 1)).join("\n")}</div></div>`).join("\n")}
+${F.processes.domains.map((d) => `<div class="domain" id="${idOf(d.name)}">${coil(d.processes.length)}<header><p><b>${d.name}</b> <span>${esc(d.text)}</span></p></header><div class="set${setKind(d.processes.length)}">\n${d.processes.map((p) => processHtml(p, d.processes.length === 1)).join("\n")}</div></div>`).join("\n")}
 </div></section>
-<section><h2>${F.childForms.title}</h2><p class="lead">${esc(F.childForms.text)}</p>
+<section id="forms"><h2>${F.childForms.title}</h2><p class="lead">${esc(F.childForms.text)}</p>
 <div class="forms">${F.childForms.forms.map((f) => `<article class="form" id="${idOf(f.name)}">${processArt(f.name)}<h3>${f.name}</h3><p>${refs(esc(f.text), f.name)}</p></article>`).join("\n")}</div></section>
-<section class="hard"><h2>${F.rule.title}</h2><p class="rule">${esc(F.rule.rule).replace("provenance labels", "<mark>provenance labels</mark>")}</p><p class="lead">${esc(F.rule.text)}</p>${ring("slab")}</section>
+<section id="rule" class="hard"><h2>${F.rules.title}</h2>${F.rules.rules.map((r) => `<div class="hard-rule"><p class="rule">${markRule(r.rule)}</p><p class="lead">${esc(r.text)}</p></div>`).join("\n")}${ring("slab")}</section>
 <section id="chains" class="chains"><header><h2>${F.chains.title}</h2><p class="lead">${esc(F.chains.text)}</p></header>
 ${F.chains.chains.map(chain).join("\n")}
+<figure id="own" class="closing">${blankChain()}<figcaption>For your own creations</figcaption></figure>
 </section>
-<section id="own" class="chains"><h2>For your own creations</h2><div id="yours">${blankChain()}</div></section>
 </main>
-<footer><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></footer>
+<footer><nav aria-label="Sections"><a href="#top">Top</a><a href="#areas">Areas</a><a href="#processes">Processes</a><a href="#forms">Child forms</a><a href="#chains">Chains</a></nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
 <script type="module">
 const LEADS = ${JSON.stringify(LEADS)};
-const DATA = ${JSON.stringify(data()).replace(/</g, "\\u003c")};
-${read("site/chain.mjs").replace(/^export /gm, "")}${read("site/page.js")}${read("site/yours.js")}</script>
+${read("site/page.js")}</script>
 </body>
 </html>
 `;
