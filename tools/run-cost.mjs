@@ -2,6 +2,8 @@
 //
 //   node tools/run-cost.mjs <transcript.jsonl>... [--items <n>] [--match <regex>]
 //
+// By cause: setup is what was loaded before any work, read once and carried through every turn; material is what the run
+// read after that, and carried; writing is what it wrote.
 // By process: an agent that writes the step it is starting on a line of its own, "[Observe]", has every turn from there
 // charged to that step. Without marks the run is one total. --match charges the turns whose commands match a pattern, such
 // as "vitest|cargo test", which is an upper bound: a turn that also did other work is counted whole.
@@ -50,6 +52,8 @@ export function runCost(text, { match } = {}) {
     const hits = match ? waits.filter((c) => match.test(c.command)) : [];
     if (hits.length) { out.matched.turns++; out.matched.cost += cost; out.matched.waited += hits.reduce((n, c) => n + c.waited, 0); }
   }
+  const setup = out.setup * (WEIGHT.fresh + WEIGHT.reread * Math.max(0, out.turns - 1)), writing = out.written * WEIGHT.written;
+  out.byCause = { setup, material: out.cost - setup - writing, writing };
   return out;
 }
 
@@ -62,6 +66,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const r = runCost(readFileSync(file, "utf8"), { match: pattern && new RegExp(pattern) });
     console.log(`${path.basename(file)}: ${k(r.cost)} weighted tokens${items ? `, ${k(r.cost / items)} an item` : ""}, ${r.turns} turns, ${r.minutes.toFixed(1)} min`);
     console.log(`  setup ${k(r.setup)}; read ${k(r.fresh)}, re-read ${k(r.reread)}, wrote ${k(r.written)}; waited ${min(r.waited)} on tools`);
+    console.log(`  by cause: ${Object.entries(r.byCause).map(([name, cost]) => `${name} ${pct(cost, r.cost)}`).join(", ")}`);
     if (Object.keys(r.byProcess).length > 1) for (const [name, p] of Object.entries(r.byProcess)) console.log(`  ${name.padEnd(12)} ${k(p.cost).padStart(6)}  ${pct(p.cost, r.cost).padStart(4)}  ${p.turns} turns, waited ${min(p.waited)}`);
     if (pattern) console.log(`  matching /${pattern}/: at most ${k(r.matched.cost)} (${pct(r.matched.cost, r.cost)}) in ${r.matched.turns} turns, waited ${min(r.matched.waited)} (${pct(r.matched.waited, r.waited)} of all waiting)`);
   }

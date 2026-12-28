@@ -1,150 +1,192 @@
 # Layer 2: production
 
-*Draft 3, 2026-12-28. Agent-made and unratified. Nothing in `framework.json` or on the site has changed.*
+*Draft 4, 2026-12-28. Agent-made and unratified. `framework.json` and the site are unchanged. The measurements and sources are in [layer-2-evidence.md](layer-2-evidence.md).*
 
-Layer 1 is logic: areas, processes and provenance. It holds even if nothing is scarce. Layer 2 is what happens when that logic is put into production with limited resources. Every term in bold is an established one from manufacturing or operations.
+Layer 1 says which processes a chain runs, over which areas, and in what order. A factory calls that a **routing**. It says nothing about what the work costs, what gets in its way or how long it waits.
 
-**Where a rule belongs:** true with nothing scarce, layer 1. True wherever something is scarce, layer 2. Different with your people, tools or budget, your Playbook.
+Layer 2 does. It takes a routing and makes it producible: **a route sheet, a control plan and a cost.**
 
-## Layer 1 in shop terms
-
-| Toroid | Shop floor |
-|---|---|
-| Process chain | **Routing**: the ordered operations a job goes through |
-| Playbook | **Standard work** |
-| Provenance labels | **Lot traceability** |
-| Human-ratified | A **released drawing**: locked, and changed only by an **engineering change order** |
-| Observe | **Inspection** |
-| Search | Pulling the current drawing from **document control** |
-| Ponder, Predict | **Failure mode and effects analysis (FMEA)** |
-| Prove | **Conformance inspection**, the part against the drawing |
-| Decide | **Disposition** |
-| Revise | **Rework** |
-| Prune | **Scrap** |
-
-## The six scarce resources
-
-| Resource | In production terms | How it runs short |
+| | True when | Example |
 |---|---|---|
-| **Files** | A machine in a **job shop** | It takes one operation at a time |
-| **Context** | **Work in process** on the bench | It has a **holding cost**: an agent pays again, every turn, for everything it has read |
-| **Attention** | **Skilled labor** | Its **capacity** is fixed in the short run, so work queues for it |
-| **Machines** | **Work centers**: the actual computers | **Finite capacity**: a build or test run occupies one |
-| **Time** | **Lead time** | Most of it is usually **queue time**, not work |
-| **Money** | **Operating budget** | Tokens, paid dependencies, hired reviewers and designers |
+| **Layer 1** | Nothing is scarce | Learn processes change nothing |
+| **Layer 2** | Something is scarce | A file takes one change at a time |
+| **Your Playbook** | It’s your people, tools and budget | 25 items to a lot |
 
-**Agents aren’t on the list.** Labor is what most factories run short of. Here it can be added in seconds, and its limit is tokens, a **variable cost** that comes out of money.
+Every bold term below is an established one from manufacturing or operations.
 
-**What money can buy:** tokens, more machines, and attention, by **subcontracting** a reviewer or designer. It can’t buy a second turn on the same file. It buys time only on the **critical path**.
+## Resources
 
-## Plant layout
+Six things run short, in three ways.
 
-- **Production flow analysis.** Groups machines and parts by the routes past jobs really took, not by how the parts look. *Here:* group files by which ones past work changed together, not by topic.
-- **Cellular manufacturing.** Each group becomes a cell that can finish its own family of parts. *Here:* each group of files gets its own queue and one worker at a time, so cells run side by side.
-- **Feeder lines and final assembly.** Subassemblies are made in parallel and joined at the end. *Here:* agents deliver source. Anything generated from everyone’s work is built once, at merge.
-- **Monument.** Equipment so big that all work has to come and wait for it. *Here:* a file nearly every job has to change. Break it up, or take it out of the route.
+| Resource | On a shop floor | How it’s limited |
+|---|---|---|
+| **Files** | A machine | **Renewable, capacity of one.** One change at a time, then it’s free again |
+| **Machines** | A machine | **Renewable.** The actual computers: builds, test runs, servers |
+| **Attention** | Skilled labor | **Renewable, and fixed.** Only so much a day, and it can’t be copied |
+| **Context** | **Work in process** | Limited in each run, and it has a **carrying cost** |
+| **Money** | The budget | **Nonrenewable.** It buys tokens, paid dependencies, reviewers and designers |
+| **Time** | **Lead time** | What’s left when the others are settled: work plus waiting |
 
-**Learn is nondestructive testing.** It changes nothing, so any number of runs can Learn from the same files at once. Only Balance and Refine have to wait for a turn.
+- **Agents aren’t scarce.** They’re labor you can add in seconds, limited only by the money for tokens.
+- **Money can’t buy a second turn on a file.** It buys machines, tokens and **subcontracted** attention.
 
-## Lot sizing
+## What a run costs
 
-- **Economic production quantity.** The batch size where setup cost and holding cost balance. *Here:* too few items, and loading the agent is most of the bill. Too many, and it pays to carry everything it has read.
-- **SMED (single-minute exchange of die).** Move setup work outside the time the machine is stopped, and small batches become affordable. *Here:* prepare before the agent starts, and load only what its chain needs.
-- **Kitting.** Gather a job’s parts before it reaches the station. *Here:* hand the agent the files and rulings its job needs, so it doesn’t spend context looking.
-- **Go/no-go gauge.** Passes or fails a part without measuring it, so no skilled inspector is needed. *Here:* a script that says whether there’s anything for an agent to do.
+> **Reading + carrying + writing**
+>
+> what it holds at the end × the price of reading
+> \+ turns × what it holds on average × the price of re-reading
+> \+ what it writes × the price of writing
 
-## Scheduling
+This predicted seven measured runs to within 3%. It leaves five ways to make a run cheaper:
 
-- **Theory of constraints, the five focusing steps.** Identify the constraint, exploit it, subordinate everything else to it, elevate it, repeat. *Here:* on a solo project the constraint is usually the human’s attention.
-- **Drum-buffer-rope.** The constraint sets the pace, a small buffer keeps it from running dry, and new work is released only as fast as it can take it. *Here:* keep a few prepared questions ready for the human, not a hundred.
-- **CONWIP (constant work in process).** A cap on the jobs in a line: one leaves before another enters. *Here:* cap open questions and unmerged runs.
-- **Crashing.** Paying to shorten a job. It only helps on the critical path. *Here:* more agents on work nothing is waiting for saves no time.
-- **Make or buy.** *Here:* build it, take a dependency, or pay a person.
+1. **Set up lighter.** Whatever is loaded before work starts is carried through every turn.
+2. **Bring less material.** Read the part, not the whole file.
+3. **Take fewer turns.** Do several things in one.
+4. **Write less.** Writing costs the most per token.
+5. **Split the run.** Two short runs carry less than one long one.
 
-## Quality control
+## What each process takes and leaves
 
-- **Self-check, then successive check.** The worker checks the obvious, and the next station, which didn’t do the work, judges it. *Here:* the maker confirms it compiles and looks at it. Someone else Reviews it.
-- **Poka-yoke.** A device that makes the mistake impossible. *Here:* a hook that refuses the edit, not a sentence that forbids it.
-- **Jidoka and andon.** Stop at the defect and signal for help. *Here:* a break goes to the front of its cell’s queue before new work starts.
-- **Nonconforming material.** Tag it, hold it, and let a **material review board** decide. *Here:* an item a Prove couldn’t settle is tagged and held, never passed.
-- **Reinspection after rework.** *Here:* after a chain changes something, Observe it again before you Prove anything about it.
-- **First-pass yield and rolled throughput yield.** The share of work that’s right the first time, and those shares multiplied across every step. *Here:* count the runs whose work had to be undone.
+| Process | Takes | Leaves behind |
+|---|---|---|
+| **Observe, Search** | Context. Observe may need a machine | Nothing changed, so any number can share a file |
+| **Ponder** | Writing | Nothing changed |
+| **Prove** | Context for both sides at once | Nothing changed |
+| **Decide** | Attention, if it’s human | A wait, if it’s human |
+| **Add** | A new file, which nobody else is waiting for | More to read |
+| **Prune** | The file | Less to read |
+| **Deduplicate** | Every file it merges | Less to read, but **one file where there were several** |
+| **Split** | The file | **Several files where there was one** |
+| **Replace, Revise** | The file | A file others may have Learned from, now out of date |
 
-## Fast work, slow inspection
+So Balance processes also rearrange the plant. Split adds capacity. Prune makes every later run cheaper. Deduplicate does both kinds of good and one kind of harm: less to carry, but a longer line for what’s left.
 
-Frontline work runs at the speed of thought. Testing runs at the speed of a computer, and human review at the speed of a person. Tie them together and everything runs at the slowest one’s pace.
+## Rules
 
-- **Unpaced line.** Stations with different **cycle times** each work at their own speed, with a **buffer** between them, so a slow one doesn’t stall a fast one. *Here:* agents keep merging, and merged work nobody has inspected yet is the buffer.
-- **Off-line inspection.** Parts are checked at a separate station while the line keeps moving. *Here:* one chain owns the tests. The frontline does only the **self-check**.
-- **Fast tracking.** Overlapping work that would normally wait its turn. It saves time and risks rework. *Here:* the next job starts before the last one is inspected. That’s a good trade when rework is cheap.
-- **Off-line rework.** A failed part is repaired at its own station, not on the line. *Here:* a break becomes a job for a new, small run, not for the agent that moved on.
-- **Economic inspection interval.** Inspect too often and you pay for inspecting. Too rarely, and more work is built on each defect. The total cost has one lowest point. *Here:* tune the Tests chain to it. Run often enough, off-line inspection is nearly in-process.
+### Layout
 
-### Why rework is cheap here
+**Group files by the work that touches them, not by topic.**
 
-A bad casting is scrap. Bad code is patched, and the patch costs about what it would have cost at the time. A study of 171 software projects found no consistent sign that issues fixed later took more effort.
+- **Production flow analysis:** use the record of past work to see which files change together. Each group is a **cell**, with its own queue.
+- Two chains interfere only where one changes an area the other changes or Learns from.
+- A file nearly every job has to change is a **monument**. Split it, or take it out of the routing.
+- What’s generated from everyone’s work belongs to **final assembly**. Make it once, at merge.
 
-It stops being cheap in three cases, so inspect before these:
+*Suggested:* **5S** the areas agents read most. Everything there is paid for on every run.
 
-1. **Other work is stacked on it,** and has to be redone too.
-2. **A human has to look again.** Attention isn’t cheap to spend twice.
-3. **It leaves the factory:** a release, a payment, a deletion.
+### Lot size
 
-### Inline or off-line: let the cost decide
+**A lot is as many items as one run finishes well.**
 
-Inspect off-line when
+- **Economic production quantity:** a small lot wastes its setup, and a large one pays to carry its material.
+- Large lots also lose quality. Once a run starts skimping, it skimps on everything after.
+- Cheaper setup makes smaller lots affordable (**SMED**).
 
-> test turns per job × cost of a test turn **>** share of jobs that need repair × cost of a repair run
+*Suggested:* **split the lot** across parallel runs when time matters more than tokens.
 
-plus each job’s share of the inspection run. Turns get dearer as a run’s context grows, so testing inline costs a long run most.
+### Preparation
 
-*Example, with numbers from one project:* a test turn cost small runs about 40,000 weighted tokens. At three a job, that’s 120,000. A small run of any kind cost about 450,000. So off-line wins on tokens if fewer than about one job in four needs repair, and cheaper setup moves that in its favor. It wins on time either way, because the frontline stops waiting.
+**Do everything that can be done before the run, before the run.**
 
-## Cost accounting
+- **External setup:** give each chain only the tools and instructions it uses.
+- **Kitting:** hand over the files and rulings the job needs, so the run doesn’t spend context finding them.
+- **Go/no-go gauge:** if a script can tell whether there’s work, run it first. A “no” should cost nothing.
 
-Tokens settle how a chain is set up, so they have to be measured, not estimated.
+### Flow
 
-- **Activity-based costing.** Charge cost to the activity that caused it, not to the job as a whole. *Here:* the cost of each process in a chain. `node tools/run-cost.mjs <transcript>` reads it from a run’s log, if the agent marks each step it starts with a line like `[Observe]`.
-- **Cost driver.** The thing that makes an activity’s cost go up. *Here:* context times turns. Re-reading is the largest cost in long runs.
-- **Cost of quality.** Prevention and inspection on one side, failures on the other. *Here:* compare what the tests cost with what they caught.
+**Protect the constraint. Everything else can wait for it.**
 
-## Human in the loop
+- **Theory of constraints:** find what limits the whole, get the most from it, and expect it to move. For one person with many agents, it’s usually attention.
+- **CONWIP:** cap what’s waiting on the constraint. Past the cap, stop feeding it.
+- Waiting has three causes, by **Kingman’s formula**: how uneven the work is, how busy the station is, and how long each job takes. For a human, that means questions in one format, fewer of them, and each one quick to answer.
+- Speeding up work that nothing waits on (**crashing** off the **critical path**) saves no time.
 
-This is **staffing**, not a different routing. The steps stay the same, and what changes is which stations a human works. Each one is skilled labor with a queue in front of it, so staff it on purpose.
+### Inspection
+
+**Separate fast work from slow inspection, and let cost say how far apart.**
+
+- Agents work at the speed of thought. Tests run at the speed of a computer, and review at the speed of a person. On an **unpaced line** each keeps its own speed, with a **buffer** of uninspected work between them.
+- **Off-line inspection** has its own chain. The frontline does only a **self-check**: it compiles, and it looks right.
+- The inspector didn’t do the work (**successive check**), and can’t be bypassed (**poka-yoke**).
+- How often to inspect has one cheapest answer, the **economic inspection interval**. Often enough, off-line is nearly in-process.
+- Whatever is changed is **reinspected**: Observe it again before Proving anything about it.
+- What couldn’t be Proven is **nonconforming** until someone Decides. Tag it. Never pass it.
+
+**Rework is cheap here.** Bad code is patched, not scrapped, so finding a defect later usually costs about the same. There are three exceptions, and each is a **hold point**, where work stops until it’s inspected:
+
+1. Other work is about to be stacked on it.
+2. A human would have to look twice.
+3. It’s leaving the factory: a release, a payment, a deletion.
+
+**Inspect off-line when**
+
+> test turns per job × cost of a test turn
+> **is more than**
+> share of jobs needing repair × cost of a repair + the job’s share of the inspection run
+
+### Staffing
+
+**Human in the loop is staffing, not a different routing.** The steps stay the same. What changes is which stations a person works.
+
+- Every station a human staffs is a queue. Put people where their judgment changes the result.
+- **Make or buy** applies to attention too: a paid reviewer or designer is subcontracted capacity.
+
+## The two sheets
+
+Layer 1 gives a chain its trigger, steps, areas and config. Layer 2 adds these.
+
+**Route sheet**
+
+| Field | Question it answers |
+|---|---|
+| Cell | Which files does it hold? |
+| Lot size | How many items in one run? |
+| Gauge | What script says there’s work? |
+| Kit | What is it handed before it starts? |
+| Staffing | Which steps does a person do? |
+| Standard cost | What should one item cost, in tokens and minutes? |
+
+**Control plan**
+
+| Field | Question it answers |
+|---|---|
+| Self-check | What does the run check itself? |
+| Inspection | What is checked, by which chain, and how often? |
+| Hold points | What must be inspected before going on? |
+| Reaction plan | What happens when it fails, and who does it? |
+
+*A real one:* a chain that removes finished items from a backlog.
+
+| Field | First version | After measuring |
+|---|---|---|
+| Lot size | A section, 4 to 18 items | Up to 25 items a script picked |
+| Gauge | None | A script that lists items whose code has changed |
+| Kit | The whole backlog | Those items, and the changes since |
+| Setup | 63,000 tokens | 16,000, with only its own tools |
+| Standard cost | 26,000 to 106,000 an item | Not measured yet |
+| Hold point | A second agent checks each removal | The same |
+
+## Engineering a chain
+
+This is **method study**, and it’s a chain of Toroid processes itself.
+
+| Step | Process | Do |
+|---|---|---|
+| **Select** | Decide | Pick the chain that costs most, or that the constraint waits on |
+| **Record** | Observe | Run it as it is. Charge tokens and waiting to each process and area (**activity-based costing**) |
+| **Examine** | Prove | Compare it with its standard cost. Which of reading, carrying and writing is it? |
+| **Develop** | Ponder, Decide | Change one field of its sheets |
+| **Install** | Revise | Update the chain and the Playbook |
+| **Maintain** | Observe | Measure again. Count what had to be undone (**first-pass yield**) |
+
+`node tools/run-cost.mjs <transcript>` does the recording.
+
+**Measurement is the arbiter.** A rule here is a place to start. When a measured run disagrees with it, the run wins.
 
 ## Where the analogy breaks
 
-- **Material copies for free.** Ten agents can work from the same original.
-- **There’s almost no scrap.** Deming’s “cease dependence on inspection” assumes a defect wastes the part. Here it’s patched, so inspecting later can be the cheaper choice. The costly defect is the one nobody notices.
-- **There’s no learning curve.** An agent forgets the job when it ends. Only the routing and the standard work improve.
-
-## What this rests on
-
-One project, one person, one day: [Solenoid](https://github.com/bubba8587/solenoid), 2026-12-28. The terms are established. Whether they carry over to agents is still a guess in most cases.
-
-| Term | Result there |
-|---|---|
-| Production flow analysis | Of nearby pairs of commits over a month, 31% shared a file. Between cells drawn from that history, 13% did |
-| Monument | One compiled file was in 22% of commits, and git can’t merge it |
-| Economic production quantity | Checking 4 items cost about four times as much per item as checking 18, though the items differed too |
-| SMED | An agent with only its chain’s tools started at 16,000 tokens. A general one started at 62,000 |
-| Go/no-go gauge | A script cut 249 items to 50 worth checking, and kept all 3 known to be finished |
-| Unpaced line | In one long session, up to 30% of the token cost and about half the time spent waiting on tools went to running tests |
-| Cost of quality | Those 43 test runs caught 5 real defects, at up to 500,000 weighted tokens each |
-| Cost driver | Re-reading was 77% of that session’s cost, and 34% to 43% of seven smaller runs’ |
-
-Weighted tokens count a stored token as 1.25, a re-read one as 0.1 and a written one as 5. The test figures are upper bounds, since a turn that also did other work is counted whole. The repair cost in the example is a guess from other small runs: no repair run has been measured yet.
-
-Off-line inspection, self-check, poka-yoke and reinspection are in use there with no result to show yet. CONWIP, drum-buffer-rope, crashing, make or buy, and yield haven’t been tried.
-
-## Sources
-
-- **Layout:** [production flow analysis](https://www.brainkart.com/article/Production-Flow-Analysis_6419/), [monument](https://www.lean.org/lexicon-terms/monument/), [feeder line](https://www.wikipedia.org/wiki/Feeder_line_(manufacturing)), [job-shop scheduling](https://www.wikipedia.com/wiki/Job-shop_problem)
-- **Lot sizing:** [economic production quantity](https://en.wikipedia.org/wiki/Economic_production_quantity), [SMED](https://leanproduction.com/smed), [kitting](https://www.ease.io/blog/kitting-in-manufacturing/), [go/no-go gauge](https://en.wikipedia.org/wiki/Go/no-go_gauge)
-- **Scheduling:** [theory of constraints](https://leanproduction.com/theory-of-constraints), [drum-buffer-rope](https://www.bdc.ca/en/articles-tools/operations/operational-efficiency/production-planning-drum-buffer-rope), [CONWIP](https://en.wikipedia.org/wiki/CONWIP), [crashing](https://www.pmi.org/learning/library/critical-path-management-crashing-strategy-1957), [make or buy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/make-or-buy-decisions), [lead time](https://leanconstruction.org/blog/key-definitions-cycle-time-lead-time-takt-time/)
-- **Quality:** [self-checks and successive checks](https://www.championx.com/resource-library/improving-quality-successive-checks/), [poka-yoke](https://mag.toyota.co.uk/poka-yoke/), [jidoka](https://mag.toyota.co.uk/jidoka-toyota-production-system/), [material review board](https://tulip.co/blog/material-review-board/), [reinspection after rework](https://www.law.cornell.edu/cfr/text/21/820.90), [first-pass yield](https://en.wikipedia.org/wiki/First-pass_yield), [rolled throughput yield](https://en.wikipedia.org/wiki/Rolled_throughput_yield), [Deming’s third point](https://curiouscat.com/management/deming/ceasedependanceonmassinspection)
-- **Timescales:** [unpaced lines and buffers](https://www.allaboutlean.com/mixed-model-sequencing-5/), [off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [off-line rework](https://circuitsassembly.com/ca/2005-articles/10528-handling-failed-product-after-aoi.html), [fast tracking](https://www.pmi.org/learning/library/fast-tracking-projects-save-time-3847), [economic inspection interval](https://cris.iucc.ac.il/en/publications/economic-design-of-offline-inspections-for-a-batch-production-pro/), [the 171 projects](https://arxiv.org/abs/1609.04886)
-- **Cost:** [activity-based costing](https://www.shopify.com/blog/activity-based-costing), [cost driver](https://en.wikipedia.org/wiki/Cost_driver), [cost of quality](https://en.wikipedia.org/wiki/Quality_costs)
-- **Shop terms:** [routing](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2345383.html), [standard work](https://www.lean.org/lexicon-terms/standardized-work/), [nondestructive testing](https://asnt.org/what-is-nondestructive-testing), [lot traceability](https://www.siemens.com/en-us/technology/lot-traceability/), [engineering change order](https://www.autodesk.com/blogs/design-and-manufacturing/engineering-change-management-process/), [FMEA](https://www.ibm.com/think/topics/fmea)
-
-Not looked up yet: disposition, variable cost, finite capacity. They’re common terms, but they need a source before this is ratified.
+- **Material copies for free.** Any number of runs can Learn from one original.
+- **There’s almost no scrap.** That’s why “cease dependence on inspection” carries over badly.
+- **There’s no learning curve.** Runs forget. Only the sheets and the Playbook improve.
+- **Carrying costs the worker, not the warehouse.** The same material gets dearer the longer one run holds it.

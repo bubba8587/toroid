@@ -31,3 +31,9 @@ test("matching commands are charged their turn and their wait", () => {
 test("a word that is no process of Toroid's is no mark", () => {
   assert.deepEqual(Object.keys(runCost(turn("a", 0, { output_tokens: 1 }, say("[Test]\n"))).byProcess), ["Unmarked"]);
 });
+test("the causes add up to the cost, with setup carried through every turn", () => {
+  const { byCause, cost } = runCost(log);
+  assert.equal(byCause.setup, 100 * WEIGHT.fresh + 100 * WEIGHT.reread);
+  assert.equal(byCause.writing, 30 * WEIGHT.written);
+  assert.ok(Math.abs(byCause.setup + byCause.material + byCause.writing - cost) < 1e-9);
+});
