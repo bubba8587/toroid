@@ -134,7 +134,7 @@
           "Irreversible actions, external inputs, and compliance gates are mandatory hold points: verified and released before proceeding."
         ],
         "suggested": [
-          "move slower Tests and Reviews to an off-line inspection chain—software rework is cheap—and tighten or halt checks under ISO 2859-1 switching rules if defect rates climb."
+          "move slower Tests and Reviews to an off-line inspection chain—software rework is cheap—and tighten checks or halt acceptance under ISO 2859-1 switching rules if defect rates climb."
         ]
       }
     ]

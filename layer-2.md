@@ -107,7 +107,7 @@ Specifies verification depth, timing, fault response (Andon), and audit retentio
 
 - Irreversible actions, external inputs, and compliance gates are mandatory hold points: verified and released before proceeding.
 
-*Suggested:* move slower Tests and Reviews to an off-line inspection chain—software rework is cheap—and tighten or halt checks under ISO 2859-1 switching rules if defect rates climb.
+*Suggested:* move slower Tests and Reviews to an off-line inspection chain—software rework is cheap—and tighten checks or halt acceptance under ISO 2859-1 switching rules if defect rates climb.
 
 ## Factory planning chain
 

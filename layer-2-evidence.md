@@ -16,7 +16,7 @@ Because the published ISO/ISA standards are paywalled, Layer 2 relies on public 
 | File-ownership cells and pull buffers | [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing), [Kanban](https://en.wikipedia.org/wiki/Kanban) |
 | Base-load vs. peak-load capacity allocation | [Base load](https://en.wikipedia.org/wiki/Base_load) |
 | Access scoping and independent approval | [Least privilege](https://csrc.nist.gov/glossary/term/least_privilege), [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties) |
-| Mandatory release gates, off-line verification, and adaptive inspection | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Inspection in manufacturing](https://en.wikipedia.org/wiki/Inspection_in_manufacturing), [ISO 2859-1:2026](https://www.iso.org/standard/77582.html) |
+| Mandatory release gates, off-line verification, and adaptive inspection | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [ISO 2859-1:2026](https://www.iso.org/standard/2859-1) |
 
 ## Paper trials
 
@@ -48,7 +48,7 @@ This formula decomposes completed runs after the fact; it does not predict turn 
 
 | Pattern | Observation |
 |---|---|
-| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; clustering into cells cut cross-cell overlap to 13% on the same window (needs out-of-sample next-month validation). |
+| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; between cells drawn from the same window, 13% did (needs out-of-sample next-month validation). |
 | Monument | One generated binary/compiled file appeared in 22% of commits and could not be auto-merged by git. |
 | Batch sizing / context degradation | A single run asked to triage and verify 249 items skipped entire sections. |
 | SMED (startup stripping) | Restricting an agent to its chain’s toolset reduced initial context from 61k–68k tokens to 16k tokens. |
