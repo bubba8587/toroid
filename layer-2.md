@@ -1,6 +1,6 @@
 # Layer 2: production
 
-*Draft 2, 2026-12-28. Agent-made and unratified. Nothing in `framework.json` or on the site has changed.*
+*Draft 3, 2026-12-28. Agent-made and unratified. Nothing in `framework.json` or on the site has changed.*
 
 Layer 1 is logic: areas, processes and provenance. It holds even if nothing is scarce. Layer 2 is what happens when that logic is put into production with limited resources. Every term in bold is an established one from manufacturing or operations.
 
@@ -44,7 +44,7 @@ Layer 1 is logic: areas, processes and provenance. It holds even if nothing is s
 - **Feeder lines and final assembly.** Subassemblies are made in parallel and joined at the end. *Here:* agents deliver source. Anything generated from everyone’s work is built once, at merge.
 - **Monument.** Equipment so big that all work has to come and wait for it. *Here:* a file nearly every job has to change. Break it up, or take it out of the route.
 
-**Learn is nondestructive inspection.** It changes nothing, so any number of runs can Learn from the same files at once. Only Balance and Refine have to wait for a turn.
+**Learn is nondestructive testing.** It changes nothing, so any number of runs can Learn from the same files at once. Only Balance and Refine have to wait for a turn.
 
 ## Lot sizing
 
@@ -70,7 +70,43 @@ Layer 1 is logic: areas, processes and provenance. It holds even if nothing is s
 - **Reinspection after rework.** *Here:* after a chain changes something, Observe it again before you Prove anything about it.
 - **First-pass yield and rolled throughput yield.** The share of work that’s right the first time, and those shares multiplied across every step. *Here:* count the runs whose work had to be undone.
 
-**A warning from Deming:** “cease dependence on inspection.” Leaving all testing to one late chain is final inspection, which finds defects after more work is stacked on them. Keep the self-check, and run the inspection often.
+## Fast work, slow inspection
+
+Frontline work runs at the speed of thought. Testing runs at the speed of a computer, and human review at the speed of a person. Tie them together and everything runs at the slowest one’s pace.
+
+- **Unpaced line.** Stations with different **cycle times** each work at their own speed, with a **buffer** between them, so a slow one doesn’t stall a fast one. *Here:* agents keep merging, and merged work nobody has inspected yet is the buffer.
+- **Off-line inspection.** Parts are checked at a separate station while the line keeps moving. *Here:* one chain owns the tests. The frontline does only the **self-check**.
+- **Fast tracking.** Overlapping work that would normally wait its turn. It saves time and risks rework. *Here:* the next job starts before the last one is inspected. That’s a good trade when rework is cheap.
+- **Off-line rework.** A failed part is repaired at its own station, not on the line. *Here:* a break becomes a job for a new, small run, not for the agent that moved on.
+- **Economic inspection interval.** Inspect too often and you pay for inspecting. Too rarely, and more work is built on each defect. The total cost has one lowest point. *Here:* tune the Tests chain to it. Run often enough, off-line inspection is nearly in-process.
+
+### Why rework is cheap here
+
+A bad casting is scrap. Bad code is patched, and the patch costs about what it would have cost at the time. A study of 171 software projects found no consistent sign that issues fixed later took more effort.
+
+It stops being cheap in three cases, so inspect before these:
+
+1. **Other work is stacked on it,** and has to be redone too.
+2. **A human has to look again.** Attention isn’t cheap to spend twice.
+3. **It leaves the factory:** a release, a payment, a deletion.
+
+### Inline or off-line: let the cost decide
+
+Inspect off-line when
+
+> test turns per job × cost of a test turn **>** share of jobs that need repair × cost of a repair run
+
+plus each job’s share of the inspection run. Turns get dearer as a run’s context grows, so testing inline costs a long run most.
+
+*Example, with numbers from one project:* a test turn cost small runs about 40,000 weighted tokens. At three a job, that’s 120,000. A small run of any kind cost about 450,000. So off-line wins on tokens if fewer than about one job in four needs repair, and cheaper setup moves that in its favor. It wins on time either way, because the frontline stops waiting.
+
+## Cost accounting
+
+Tokens settle how a chain is set up, so they have to be measured, not estimated.
+
+- **Activity-based costing.** Charge cost to the activity that caused it, not to the job as a whole. *Here:* the cost of each process in a chain. `node tools/run-cost.mjs <transcript>` reads it from a run’s log, if the agent marks each step it starts with a line like `[Observe]`.
+- **Cost driver.** The thing that makes an activity’s cost go up. *Here:* context times turns. Re-reading is the largest cost in long runs.
+- **Cost of quality.** Prevention and inspection on one side, failures on the other. *Here:* compare what the tests cost with what they caught.
 
 ## Human in the loop
 
@@ -79,8 +115,8 @@ This is **staffing**, not a different routing. The steps stay the same, and what
 ## Where the analogy breaks
 
 - **Material copies for free.** Ten agents can work from the same original.
+- **There’s almost no scrap.** Deming’s “cease dependence on inspection” assumes a defect wastes the part. Here it’s patched, so inspecting later can be the cheaper choice. The costly defect is the one nobody notices.
 - **There’s no learning curve.** An agent forgets the job when it ends. Only the routing and the standard work improve.
-- **Most scrap is recoverable.** Work can be reverted, so the costly defect is the one nobody notices.
 
 ## What this rests on
 
@@ -93,8 +129,13 @@ One project, one person, one day: [Solenoid](https://github.com/bubba8587/soleno
 | Economic production quantity | Checking 4 items cost about four times as much per item as checking 18, though the items differed too |
 | SMED | An agent with only its chain’s tools started at 16,000 tokens. A general one started at 62,000 |
 | Go/no-go gauge | A script cut 249 items to 50 worth checking, and kept all 3 known to be finished |
+| Unpaced line | In one long session, up to 30% of the token cost and about half the time spent waiting on tools went to running tests |
+| Cost of quality | Those 43 test runs caught 5 real defects, at up to 500,000 weighted tokens each |
+| Cost driver | Re-reading was 77% of that session’s cost, and 34% to 43% of seven smaller runs’ |
 
-Self-check, poka-yoke and reinspection are in use there with no result to show yet. CONWIP, drum-buffer-rope, crashing, make or buy, and yield haven’t been tried.
+Weighted tokens count a stored token as 1.25, a re-read one as 0.1 and a written one as 5. The test figures are upper bounds, since a turn that also did other work is counted whole. The repair cost in the example is a guess from other small runs: no repair run has been measured yet.
+
+Off-line inspection, self-check, poka-yoke and reinspection are in use there with no result to show yet. CONWIP, drum-buffer-rope, crashing, make or buy, and yield haven’t been tried.
 
 ## Sources
 
@@ -102,6 +143,8 @@ Self-check, poka-yoke and reinspection are in use there with no result to show y
 - **Lot sizing:** [economic production quantity](https://en.wikipedia.org/wiki/Economic_production_quantity), [SMED](https://leanproduction.com/smed), [kitting](https://www.ease.io/blog/kitting-in-manufacturing/), [go/no-go gauge](https://en.wikipedia.org/wiki/Go/no-go_gauge)
 - **Scheduling:** [theory of constraints](https://leanproduction.com/theory-of-constraints), [drum-buffer-rope](https://www.bdc.ca/en/articles-tools/operations/operational-efficiency/production-planning-drum-buffer-rope), [CONWIP](https://en.wikipedia.org/wiki/CONWIP), [crashing](https://www.pmi.org/learning/library/critical-path-management-crashing-strategy-1957), [make or buy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/make-or-buy-decisions), [lead time](https://leanconstruction.org/blog/key-definitions-cycle-time-lead-time-takt-time/)
 - **Quality:** [self-checks and successive checks](https://www.championx.com/resource-library/improving-quality-successive-checks/), [poka-yoke](https://mag.toyota.co.uk/poka-yoke/), [jidoka](https://mag.toyota.co.uk/jidoka-toyota-production-system/), [material review board](https://tulip.co/blog/material-review-board/), [reinspection after rework](https://www.law.cornell.edu/cfr/text/21/820.90), [first-pass yield](https://en.wikipedia.org/wiki/First-pass_yield), [rolled throughput yield](https://en.wikipedia.org/wiki/Rolled_throughput_yield), [Deming’s third point](https://curiouscat.com/management/deming/ceasedependanceonmassinspection)
-- **Shop terms:** [lot traceability](https://www.siemens.com/en-us/technology/lot-traceability/), [engineering change order](https://www.autodesk.com/blogs/design-and-manufacturing/engineering-change-management-process/), [FMEA](https://www.ibm.com/think/topics/fmea)
+- **Timescales:** [unpaced lines and buffers](https://www.allaboutlean.com/mixed-model-sequencing-5/), [off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [off-line rework](https://circuitsassembly.com/ca/2005-articles/10528-handling-failed-product-after-aoi.html), [fast tracking](https://www.pmi.org/learning/library/fast-tracking-projects-save-time-3847), [economic inspection interval](https://cris.iucc.ac.il/en/publications/economic-design-of-offline-inspections-for-a-batch-production-pro/), [the 171 projects](https://arxiv.org/abs/1609.04886)
+- **Cost:** [activity-based costing](https://www.shopify.com/blog/activity-based-costing), [cost driver](https://en.wikipedia.org/wiki/Cost_driver), [cost of quality](https://en.wikipedia.org/wiki/Quality_costs)
+- **Shop terms:** [routing](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2345383.html), [standard work](https://www.lean.org/lexicon-terms/standardized-work/), [nondestructive testing](https://asnt.org/what-is-nondestructive-testing), [lot traceability](https://www.siemens.com/en-us/technology/lot-traceability/), [engineering change order](https://www.autodesk.com/blogs/design-and-manufacturing/engineering-change-management-process/), [FMEA](https://www.ibm.com/think/topics/fmea)
 
-Not looked up yet: standard work, routing, disposition, nondestructive inspection. They’re common terms, but they need a source before this is ratified.
+Not looked up yet: disposition, variable cost, finite capacity. They’re common terms, but they need a source before this is ratified.
