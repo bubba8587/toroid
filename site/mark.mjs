@@ -7,10 +7,10 @@ const LEAD = "M0.008,16L-0,4.848C0.006,2.098 0.592,1.034 0.654,0.933C0.681,0.88 
 // Atkinson Hyperlegible Next at weight 800, a thousand units to the em.
 const LETTERS = JSON.parse(readFileSync(new URL("letters.json", import.meta.url), "utf8"));
 
-const INNER = 25, OUTER = 43, HALF = 2.1195; // the core's edges, and half a coil's width in the logo
+const INNER = 19, OUTER = 43, MID = (INNER + OUTER) / 2, HALF = 2.1195; // the core's edges, as thick in the wordmark as the sides of its o, and half a coil's width in the logo
 const f4 = (n) => +n.toFixed(4), f = (n) => +n.toFixed(2), put = (d, to) => d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => to(+x, +y).map(f).join(","));
 // A coil's tails sit at y 1.189 and 8.508, which land on the core's inner and outer edges.
-const core = `<circle class="core" r="34" fill="none" stroke-width="18"/>`;
+const core = `<circle class="core" r="${f(MID)}" fill="none" stroke-width="${f(OUTER - INNER)}"/>`;
 
 /** A winding of `coils`, two of them evenly above and below the x axis. Across a coil is measured along the arc at each
  * point's own radius, so the wire is as thick inside the ring as outside. At full size the coils are as wide as makes each
@@ -19,7 +19,7 @@ const core = `<circle class="core" r="34" fill="none" stroke-width="18"/>`;
  * they do at full size, and shortened by `short` to make room for that. */
 function winding({ coils, scale, fat = 0, short = 0 }) {
   const step = (2 * Math.PI) / coils, wire = 1.6867 * scale, copper = `class="copper"${fat ? ` stroke="#f5590a" stroke-width="${fat}" stroke-linejoin="round"` : ""}`;
-  const radius = (y) => 34 + (((y - 4.8485) * (OUTER - INNER)) / 7.319) * (1 - short);
+  const radius = (y) => MID + (((y - 4.8485) * (OUTER - INNER)) / 7.319) * (1 - short);
   const coil = (turn) => put(COIL, (x, y) => { const r = radius(y), a = turn + ((x - 5.4035) * scale) / r; return [r * Math.cos(a), -r * Math.sin(a)]; });
   // The broken coil keeps its inner tail where a whole one's would be, then runs level.
   const level = INNER * Math.sin(step / 2 + (HALF * scale) / INNER) - HALF * scale;
@@ -32,10 +32,10 @@ function winding({ coils, scale, fat = 0, short = 0 }) {
     behind: (end) => `<path ${copper} d="M30 ${f(level - wire / 2)}H${f(end)}v${f(wire)}H30z"/>`,
   };
 }
-export const FULL = { coils: 22, scale: (2 * Math.PI) / 22 / (HALF * (1 / INNER + 1 / OUTER)) }, SMALL = { coils: 14, scale: 2.45, fat: 1.7, short: 0.05 };
+export const FULL = { coils: 15, scale: (2 * Math.PI) / 15 / (HALF * (1 / INNER + 1 / OUTER)) }, SMALL = { coils: 14, scale: 2.45, fat: 1.7, short: 0.05 };
 const ALONE = "<style>.ink{fill:#1a1a1a}.core{stroke:#1a1a1a}.copper{fill:#f5590a;}@media(prefers-color-scheme:dark){.ink{fill:#ededed}.core{stroke:#121212}}</style>";
 
-/** The ring by itself. FULL down to 52 pixels across, where its wire gets thinner than 2 pixels and starts to blur; SMALL
+/** The ring by itself. FULL down to 46 pixels across, where its wire gets thinner than 2 pixels and starts to blur; SMALL
  * below that. The wordmark is always FULL. */
 export const icon = (size = FULL) => `<svg viewBox="-51 -51 102 102" xmlns="http://www.w3.org/2000/svg">${ALONE}${core}${winding(size).closed}</svg>`;
 
@@ -52,11 +52,11 @@ export const coilTile = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="
 
 /** The wordmark. One wire runs over the letters and one behind them, `tail` units past the last. */
 export function wordmark({ alone = false, tail = 110 } = {}) {
-  const gap = -30, unit = 6.734, centre = LETTERS.T.w + 215;
-  let x = centre + 317, letters = `<path d="${LETTERS.T.d}"/>`;
+  const gap = -30, unit = 6.6, centre = LETTERS.T.w + 213;
+  let x = centre + 310, letters = `<path d="${LETTERS.T.d}"/>`;
   for (const c of "roid") { letters += `<path transform="translate(${f(x)})" d="${LETTERS[c].d}"/>`; x += LETTERS[c].w + gap; }
   const end = x - gap + tail, reach = (end - centre) / unit, place = (body) => `<g transform="translate(${f(centre)} -250) scale(${unit})">${body}</g>`;
   const { open, behind } = winding(FULL);
-  return `<svg class="wordmark" viewBox="22 -742 ${f(alone ? end - 22 : x - gap - 22)} 842" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${alone ? ALONE : ""}` +
+  return `<svg class="wordmark" viewBox="22 -772 ${f(alone ? end - 22 : x - gap - 22)} 872" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${alone ? ALONE : ""}` +
     `${place(behind(reach))}<g class="ink">${letters}</g>${place(core + open(reach))}</svg>`;
 }
