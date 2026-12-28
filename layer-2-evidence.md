@@ -44,7 +44,7 @@ This formula decomposes completed runs after the fact; it does not predict turn 
 
 | Pattern | Observation |
 |---|---|
-| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; clustering into cells cut cross-cell overlap to 13% on the same window (needs out-of-sample next-month validation). |
+| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; between cells drawn from the same window, 13% did (needs out-of-sample next-month validation). |
 | Monument | One generated binary/compiled file appeared in 22% of commits and could not be auto-merged by git. |
 | Context degradation | A single run asked to triage and verify 249 items skipped entire sections. |
 | SMED (startup stripping) | Restricting an agent to its chain’s toolset reduced initial context from 61k–68k tokens to 16k tokens. |
