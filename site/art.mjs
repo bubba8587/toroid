@@ -17,6 +17,19 @@ const AREA = {
 };
 export const areaIcon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${AREA[name]}</svg>`;
 
+// What a business brings to its factory.
+const INPUT = {
+  Goals: '<path d="M6 21V4M6 4.5h12l-3 4 3 4H6"/>',
+  Demand: '<path d="M4 13l3-8h10l3 8v6H4zM4 13h5a3 3 0 0 0 6 0h5"/>',
+  Obligations: '<path d="M12 3l7.5 3v5.500c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V6zM8.500 11.500l2.500 2.500 4.500-4.500"/>',
+  Authority: '<circle cx="8" cy="15.500" r="4.500"/><path d="M11.200 12.300L20 3.500M16 7.500l3 3"/>',
+  Personnel: '<circle cx="8.500" cy="8" r="3.200"/><path d="M3 20c0-4 2.200-6 5.500-6s5.500 2 5.500 6"/><rect x="15" y="5.500" width="6" height="5" rx="1.200"/><path d="M18 5.500V3.500M16.500 14.200c2.800 0 4.500 2 4.500 5.800"/>',
+  Equipment: '<rect x="4" y="4.500" width="16" height="11" rx="1.500"/><path d="M2 19.500h20"/>',
+  Material: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+  Agreements: '<path d="M5 3h14v18l-3.500-2-3.500 2-3.500-2L5 21zM9 8h6M9 12h6"/>',
+};
+export const inputIcon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${INPUT[name].replace(/(\.\d)00/g, "$1")}</svg>`;
+
 // Solid is what is, dashed what should be, dotted what could be. Gray was already there; amber is new content.
 const box = (cls, x, y, w = 34, h = w, r = 5) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
 const wire = (x1, y1, x2, y2) => `<path class="wire" d="M${x1} ${y1}${y1 === y2 ? "" : `L${x1 + 9} ${y1}L${x2 - 9} ${y2}`}H${x2}"/><circle class="end" cx="${x2}" cy="${y2}" r="3.2"/>`;

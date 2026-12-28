@@ -220,3 +220,9 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Add, Revise, Replace | Decisions, Specs | Records who decided |
 | Add | Queue | The function work this creates |
 | Revise | Queue | Close the DTE inbox item |
+
+## Layer 2: the factory
+
+*Draft: agent-made, unratified.* Everything above is logic, and it’s the same for everyone. A factory is where it meets your people, machines, money and goals. An agent reads what you have and what you want, picks from established operations patterns, and drafts your Playbook and process chains.
+
+[Read it here](layer-2.md)

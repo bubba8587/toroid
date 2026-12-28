@@ -1,0 +1,572 @@
+{
+  "title": "Layer 2: the factory",
+  "status": "Draft: agent-made, unratified",
+  "text": "Everything above is logic, and it’s the same for everyone. A factory is where it meets your people, machines, money and goals. An agent reads what you have and what you want, picks from established operations patterns, and drafts your Playbook and process chains.",
+  "rules": [
+    "Layer 2 can add a process, set when it happens, say who does it, or give it to another chain by name. It can’t drop one that a bound or a hard rule needs.",
+    "Every setting names the input behind it, and the pattern if there is one, so it can be questioned, and redone when the input changes.",
+    "With no record to go on, take the cautious setting and mark it a guess until it’s measured.",
+    {
+      "text": "When inputs or patterns conflict, they rank:",
+      "ranks": [
+        "Obligations, authority and agreements",
+        "What can’t be undone",
+        "Goals, in your order"
+      ]
+    }
+  ],
+  "inputs": {
+    "title": "What you bring",
+    "text": "ISA-95, the international standard for connecting a business to its factory floor, describes a factory by its personnel, equipment and material. Each has capability that’s committed, available or unattainable. A software factory adds the agreements that supply them, and what the business wants.",
+    "link": {
+      "name": "ISA-95",
+      "url": "https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf"
+    },
+    "items": [
+      {
+        "name": "Goals",
+        "text": "What comes first: getting it right, speed, flexibility, cost or use of what you own",
+        "example": "Fast fixes over low spend"
+      },
+      {
+        "name": "Demand",
+        "text": "What arrives, how often, how alike it is and what’s been promised",
+        "example": "Daily bugs, a quarterly release"
+      },
+      {
+        "name": "Obligations",
+        "text": "What you must do, and be able to show you did",
+        "example": "Audits, customer contracts, privacy law"
+      },
+      {
+        "name": "Authority",
+        "text": "Who is accountable for each area, and what each person may approve and spend",
+        "example": "Org chart, approval limits, who ratifies"
+      },
+      {
+        "name": "Personnel",
+        "text": "Who does the work, in classes by what they can do. Agents count, by model",
+        "example": "Two developers, a contract designer, a large and a small model"
+      },
+      {
+        "name": "Equipment",
+        "text": "What the work runs on, owned or rented",
+        "example": "A laptop, a test phone, CI runners, a GPU server"
+      },
+      {
+        "name": "Material",
+        "text": "What the work is done to, and where it may go",
+        "example": "Repositories, files, customer data, the record of past work"
+      },
+      {
+        "name": "Agreements",
+        "text": "What supplies the rest, how it’s paid for and where it stops",
+        "example": "A flat AI subscription, metered tokens, a yearly cloud commitment"
+      }
+    ]
+  },
+  "patterns": {
+    "title": "Patterns",
+    "text": "Each comes from manufacturing, operations or internal control, under the name it has there.",
+    "columns": [
+      "In a factory",
+      "In a software factory",
+      "Fits when"
+    ],
+    "groups": [
+      {
+        "name": "Layout",
+        "text": "keeps runs out of each other’s way.",
+        "patterns": [
+          {
+            "name": "Monument",
+            "is": "A machine so large that everything has to queue for it.",
+            "here": "A file that nearly every job changes. Split it, or generate it once at merge, before drawing any cells.",
+            "when": "One file turns up in work of every kind",
+            "source": "https://www.lean.org/lexicon-terms/monument/"
+          },
+          {
+            "name": "Cellular manufacturing",
+            "is": "Groups parts by the route they take, and gives each group its own machines and people.",
+            "here": "Group files by which ones past work changed together. Each group is a cell, with its own queue and one run changing it at a time.",
+            "when": "Several runs work at once",
+            "source": "https://en.wikipedia.org/wiki/Cellular_manufacturing"
+          },
+          {
+            "name": "Kitting",
+            "is": "Gathers every part for a job before it starts.",
+            "here": "Hand a run its item, the intent that governs it and the files it needs. It still does its own Search, only a shorter one.",
+            "when": "Runs spend their effort finding things",
+            "source": "https://www.ease.io/blog/kitting-in-manufacturing/"
+          }
+        ]
+      },
+      {
+        "name": "Flow",
+        "text": "sets when work starts, and how much at once.",
+        "patterns": [
+          {
+            "name": "Drum-buffer-rope",
+            "is": "The constraint sets the pace, a buffer keeps it fed, and new work is released to match.",
+            "here": "Start work only as fast as the slowest step takes it, with a short queue in front of that step.",
+            "when": "Work piles up waiting for one person or machine",
+            "source": "https://en.wikipedia.org/wiki/Theory_of_constraints"
+          },
+          {
+            "name": "Kanban",
+            "is": "Using some is the signal to make more.",
+            "here": "Keep a few items prepared. Taking one is the trigger to prepare the next.",
+            "when": "One chain waits on what another prepares",
+            "source": "https://en.wikipedia.org/wiki/Kanban"
+          },
+          {
+            "name": "Single-minute exchange of die (SMED)",
+            "is": "Does setup while the last job is still running.",
+            "here": "Get instructions, tools and environment ready before the run starts.",
+            "when": "Runs spend a lot on starting",
+            "source": "https://en.wikipedia.org/wiki/Single-minute_exchange_of_die"
+          },
+          {
+            "name": "Economic production quantity",
+            "is": "The lot size at which setup and holding cost least together.",
+            "here": "Give a run enough items to be worth its setup, and few enough to finish well.",
+            "when": "Items are small and alike",
+            "source": "https://en.wikipedia.org/wiki/Economic_production_quantity"
+          },
+          {
+            "name": "Dispatching rules",
+            "is": "Choose the next job, such as the earliest due or the shortest.",
+            "here": "Set the order of the Queue, and what may jump it.",
+            "when": "More is waiting than can start",
+            "source": "https://en.wikipedia.org/wiki/Scheduling_(production_processes)"
+          }
+        ]
+      },
+      {
+        "name": "Capacity",
+        "text": "fits the work to what you have and how you pay for it.",
+        "patterns": [
+          {
+            "name": "Rough-cut capacity planning",
+            "is": "Checks a plan against the few resources most likely to run out.",
+            "here": "Estimate what a week of runs needs from people, machines and token limits.",
+            "when": "Before any plan is settled",
+            "source": "https://docs.oracle.com/en/applications/jd-edwards/supply-chain-manufacturing/9.2/eoarp/understanding-capacity-planning.html"
+          },
+          {
+            "name": "Level strategy",
+            "is": "Keeps output steady, and lets stock absorb the swings.",
+            "here": "Run at an even rate, with low-priority work ready to fill the gaps.",
+            "when": "You pay a flat rate with a limit",
+            "source": "https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/aggregate-planning"
+          },
+          {
+            "name": "Chase strategy",
+            "is": "Raises and lowers capacity with demand.",
+            "here": "Start more runs and machines as work arrives, up to a spending limit.",
+            "when": "You pay by use",
+            "source": "https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/aggregate-planning"
+          },
+          {
+            "name": "Base load and peak load",
+            "is": "Committed capacity carries the steady part. Flexible capacity takes the peaks.",
+            "here": "Fill what you’ve committed to pay for before anything metered, with work that doesn’t add to the constraint’s queue.",
+            "when": "You’ve committed to a minimum",
+            "source": "https://world-kinect.com/news-insights/energy/planning-peak-load-how-organizations-manage-energy-procurement"
+          },
+          {
+            "name": "Finite-capacity scheduling",
+            "is": "Never books a machine for more than it can do.",
+            "here": "Keep one schedule for each shared machine, across every chain that uses it.",
+            "when": "Several chains need the same machine",
+            "source": "https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/"
+          },
+          {
+            "name": "Lights-out production",
+            "is": "Runs with nobody there.",
+            "here": "Send long work that needs no person to idle hours.",
+            "when": "A machine or a flat rate goes unused at night",
+            "source": "https://en.wikipedia.org/wiki/Lights_out_(manufacturing)"
+          },
+          {
+            "name": "Make or buy",
+            "is": "Compares making a part with buying it.",
+            "here": "Build it, depend on it, or pay someone to do it.",
+            "when": "It’s outside your skills, or someone already sells it",
+            "source": "https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/make-or-buy-decisions"
+          }
+        ]
+      },
+      {
+        "name": "Authority",
+        "text": "sets who may do what.",
+        "patterns": [
+          {
+            "name": "Delegation of authority",
+            "is": "Sets who may commit the company to what, and up to what amount.",
+            "here": "Set which Decides an agent makes, and which go to whom.",
+            "when": "Agents Decide anything, or more than one person can",
+            "source": "https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/"
+          },
+          {
+            "name": "Segregation of duties",
+            "is": "Nobody both does a thing and approves it.",
+            "here": "Whoever makes a change doesn’t Prove it, and can’t loosen the checks it has to pass.",
+            "when": "A mistake would be costly, or an obligation asks for it",
+            "source": "https://wikipedia.com/wiki/Separation_of_duties"
+          },
+          {
+            "name": "Compensating controls",
+            "is": "Stand in where duties can’t be separated.",
+            "here": "A fresh run does the checking, and you spot-check that.",
+            "when": "There’s only one of you",
+            "source": "https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/"
+          },
+          {
+            "name": "Least privilege",
+            "is": "Gives each person only the access the job needs.",
+            "here": "A run gets only the files, secrets and machines its work needs.",
+            "when": "Anything it could reach is private, or can’t be undone",
+            "source": "https://csrc.nist.gov/glossary/term/least_privilege"
+          }
+        ]
+      },
+      {
+        "name": "Quality",
+        "text": "sets how work is checked, and what happens when it fails.",
+        "patterns": [
+          {
+            "name": "Failure mode and effects analysis (FMEA)",
+            "is": "Ranks what could go wrong by how bad, how likely and how hard to notice.",
+            "here": "Check by what a failure would do, not by how big the change is.",
+            "when": "You can’t check everything equally",
+            "source": "https://asq.org/quality-resources/fmea"
+          },
+          {
+            "name": "Poka-yoke",
+            "is": "Makes a mistake impossible, or obvious at once.",
+            "here": "Use a permission, a type or a hook in place of an instruction.",
+            "when": "The same mistake keeps happening",
+            "source": "https://en.wikipedia.org/wiki/Poka-yoke"
+          },
+          {
+            "name": "Off-line inspection",
+            "is": "Inspects away from the line, so the line keeps moving.",
+            "here": "Give tests and Reviews their own chain, run often enough to stay close behind.",
+            "when": "Checking is slower than the work, and a defect can still be patched",
+            "source": "https://roboflow.com/blog/inline-vs-offline-inspection"
+          },
+          {
+            "name": "Hold point",
+            "is": "Work can’t pass until it’s released.",
+            "here": "Stop for a person or another chain.",
+            "when": "It can’t be undone, or an obligation asks for it",
+            "source": "https://help.aconex.com/implementation/hold-point--witness-point/"
+          },
+          {
+            "name": "Receiving inspection",
+            "is": "Checks what suppliers send before it reaches the line.",
+            "here": "Hold a new package or version apart until it passes.",
+            "when": "The work takes in outside code or data",
+            "source": "https://safetyculture.com/topics/incoming-inspection"
+          },
+          {
+            "name": "Switching rules",
+            "is": "Tighten inspection when quality slips, and reduce it after a steady record.",
+            "here": "Check a chain more closely after failures. A new model or a changed chain starts over.",
+            "when": "A chain does similar work many times",
+            "source": "https://www.iso.org/standard/2859-1"
+          },
+          {
+            "name": "Andon",
+            "is": "Anyone can stop the line and call for help.",
+            "here": "A failed check stops its cell, and says who’s told and what happens next.",
+            "when": "A chain runs unattended",
+            "source": "https://mag.toyota.co.uk/jidoka-toyota-production-system/"
+          },
+          {
+            "name": "Lot traceability",
+            "is": "Follows every part back to the lot it came from.",
+            "here": "Record which run, model and intent each change came from.",
+            "when": "You’d have to find everything one bad run touched",
+            "source": "https://www.siemens.com/en-us/technology/lot-traceability/"
+          }
+        ]
+      }
+    ]
+  },
+  "recipes": {
+    "title": "From a chain to a run",
+    "text": "ISA-88, the standard for batch production, keeps a recipe apart from the equipment that runs it, so one recipe can run in many plants. A process chain goes through the same four levels.",
+    "link": {
+      "name": "ISA-88",
+      "url": "https://www.hallam-ics.com/hubfs/Gated_Content/Guide-Introduction_to_Batch_Processing_With_S88-Hallam-ICS.pdf"
+    },
+    "items": [
+      {
+        "name": "General recipe",
+        "text": "A chain as it’s written above: processes, areas and order. It names no one’s people or machines"
+      },
+      {
+        "name": "Site recipe",
+        "text": "The chain under your Playbook: your cells, authority and obligations"
+      },
+      {
+        "name": "Master recipe",
+        "text": "The chain with its route sheet and control plan: the classes of people, models and machines it needs"
+      },
+      {
+        "name": "Control recipe",
+        "text": "One run: this item, this commit, this machine"
+      }
+    ]
+  },
+  "sheets": {
+    "title": "What comes out",
+    "text": "Your Playbook gets what every chain shares. Each chain gets a route sheet, for how its work moves, and a control plan, for how its work is checked.",
+    "items": [
+      {
+        "name": "Playbook",
+        "fields": [
+          [
+            "Cells",
+            "Which files belong together, and which are split or generated first"
+          ],
+          [
+            "Authority",
+            "Who Decides what, who may spend how much, and who ratifies"
+          ],
+          [
+            "Access",
+            "What each class of agent and machine may touch, and where data may go"
+          ],
+          [
+            "Machines",
+            "Which are shared, and how they’re booked"
+          ],
+          [
+            "Queue order",
+            "What goes first, and what may jump it"
+          ]
+        ]
+      },
+      {
+        "name": "Route sheet",
+        "fields": [
+          [
+            "Start",
+            "What triggers a run, and how many items it takes"
+          ],
+          [
+            "Cell",
+            "Which files it holds while it works"
+          ],
+          [
+            "Segments",
+            "For each process, the class of personnel, equipment and material it needs. The term is ISA-95’s"
+          ],
+          [
+            "Kit",
+            "What’s ready before it starts"
+          ],
+          [
+            "Schedule",
+            "What hours it runs, and how fast work is let in"
+          ]
+        ]
+      },
+      {
+        "name": "Control plan",
+        "fields": [
+          [
+            "Checks",
+            "What’s checked, by whom and how closely"
+          ],
+          [
+            "Hold points",
+            "What stops until it’s released, and who releases it"
+          ],
+          [
+            "Reaction plan",
+            "What stops when a check fails, who’s told and what happens next"
+          ],
+          [
+            "Provenance",
+            "How each process labels what it makes or changes"
+          ],
+          [
+            "Records",
+            "What’s kept, and for how long"
+          ]
+        ]
+      }
+    ]
+  },
+  "operations": {
+    "title": "Four kinds of operations",
+    "text": "ISA-95 sorts a plant’s work into four kinds. A factory that only covers the first lets the rest pile up.",
+    "items": [
+      {
+        "name": "Production",
+        "text": "Changes the product",
+        "example": "Features, fixes, intent"
+      },
+      {
+        "name": "Quality",
+        "text": "Checks what is against what should be",
+        "example": "Tests, Reviews, audits"
+      },
+      {
+        "name": "Maintenance",
+        "text": "Keeps what the work depends on in good order",
+        "example": "Dependencies, builds, tools, cleanup"
+      },
+      {
+        "name": "Inventory",
+        "text": "Tracks what’s waiting and what’s stored",
+        "example": "Triage, closing finished items, Docs"
+      }
+    ]
+  },
+  "chains": {
+    "title": "The chains that build the factory",
+    "text": "Fitting patterns to a business takes judgment, so agents do it, in chains like any other. One plans the factory. The other keeps improving it.",
+    "chains": [
+      {
+        "name": "Process planning agent",
+        "text": "In a factory, process planning turns a design into a route through the shop.",
+        "facts": [
+          [
+            "Trigger",
+            "a new chain, a change to anything you bring, or a guess that’s been measured"
+          ]
+        ],
+        "steps": [
+          [
+            "Search",
+            "Decisions, Playbook",
+            "The chain being planned, and everything you bring. Lists what isn’t recorded"
+          ],
+          [
+            "Decide",
+            "Decisions, Playbook",
+            "Human: fills in what isn’t recorded"
+          ],
+          [
+            "Observe",
+            "Queue, Audit, Functional code",
+            "What has arrived, which files change together, what past runs took, and what’s available"
+          ],
+          [
+            "Ponder, Predict",
+            "Playbook",
+            "Which patterns fit. Walks a real item through, and a week’s work against capacity"
+          ],
+          [
+            "Decide",
+            "Playbook",
+            "Human: anything that spends past an agreement, moves authority, loosens a check or can’t be undone. Agent: the rest"
+          ],
+          [
+            "Add, Revise",
+            "Playbook",
+            "The shared settings and the chain’s two sheets"
+          ],
+          [
+            "Add",
+            "Queue",
+            "Work the plan needs first, such as splitting a monument, and the predictions to check"
+          ],
+          [
+            "Observe",
+            "Playbook",
+            "The sheets as written"
+          ],
+          [
+            "Review",
+            "Playbook, Decisions",
+            "Every field filled, no bound broken, and all four kinds of operations covered"
+          ]
+        ]
+      },
+      {
+        "name": "Constraint agent",
+        "text": "Follows the five focusing steps of the theory of constraints: identify, exploit, subordinate, elevate, repeat.",
+        "facts": [
+          [
+            "Trigger",
+            "schedule, or a goal being missed"
+          ]
+        ],
+        "steps": [
+          [
+            "Search",
+            "Decisions, Playbook",
+            "The goal, and the settings meant to reach it"
+          ],
+          [
+            "Observe",
+            "Queue, Audit",
+            "The value stream: how long each step takes, and how long work waits before it. Identifies the constraint, where it waits most"
+          ],
+          [
+            "Prove",
+            "Queue, Playbook",
+            "Is the goal missed, and is the constraint why?"
+          ],
+          [
+            "Ponder, Predict",
+            "Playbook",
+            "First exploit it: waste none of its time. Then subordinate the rest to its pace. Elevate it, by adding capacity, only after that"
+          ],
+          [
+            "Decide",
+            "Playbook",
+            "One change. Human: anything that spends past an agreement"
+          ],
+          [
+            "Revise",
+            "Playbook",
+            "Keeps what it replaced"
+          ],
+          [
+            "Observe",
+            "Queue, Audit",
+            "The same measures, after enough runs to tell"
+          ],
+          [
+            "Review",
+            "Queue, Playbook",
+            "Is the goal closer, with nothing else worse?"
+          ],
+          [
+            "Revert",
+            "Playbook",
+            "Only if it isn’t. Either way the chain starts again, since the constraint may have moved"
+          ]
+        ]
+      }
+    ]
+  },
+  "limits": {
+    "title": "Where software isn’t a factory",
+    "items": [
+      {
+        "name": "Rework is cheap",
+        "text": "A bad part is scrapped. Bad code is patched, so until it’s released or touches real data, finding a defect a little later often costs little more."
+      },
+      {
+        "name": "Labor isn’t scarce",
+        "text": "Agents can be added in seconds. People, attention, machines, money and turns on a file can’t."
+      },
+      {
+        "name": "Material copies",
+        "text": "Any number of runs can learn from one original at once. Only changing it takes turns."
+      },
+      {
+        "name": "Runs don’t get better",
+        "text": "Workers improve with practice. Here only the Playbook and the chains do, so what a run learned has to be written into them."
+      }
+    ]
+  }
+}

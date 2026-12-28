@@ -1,13 +1,16 @@
-// Builds README.md, the drawings and index.html from framework.json. Run: node build.mjs
+// Builds README.md, the drawings and index.html from framework.json, and layer-2.md and its part of the page from layer-2.json.
+// Run: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { areaIcon, artLegend, blankChain, processArt } from "./site/art.mjs";
+import { areaIcon, artLegend, blankChain, inputIcon, processArt } from "./site/art.mjs";
 import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
 
 const SITE = "https://bubba8587.github.io/toroid/";
 const REPO = "https://github.com/bubba8587/toroid";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 export const F = JSON.parse(read("framework.json"));
+/** Layer 2, a draft until it’s ratified. */
+export const L2 = JSON.parse(read("layer-2.json"));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const html = (s) => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
 export const domainOf = Object.fromEntries(F.processes.domains.flatMap((d) => d.processes.map((p) => [p.name, d.name])));
@@ -46,14 +49,36 @@ function readme() {
   }
   out.push("", `## ${F.childForms.title}`, "", F.childForms.text, "", ...F.childForms.forms.map((f) => `- **${f.name}:** ${f.text}`));
   out.push("", `## ${F.rules.title}`, ...F.rules.rules.flatMap((r) => ["", `**${r.rule}**`, "", r.text]), "", `## ${F.chains.title}`, "", F.chains.text);
-  for (const c of F.chains.chains) {
+  for (const c of F.chains.chains) out.push(...chainMd(c));
+  out.push("", `## ${L2.title}`, "", `*${L2.status}.* ${L2.text}`, "", "[Read it here](layer-2.md)");
+  return out.join("\n") + "\n";
+}
+function chainMd(c) {
+  const out = [];
+  {
     out.push("", `### ${c.name}`);
     if (c.text) out.push("", c.text);
     out.push("", c.facts.map(([k, v]) => `**${k}:** ${v}`).join(". "), "", "| Process | Areas | Config |", "|---|---|---|", ...c.steps.map((s) => `| ${s.join(" | ")} |`));
     if (c.branch) out.push("", `**${c.branch.name}**`, "", ...c.branch.steps.map(([k, v]) => `- **${k}:** ${v}`));
   }
+  return out;
+}
+function layer2Md() {
+  const { inputs, patterns, recipes, sheets, operations, chains, limits } = L2, link = (s) => linkedMd(s);
+  const out = [`# ${L2.title}`, "", `*${L2.status}. What’s been checked: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text, ""];
+  for (const r of L2.rules) if (typeof r === "string") out.push(`- ${r}`); else out.push(`- ${r.text}`, ...r.ranks.map((x, i) => `    ${i + 1}. ${x}`));
+  out.push("", `## ${inputs.title}`, "", link(inputs), "", "| Input | What it covers | For example |", "|---|---|---|", ...inputs.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
+  out.push("", `## ${patterns.title}`, "", patterns.text);
+  for (const g of patterns.groups) out.push("", `**${g.name}** ${g.text}`, "", `| Pattern | ${patterns.columns.join(" | ")} |`, "|---|---|---|---|", ...g.patterns.map((p) => `| [${p.name}](${p.source}) | ${p.is} | ${p.here} | ${p.when} |`));
+  out.push("", `## ${sheets.title}`, "", sheets.text);
+  for (const s of sheets.items) out.push("", `**${s.name}**`, "", ...s.fields.map(([k, v]) => `- **${k}:** ${v}`));
+  out.push("", `## ${recipes.title}`, "", link(recipes), "", ...recipes.items.map((x, i) => `${i + 1}. **${x.name}:** ${x.text}`));
+  out.push("", `## ${operations.title}`, "", operations.text, "", "| Kind | What it does | For example |", "|---|---|---|", ...operations.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
+  out.push("", `## ${chains.title}`, "", chains.text, ...chains.chains.flatMap(chainMd));
+  out.push("", `## ${limits.title}`, "", ...limits.items.map((x) => `- **${x.name}.** ${x.text}`));
   return out.join("\n") + "\n";
 }
+const linkedMd = ({ text, link }) => text.replace(link.name, `[${link.name}](${link.url})`);
 
 const suggested = (p) => listed(p)
   ? `<div class="suggested"><em>Suggested:</em><ul>${p.suggested.map((s) => `<li>${html(s)}</li>`).join("")}</ul></div>`
@@ -69,7 +94,7 @@ const coil = (n) => `<div class="rod" aria-hidden="true"><i style="--loops:${n}"
 // A stop on a chain: `from` is the stop the line reaches it from.
 const stop = (name, body, from = "", kind = "", h = "h4") => `<div class="step ${kind}" data-from="${from}"><i class="stop">${kind === "trigger" ? source() : ""}</i><${h} class="name">${refs(name)}</${h}>${body}</div>`;
 const graph = (stops, kind = "") => `<div class="graph${kind}"><svg class="cables" aria-hidden="true"></svg>${stops.join("\n")}<svg class="cables front" aria-hidden="true"></svg></div>`;
-function chain(c) {
+function chain(c, level = 3) {
   const [[key, value], ...facts] = c.facts;
   // A step that ends the chain hangs off the one before it, and the chain goes on past it.
   const ends = (i) => /\bends the chain\b/i.test(c.steps[i][2]);
@@ -81,7 +106,24 @@ function chain(c) {
   const start = stop(`${key}:`, `<p>${esc(value)}</p>${facts.map(([k, v]) => `<p>${k}: ${esc(v)}</p>`).join("")}`, "", "trigger");
   const b = c.branch, acts = b ? b.steps.filter(([k]) => domainOf[k]).length : 0;
   const branch = b ? `<h4>${b.name}</h4>${graph(b.steps.map(([k, v], i) => stop(`${k}:`, `<p>${refs(esc(v))}</p>`, i ? Math.min(i, acts) - 1 : "", i < acts ? "" : `ending end-stop${i < b.steps.length - 1 ? " dead" : ""}`, "h5")), " fork")}` : "";
-  return `<article class="chain"><h3>${esc(c.name)}</h3>${c.text ? `<p>${esc(c.text)}</p>` : ""}${graph([start, ...steps])}${branch}</article>`;
+  return `<article class="chain"><h${level}>${esc(c.name)}</h${level}>${c.text ? `<p>${esc(c.text)}</p>` : ""}${graph([start, ...steps])}${branch}</article>`;
+}
+const cards = (items, art = () => "") => `<div class="cards">${items.map((x) => `<article class="card">${art(x.name)}<h4>${esc(x.name)}</h4><p>${refs(esc(x.text))}</p>${x.example ? `<p class="example">${esc(x.example)}</p>` : ""}</article>`).join("\n")}</div>`;
+const standard = ({ text, link }) => esc(text).replace(link.name, `<a href="${link.url}">${link.name}</a>`);
+const part = (id, { title }, lead, body) => `<section id="${id}" class="part"><h3>${title}</h3>${lead ? `<p class="lead">${lead}</p>` : ""}${body}</section>`;
+function layer2() {
+  const { inputs, patterns, recipes, sheets, operations, chains, limits } = L2;
+  const rule = (r) => typeof r === "string" ? `<li>${refs(esc(r))}</li>` : `<li>${esc(r.text)}<ol class="ranks">${r.ranks.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></li>`;
+  const pattern = (p) => `<article class="pattern"><h4><a href="${p.source}">${esc(p.name)}</a></h4>${[p.is, p.here, p.when].map((t, i) => `<p data-is="${patterns.columns[i]}">${i ? refs(esc(t)) : esc(t)}</p>`).join("")}</article>`;
+  return `<section id="factory" class="layer"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${refs(esc(L2.text))}</p></header><ul class="bounds">${L2.rules.map(rule).join("")}</ul></section>
+${part("inputs", inputs, standard(inputs), cards(inputs.items, inputIcon))}
+${part("patterns", patterns, esc(patterns.text), `<div class="groups">${patterns.groups.map((g) => `<div class="group">${coil(g.patterns.length)}<header><p><b>${g.name}</b> <span>${esc(g.text)}</span></p></header><div class="columns" aria-hidden="true"><i></i>${patterns.columns.map((c) => `<span>${c}</span>`).join("")}</div>${g.patterns.map(pattern).join("\n")}</div>`).join("\n")}</div>`)}
+${part("sheets", sheets, esc(sheets.text), `<div class="sheets">${sheets.items.map((s) => `<article class="sheet"><h4>${s.name}</h4><dl>${s.fields.map(([k, v]) => `<div><dt>${k}</dt><dd>${refs(esc(v))}</dd></div>`).join("")}</dl></article>`).join("\n")}</div>`)}
+${part("recipes", recipes, standard(recipes), cards(recipes.items))}
+${part("kinds", operations, esc(operations.text), cards(operations.items))}
+<section id="planning" class="chains part"><header><h3>${chains.title}</h3><p class="lead">${esc(chains.text)}</p></header>
+${chains.chains.map((c) => chain(c, 4)).join("\n")}</section>
+${part("limits", limits, "", cards(limits.items))}`;
 }
 const setKind = (n) => (n === 1 ? " one" : n > 4 ? " many" : "");
 const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="#own">$&</a>');
@@ -123,8 +165,9 @@ ${F.processes.domains.map((d) => `<div class="domain" id="${idOf(d.name)}">${coi
 ${F.chains.chains.map(chain).join("\n")}
 <figure id="own" class="closing">${blankChain()}<figcaption>For your own creations</figcaption></figure>
 </section>
+${layer2()}
 </main>
-<footer><nav aria-label="Sections"><a href="#top">Top</a><a href="#areas">Areas</a><a href="#processes">Processes</a><a href="#forms">Child forms</a><a href="#chains">Chains</a></nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
+<footer><nav aria-label="Sections"><a href="#top">Top</a><a href="#areas">Areas</a><a href="#processes">Processes</a><a href="#forms">Child forms</a><a href="#chains">Chains</a><a href="#factory">Layer 2</a></nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
 <script type="module">
 const LEADS = ${JSON.stringify(LEADS)};
 ${read("site/page.js")}</script>
@@ -133,5 +176,5 @@ ${read("site/page.js")}</script>
 `;
 }
 
-export const outputs = () => ({ "README.md": readme(), "toroid.svg": icon() + "\n", "wordmark.svg": wordmark({ alone: true }) + "\n", "index.html": page() });
+export const outputs = () => ({ "README.md": readme(), "layer-2.md": layer2Md(), "toroid.svg": icon() + "\n", "wordmark.svg": wordmark({ alone: true }) + "\n", "index.html": page() });
 if (process.argv[1] === fileURLToPath(import.meta.url)) for (const [name, text] of Object.entries(outputs())) writeFileSync(new URL(name, import.meta.url), text);

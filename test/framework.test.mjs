@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { F, NEEDS, domainOf, outputs } from "../build.mjs";
+import { F, L2, NEEDS, domainOf, outputs } from "../build.mjs";
 
 const areas = F.areas.map((a) => a.name);
+const chains = [...F.chains.chains, ...L2.chains.chains];
 const processes = F.processes.domains.flatMap((d) => d.processes.map((p) => p.name));
 
 test("the text's counts match the lists", () => {
@@ -26,7 +27,7 @@ test("every child form names its parent process", () => {
   }
 });
 test("every chain step uses defined processes and areas", () => {
-  for (const c of F.chains.chains) for (const [p, a] of c.steps) {
+  for (const c of chains) for (const [p, a] of c.steps) {
     for (const name of p.split(", ")) assert.ok(domainOf[name], `${c.name}: ${name}`);
     for (const name of a.split(", ")) assert.ok(areas.includes(name.replace(/ \(.*\)$/, "")), `${c.name}: ${name}`);
   }
@@ -35,7 +36,7 @@ test("every Decide comes after a Search, every Prove after an Observe and a Sear
   const all = F.processes.domains.flatMap((d) => d.processes);
   const parent = Object.fromEntries(F.childForms.forms.map((f) => [f.name, f.parent]));
   for (const [p, { bound }] of Object.entries(NEEDS)) assert.ok(all.find((x) => x.name === p).bounds.includes(bound), `${p}: ${bound}`);
-  for (const c of F.chains.chains) c.steps.forEach(([p], i) => {
+  for (const c of chains) c.steps.forEach(([p], i) => {
     const before = c.steps.slice(0, i).filter(([, , cfg]) => !/\bends the chain\b/i.test(cfg)).flatMap(([names]) => names.split(", ").map((n) => parent[n] ?? n));
     for (const name of p.split(", ").map((n) => parent[n] ?? n)) {
       for (const need of NEEDS[name]?.after ?? []) assert.ok(before.includes(need), `${c.name}, step ${i + 1}`);
@@ -44,7 +45,7 @@ test("every Decide comes after a Search, every Prove after an Observe and a Sear
 });
 test("every Prove, a Review included, covers only areas already Observed or Searched", () => {
   const parent = Object.fromEntries(F.childForms.forms.map((f) => [f.name, f.parent]));
-  for (const c of F.chains.chains) {
+  for (const c of chains) {
     const learned = new Set();
     c.steps.forEach(([p, a, cfg], i) => {
       const names = p.split(", ").map((n) => parent[n] ?? n), over = a.split(", ").map((n) => n.replace(/ \(.*\)$/, ""));
@@ -59,6 +60,14 @@ test("internal links resolve and areas and domains are cross-linked", () => {
   for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(target), `broken anchor #${target}`);
   for (const id of ["decisions", "specs", "functional-code", "tests", "dependencies", "docs", "queue", "learn", "choose", "balance", "refine"]) {
     assert.ok(html.includes(`href="#${id}"`), `missing link to #${id}`);
+  }
+});
+test("every pattern in layer 2 is named once, filled in and sourced", () => {
+  const patterns = L2.patterns.groups.flatMap((g) => g.patterns);
+  assert.equal(new Set(patterns.map((p) => p.name)).size, patterns.length);
+  for (const p of patterns) {
+    for (const k of ["is", "here", "when"]) assert.ok(p[k], `${p.name}: ${k}`);
+    assert.match(p.source, /^https:/, p.name);
   }
 });
 test("the built files are current (node build.mjs)", () => {

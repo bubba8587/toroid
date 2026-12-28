@@ -47,11 +47,21 @@ h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; }
 .closing { display: grid; gap: .6rem; padding-top: 1rem; scroll-margin-top: 3rem; } .closing figcaption { color: var(--soft); }
 .blank { display: block; width: 100%; height: 88px; } .gap { fill: var(--paper); stroke: var(--soft); stroke-width: 2.4; stroke-dasharray: .1 5.2; stroke-linecap: round; }
 
+/* layer 2: the same grid, with a row per pattern */
+.layer { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem clamp(1.6rem, 3.4vw, 3.4rem); padding-top: 2rem; border-top: 2px solid var(--ink); align-items: end; } .layer header { grid-column: span 2; display: grid; gap: 1.6rem; justify-items: start; align-self: start; } .bounds { grid-column: span 2; display: grid; gap: .8rem; align-self: end; } .bounds .ranks { margin-bottom: 0; }
+.status { border: 2px dashed var(--ink); padding: .25em .7em; }
+.part { gap: 1.4rem; } .part > h3, .part > header > h3 { font-size: clamp(2rem, 3.3vw, 3rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; } .part h4 { margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.2rem clamp(1.6rem, 3.4vw, 3.4rem); margin-top: 1.8rem; } .card { display: grid; align-content: start; gap: .5rem; } .card h4 { font-size: 1.42rem; letter-spacing: -.02em; line-height: 1.1; } .card p { line-height: 1.4; } .card .icon { width: 46px; height: 46px; stroke-width: 1.15; margin: 0 0 .5rem -4px; }
+.groups { display: grid; gap: clamp(5rem, 11vh, 7rem); margin-top: 2.4rem; } .group > header p { max-width: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .9rem; font-size: 1.32rem; padding: 1.5rem 0 1.6rem; } .group b { font-size: clamp(1.9rem, 2.7vw, 2.5rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+.columns, .pattern { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem clamp(1.6rem, 3.4vw, 3.4rem); } .columns { padding-bottom: .7rem; color: var(--soft); } .pattern { padding: 1.05rem 0; border-top: 1px solid var(--faint); align-items: baseline; } .pattern h4 { font-size: 1.2rem; line-height: 1.18; } .pattern h4 a { text-decoration-color: #0000; } .pattern h4 a:hover { text-decoration-color: var(--amber); } .pattern p { line-height: 1.4; } .pattern p:nth-of-type(1) { color: var(--soft); } .pattern p:nth-of-type(2) { font-weight: 600; }
+.sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem clamp(1.6rem, 3.4vw, 3.4rem); margin-top: 1.8rem; } .sheet { background: var(--paper); border: 2px solid var(--ink); padding: 1.5rem 1.6rem .6rem; } .sheet dl { margin: 1.1rem 0 0; } .sheet dl div { display: grid; gap: .15rem; padding: .8rem 0; border-top: 1px solid var(--faint); align-items: baseline; } .sheet dd { margin: 0; line-height: 1.4; text-wrap: pretty; }
+.chains.part { gap: clamp(3.5rem, 8vh, 5.5rem); } .chain > h4 { font-size: clamp(1.4rem, 2vw, 1.8rem); letter-spacing: -.03em; line-height: 1.08; }
+
 /* the plates: whatever labels, counts or sets something is in mono */
-.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .step > p, .ranks li::before, .closing figcaption, footer { font-family: Atkinson Mono, ui-monospace, monospace; }
+.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .columns, .sheet dt, .step > p, .ranks li::before, .closing figcaption, footer { font-family: Atkinson Mono, ui-monospace, monospace; }
 .tagline { font-weight: 600; font-size: clamp(1.15rem, 2.35vw, 2.1rem); letter-spacing: -.045em; }
 .area h3 span { display: block; font-size: 1rem; font-weight: 500; margin-bottom: .3rem; } .area h3 span::before { content: attr(data-pad); }
-.example, .legend, .suggested, .config, .places, .step > p, .closing figcaption { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
+.example, .legend, .suggested, .config, .status, .columns, .sheet dt, .places, .step > p, .closing figcaption { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places, .sheet dt { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
 
 /* copper: rods wound once per process, and the ring at every size but the tab's */
 ::selection { background: var(--amber); color: #121212; } li::marker { color: var(--amber); }
@@ -68,16 +78,17 @@ h1 { line-height: 0; } .wordmark { width: min(100%, 62rem); overflow: visible; }
   .slab { animation: turn linear both; animation-timeline: view(); }
 } }
 
-@media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sheets { grid-template-columns: minmax(0, 1fr); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
   .source { --size: 54px; rotate: 90deg; } .first { grid-column: span 2; } .hard { padding-bottom: 42vw; } .slab { width: 62vw; right: -14vw; bottom: -30vw; }
   body { gap: 7rem; } .top { min-height: 92vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.8rem 1.4rem; } .area h3, .form h3 { font-size: 1.22rem; }
   .ops, .domain > header, .set, .set.many, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .ops .lead, .set.one .words, .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 2.4rem; } .set { gap: 3.4rem; } .domains { margin-top: 3rem; }
+  .layer, .cards, .sheets, .pattern { grid-template-columns: minmax(0, 1fr); } .layer header, .bounds { grid-column: 1; } .cards { gap: 2.4rem; } .columns { display: none; } .pattern { gap: .7rem; padding: 1.4rem 0; } .pattern p::before { content: attr(data-is); display: block; font: 400 .85rem/1.4 Atkinson Mono, ui-monospace, monospace; letter-spacing: -.02em; color: var(--soft); }
   .graph { gap: 2.1rem; } .step { padding: 0 0 0 2.6rem; } .step .name { min-height: 18px; margin-top: -2px; } .step.dead { margin-left: 2.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   html { background: #fff; } body { gap: 3.5rem; padding: 0; color: #121212; } .top { min-height: auto; padding: 0 0 1.5rem; }
-  .area, .process, .form, .chain { break-inside: avoid; } .hard { padding: 2rem; border: 2px solid #121212; background: none; box-shadow: none; clip-path: none; }
+  .area, .process, .form, .chain, .card, .pattern, .sheet { break-inside: avoid; } .hard { padding: 2rem; border: 2px solid #121212; background: none; box-shadow: none; clip-path: none; }
   .hard .slab, .bead, footer nav { display: none; } mark { background: none; color: inherit; text-decoration: underline var(--amber) .16em; }
 }

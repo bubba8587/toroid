@@ -1,26 +1,31 @@
 # Layer 2: evidence and sources
 
-*Goes with [draft 7 of layer 2](layer-2.md). Agent-made and unratified.*
+*Goes with [layer 2](layer-2.md). Agent-made and unratified.*
 
 ## Standards
 
-These are descriptions of the standards, not their text, which is sold. **Each needs checking against the standard itself before layer 2 is ratified.**
+The standards themselves are sold, so most of these come from drafts and guides. **Check each against the published text before ratifying layer 2.**
 
-| Standard | Checked | Not checked |
-|---|---|---|
-| [ISA-95 / IEC 62264](https://www.siemens.com/en-us/technology/isa-95-framework-layers/) | Its [part 5 contents](https://www.isa.org/documents/d/isa-public/isa-95-00-05-toc) list operations capability, definition, schedule and performance | How it defines each |
-| [ISA-88 / IEC 61512](https://en.wikipedia.org/wiki/ISA-88) | The four recipe types, and that recipe and equipment are kept apart | The exact boundary between site and master recipes |
-| [SCOR](https://www.cio.com/article/222381/what-is-scor-a-model-for-improving-supply-chain-management.html) | The five performance attributes | The current edition’s wording |
-| [COSO](https://www.wikipedia.org/wiki/Committee_of_Sponsoring_Organizations_of_the_Treadway_Commission) | Control activities include authorizations and segregation of duties | Its 17 principles |
-| [ISO 9001](https://info.advisera.com/hubfs/9001Academy/9001Academy_FreeDownloads/Clause_by_clause_explanation_of_ISO_9001_2015_EN.pdf) | Clauses 5.3 (roles), 8.5.2 (traceability) and 8.7 (nonconforming outputs) exist | What each requires |
-| [ISO 2859-1](https://www.iso.org/standard/2859-1) | The 2026 edition’s normal, tightened, reduced and skip-lot inspection, with rules for switching | The thresholds, which assume a steady series of similar lots |
-| [ISO 22468](https://www.isotc154.org/standards/iso-22468-2020/) | Value stream management, and that it covers data processes | Its method |
-| [AIAG control plan](https://aiag.org/quality/quality-core-tools/control-plan) | That a control plan carries a reaction plan with an owner | Its form |
-| [ISO 13053](https://www.iso.org/standard/52901.html) | It sets out the DMAIC phases | Its detail |
+| Standard | Used for | Read | Not checked |
+|---|---|---|---|
+| ISA-95 (IEC 62264) | Personnel, equipment and material, their classes, committed, available and unattainable capability, process segments | A [public draft of part 1](https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf), from 1999 | Later editions, which add physical assets |
+| ISA-95, part 3 | Production, quality, maintenance and inventory operations | [ISA’s summary](https://www.isa.org/standard/isa-95-00-03) and [an encyclopedia](https://en.wikipedia.org/wiki/ANSI/ISA-95) | The text |
+| ISA-88 (IEC 61512) | The four recipe levels | [An engineering firm’s guide](https://www.hallam-ics.com/hubfs/Gated_Content/Guide-Introduction_to_Batch_Processing_With_S88-Hallam-ICS.pdf) | The text |
+| ISO 2859-1 | Switching rules | [ISO’s page](https://www.iso.org/standard/2859-1) | The thresholds. They assume a steady series of similar lots, and easing off needs approval |
+| SCOR | The five kinds of goal, reworded: reliability, responsiveness, agility, cost, assets | [A summary](https://www.cio.com/article/222381/what-is-scor-a-model-for-improving-supply-chain-management.html) | The current edition, which may have more |
 
-## Patterns
+Each pattern links to its source on the site. Most are encyclopedias, glossaries and trade articles.
 
-Each pattern’s source is in [production.json](production.json). Most are encyclopedias, glossaries and trade articles, so they need checking against original texts before layer 2 is ratified.
+## Trials
+
+On 2026-12-28, two agents each ran the Process planning agent on paper, using only the framework and layer 2. **Neither plan has been put to work.**
+
+| Trial | What it showed |
+|---|---|
+| [Solenoid](https://github.com/bubba8587/solenoid)’s bug fixing | It arrived at tests in their own chain, a person releasing changed answers and one file made at merge, which the project already does. It would add a Review and a lighter agent |
+| An invented billing company of 40 people, with audits | The capacity check found one shared file and one lead’s hours would run out first. More agents would help neither |
+
+They also found what layer 2 lacked: a list of shared settings, a step to gather people and equipment, and a rule for having no records. All three were added after the trials, so **this version hasn’t been tried.**
 
 ## Measurements from one project
 
