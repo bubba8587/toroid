@@ -2,7 +2,7 @@
 @font-face { font-family: Atkinson Mono; src: url(fonts/atkinson-mono.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 :root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
 :root:not([data-theme]) { color-scheme: light dark; }
-:root { --paper: light-dark(#fafafa, #121212); --dot: light-dark(#d6d6d6, #303030); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #f5590a; }
+:root { --paper: light-dark(#fafafa, #121212); --dot: light-dark(#ebebeb, #1f1f1f); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #f5590a; }
 * { box-sizing: border-box; }
 html { font-size: 93.75%; scroll-padding-top: 2.6rem; scroll-behavior: smooth; overflow-x: clip; background: var(--paper) radial-gradient(circle, var(--dot) 1.2px, #0000 1.7px) 0 0 / 32px 32px; }
 body { margin: 0 auto; max-width: 1240px; padding: 0 clamp(1.25rem, 4.5vw, 3.1rem); display: grid; gap: clamp(4.03rem, 9.92vh, 6.51rem); color: var(--ink); font: 400 1.0625rem/1.5 Atkinson, system-ui, sans-serif; }
