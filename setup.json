@@ -102,7 +102,182 @@
         "name": "Inventory",
         "text": "Chains for Queue Triage, Docs cleanup, and preparation—kitting the work item, governing Decisions/Specs, and relevant files before a run starts, and trimming startup tools (SMED) so context stays lean. Pull-trigger preparation via Kanban to keep a small buffer ready."
       }
-    ]
+    ],
+    "agents": {
+      "title": "What do these agents look like?",
+      "items": [
+        {
+          "kind": "Production",
+          "use": "Fix agent, using Decision Tree Engineering (DTE)"
+        },
+        {
+          "kind": "Production",
+          "use": "Intent agent, using DTE"
+        },
+        {
+          "kind": "Quality",
+          "name": "Tests agent",
+          "facts": [
+            [
+              "Trigger",
+              "something is red"
+            ],
+            [
+              "Scope",
+              "the tests and what they say, never the code they judge"
+            ]
+          ],
+          "steps": [
+            [
+              "Observe",
+              "Tests",
+              "What is red, since when, which commits"
+            ],
+            [
+              "Search",
+              "Decisions, Specs, Queue",
+              "What each failing test holds the code to"
+            ],
+            [
+              "Observe",
+              "Tests, Functional code",
+              "Each failing test run alone, then the commit that broke it"
+            ],
+            [
+              "Prove",
+              "Tests, Functional code, Specs",
+              "Which side is wrong: the code or the test"
+            ],
+            [
+              "Add",
+              "Queue",
+              "The code is wrong: an item with the commit, the test and how to see it. Ends the chain for that item"
+            ],
+            [
+              "Decide",
+              "Tests",
+              "Agent: how a test that is wrong should read"
+            ],
+            [
+              "Add, Revise, Prune",
+              "Tests",
+              "The checks asked for; the tests Proven wrong"
+            ],
+            [
+              "Review",
+              "Tests, Specs",
+              "No test holds the code to less than it did"
+            ]
+          ]
+        },
+        {
+          "kind": "Maintenance",
+          "use": "Dependencies agent"
+        },
+        {
+          "kind": "Inventory",
+          "name": "Triage agent",
+          "facts": [
+            [
+              "Trigger",
+              "a sort is asked for"
+            ],
+            [
+              "Scope",
+              "where each open item sits, never the work in it or whether it’s done"
+            ]
+          ],
+          "steps": [
+            [
+              "Observe",
+              "Queue",
+              "Every item in the batch, read whole"
+            ],
+            [
+              "Search",
+              "Playbook, Decisions, Specs",
+              "Whatever recorded intent answers an item. Report conflicts"
+            ],
+            [
+              "Triage",
+              "Queue",
+              "One place for each part of an item"
+            ],
+            [
+              "Split",
+              "Queue",
+              "An item whose parts got different places"
+            ],
+            [
+              "Move",
+              "Queue",
+              "To its place, whole"
+            ],
+            [
+              "Append",
+              "Queue",
+              "Existing words locked. The question, for an item that needs a human"
+            ],
+            [
+              "Review",
+              "Queue, Playbook",
+              "Every item is accounted for"
+            ]
+          ]
+        },
+        {
+          "kind": "Inventory",
+          "name": "Docs agent",
+          "facts": [
+            [
+              "Trigger",
+              "a range of commits"
+            ],
+            [
+              "Scope",
+              "what the commits made untrue, and nothing else"
+            ]
+          ],
+          "steps": [
+            [
+              "Observe",
+              "Functional code, UX/User Flow, Tests",
+              "What a user or another module would now see differently"
+            ],
+            [
+              "Search",
+              "Decisions, Specs, Docs, Queue",
+              "Every place that describes what changed"
+            ],
+            [
+              "Prove",
+              "Specs, Docs, Queue",
+              "Which statements are now false, or finished, with the code line that shows it"
+            ],
+            [
+              "Add",
+              "Queue",
+              "What this chain can’t settle, as an item saying both sides. Ends the chain for that item"
+            ],
+            [
+              "Decide",
+              "Specs, Docs, Queue",
+              "The smallest edit that makes each false statement true"
+            ],
+            [
+              "Revise, Prune",
+              "Specs, Docs, Queue",
+              "Correct the statement; delete an item the code has finished"
+            ],
+            [
+              "Review",
+              "Specs, Docs, Queue",
+              "Against the code"
+            ]
+          ]
+        }
+      ]
+    }
   },
   "examples": {
     "title": "5. Same chain, two factories",

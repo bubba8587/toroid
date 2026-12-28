@@ -17,6 +17,7 @@ function trim(points, by, end) {
   if (l > by + 1e-4) points[i] = [x + ((u - x) * by) / l, y + ((v - y) * by) / l];
 }
 function draw(graph) {
+  if (!graph.clientWidth) return; // inside a closed row
   const [back, front] = graph.querySelectorAll(".cables"), cols = getComputedStyle(graph).gridTemplateColumns.split(" ").length, column = cols === 1;
   const stepEls = [...graph.querySelectorAll(".step")], endings = stepEls.filter((el) => el.classList.contains("ending"));
   if (endings.length > 1) {
@@ -25,7 +26,7 @@ function draw(graph) {
   } else endings.forEach((el) => { el.style.gridColumn = ""; });
   const base = graph.getBoundingClientRect();
   const stops = stepEls.map((el) => { const r = el.querySelector(".stop").getBoundingClientRect(); return { el, x: r.left + 9 - base.left, y: r.top + 9 - base.top, top: el.getBoundingClientRect().top - base.top }; });
-  const size = document.querySelector(".source").clientWidth, from = (el) => el.dataset.from.split(",").filter(Boolean), left = new Set(stops.flatMap((s) => from(s.el)).map(Number));
+  const size = graph.closest(".chain").querySelector(".source").clientWidth, from = (el) => el.dataset.from.split(",").filter(Boolean), left = new Set(stops.flatMap((s) => from(s.el)).map(Number));
   back.replaceChildren();
   front.querySelectorAll("path").forEach((p) => p.remove());
   const bead = front.querySelector(".bead"), putFront = (el) => (bead ? front.insertBefore(el, bead) : front.append(el));
@@ -77,3 +78,12 @@ theme.addEventListener("click", () => {
   showTheme();
 });
 system.addEventListener("change", showTheme); theme.hidden = false; showTheme();
+
+// A copy button for each prompt.
+for (const button of document.querySelectorAll(".copy")) {
+  button.hidden = !navigator.clipboard;
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(button.closest(".prompt-head").parentElement.querySelector("code").textContent);
+    button.textContent = "Copied"; setTimeout(() => { button.textContent = "Copy"; }, 1500);
+  });
+}

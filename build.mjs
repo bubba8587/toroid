@@ -82,7 +82,8 @@ function setupMd() {
   out.push("", `## ${inputs.title}`, "", inputs.text, "", "| Input | What to record | Example |", "|---|---|---|", ...inputs.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
   out.push("", `## ${repo.title}`, "", repo.text, "", ...repo.items.map((x) => `- **${x.name}.** ${x.text}`));
   out.push("", `## ${playbook.title}`, "", playbook.text, "", ...playbook.items.map(([k, v]) => `- **${k}:** ${v}`));
-  out.push("", `## ${chains.title}`, "", chains.text, "", ...chains.items.map((x) => `- **${x.name}.** ${x.text}`));
+  out.push("", `## ${chains.title}`, "", chains.text, "", ...chains.items.map((x) => `- **${x.name}.** ${x.text}`), "", `### ${chains.agents.title}`);
+  for (const c of AGENTS) out.push("", `<details><summary>${c.kind}: <b>${c.name}</b></summary>`, ...chainMd(c).slice(2), "", "```text", prompt(c), "```", "", "</details>");
   out.push("", `## ${examples.title}`, "", examples.text);
   for (const ex of examples.items) out.push("", `### ${ex.name}`, "", `*${ex.profile}*`, "", ...ex.fields.map(([k, v]) => `- **${k}:** ${v}`));
   out.push("", `## ${measure.title}`, "", measure.text, "", ...measure.items.map((x) => `- ${x}`), "", `### ${measure.prompt.title}`, "", measure.prompt.text, "", "```text", measure.prompt.code, "```");
@@ -98,26 +99,46 @@ function processHtml(p, alone, art = processArt, level = 3) {
   const words = processWords(p, level).replace(/<(ul|p class="suggested"|div class="suggested")>[^]*$/, (rest) => refs(rest, p.name));
   return `<article class="process" id="${idOf(p.name)}">${art(p.name)}${alone ? `<div class="words">${words}</div>` : words}</article>`;
 }
-const places = (text) => `<div class="places">${text.split(", ").map((t) => { const area = t.replace(/ \(.*\)$/, ""); return `<a class="ref" href="#${idOf(area)}">${areaIcon(area)}${esc(t)}</a>`; }).join("")}</div>`;
+const places = (text, base = "") => `<div class="places">${text.split(", ").map((t) => { const area = t.replace(/ \(.*\)$/, ""); return `<a class="ref" href="${base}#${idOf(area)}">${areaIcon(area)}${esc(t)}</a>`; }).join("")}</div>`;
 // A small coil with a loop per process.
 const coil = (n) => `<div class="rod" aria-hidden="true"><i style="--loops:${n}"></i></div>`;
 // A stop on a chain: `from` is the stop the line reaches it from.
-const stop = (name, body, from = "", kind = "", h = "h4") => `<div class="step ${kind}" data-from="${from}"><i class="stop">${kind === "trigger" ? source() : ""}</i><${h} class="name">${refs(name)}</${h}>${body}</div>`;
+const stop = (name, body, from = "", kind = "", h = "h4", base = "") => `<div class="step ${kind}" data-from="${from}"><i class="stop">${kind === "trigger" ? source() : ""}</i><${h} class="name">${refs(name, "", base)}</${h}>${body}</div>`;
 const graph = (stops, kind = "") => `<div class="graph${kind}"><svg class="cables" aria-hidden="true"></svg>${stops.join("\n")}<svg class="cables front" aria-hidden="true"></svg></div>`;
-function chain(c, level = 3) {
+/** A chain as its line of stops. `level` is its title's heading, or 0 for none. */
+function chain(c, level = 3, base = "") {
   const [[key, value], ...facts] = c.facts;
   // A step that ends the chain hangs off the one before it, and the chain goes on past it.
   const ends = (i) => /\bends the chain\b/i.test(c.steps[i][2]);
   const steps = c.steps.map(([p, a, config], i) => {
     let before = i - 1;
     while (before >= 0 && ends(before)) before--;
-    return stop(p, places(a) + (config ? `<p class="config">${refs(esc(config))}</p>` : ""), before + 1, ends(i) ? "dead end-stop" : "");
+    return stop(p, places(a, base) + (config ? `<p class="config">${refs(esc(config), "", base)}</p>` : ""), before + 1, ends(i) ? "dead end-stop" : "", "h4", base);
   });
   const start = stop(`${key}:`, `<p>${esc(value)}</p>${facts.map(([k, v]) => `<p>${k}: ${esc(v)}</p>`).join("")}`, "", "trigger");
   const b = c.branch, acts = b ? b.steps.filter(([k]) => domainOf[k]).length : 0;
-  const branch = b ? `<h4>${b.name}</h4>${graph(b.steps.map(([k, v], i) => stop(`${k}:`, `<p>${refs(esc(v))}</p>`, i ? Math.min(i, acts) - 1 : "", i < acts ? "" : `ending end-stop${i < b.steps.length - 1 ? " dead" : ""}`, "h5")), " fork")}` : "";
-  return `<article class="chain"><h${level}>${esc(c.name)}</h${level}>${c.text ? `<p>${esc(c.text)}</p>` : ""}${graph([start, ...steps])}${branch}</article>`;
+  const branch = b ? `<h4>${b.name}</h4>${graph(b.steps.map(([k, v], i) => stop(`${k}:`, `<p>${refs(esc(v), "", base)}</p>`, i ? Math.min(i, acts) - 1 : "", i < acts ? "" : `ending end-stop${i < b.steps.length - 1 ? " dead" : ""}`, "h5", base)), " fork")}` : "";
+  return `<article class="chain">${level ? `<h${level}>${esc(c.name)}</h${level}>` : ""}${c.text ? `<p>${esc(c.text)}</p>` : ""}${graph([start, ...steps])}${branch}</article>`;
 }
+/** The chains the setup guide shows, each with its kind: one of framework.json's, or its own. */
+export const AGENTS = S.chains.agents.items.map(({ use, ...own }) => ({ ...(use ? F.chains.chains.find((c) => c.name === use) : own), kind: own.kind }));
+const ALL = [...F.processes.domains.flatMap((d) => d.processes), ...F.childForms.forms];
+/** A chain as a prompt that needs no other file: its steps, and layer 1's own words for each process it uses. */
+export function prompt(c) {
+  const line = ([p, areas, config], i) => `${i + 1}. ${p} (${areas})${config ? `: ${config}` : ""}`;
+  const used = new Set([...c.steps, ...(c.branch?.steps ?? [])].flatMap(([p]) => p.split(", ")));
+  for (const f of F.childForms.forms) if (used.has(f.name)) used.add(f.parent);
+  return [
+    "Run this process chain in order.", "",
+    c.name, ...(c.text ? [c.text] : []), ...c.facts.map(([k, v]) => `${k}: ${v}`), "", ...c.steps.map(line),
+    ...(c.branch ? ["", c.branch.name, ...c.branch.steps.map(([k, v]) => `- ${k}: ${v}`)] : []),
+    "", "Processes", ...ALL.filter((p) => used.has(p.name)).map((p) => `- ${p.name}: ${p.text.replace(/\*/g, "")}`),
+    "", ...F.rules.rules.map((r) => r.rule),
+  ].join("\n");
+}
+const promptBox = (code, h = "h4", title = "Prompt") => `<div class="prompt-head"><${h}>${title}</${h}><button type="button" class="copy" hidden>Copy</button></div><pre class="prompt-box"><code>${esc(code)}</code></pre>`;
+const agents = () => `<div class="agents"><h3>${S.chains.agents.title}</h3>
+${AGENTS.map((c) => `<details class="agent"><summary><span class="kind">${c.kind}</span><b>${esc(c.name)}</b></summary>${chain(c, 0, "./")}${promptBox(prompt(c))}</details>`).join("\n")}</div>`;
 const standard = ({ text, link }, base = "") => {
   const linked = refs(domainRefs(esc(text), base), "", base);
   return link ? linked.replace(link.name, `<a href="${link.url}">${link.name}</a>`) : linked;
@@ -206,9 +227,9 @@ ${bar(SETUP_SECTIONS, "./", " sub")}
 <section id="inputs" class="guide-step"><h2>${esc(inputs.title)}</h2><p class="lead">${r(inputs.text)}</p><div class="set six">\n${inputs.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div></section>
 <section id="repo" class="guide-step"><h2>${esc(repo.title)}</h2><p class="lead">${r(repo.text)}</p><div class="set six">\n${repo.items.map((x) => `<article class="process"><h3>${esc(x.name)}</h3><p>${dteLink(x.text)}</p></article>`).join("\n")}</div></section>
 <section id="playbook" class="guide-step"><h2>${esc(playbook.title)}</h2><p class="lead">${r(playbook.text)}</p><div class="sheet checklist"><dl>${playbook.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${r(v)}</dd></div>`).join("")}</dl></div></section>
-<section id="chains" class="guide-step"><h2>${esc(chains.title)}</h2><p class="lead">${standard({ text: chains.text, link: L2.implementing.link }, "./")}</p><div class="set">\n${chains.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div></section>
+<section id="chains" class="guide-step"><h2>${esc(chains.title)}</h2><p class="lead">${standard({ text: chains.text, link: L2.implementing.link }, "./")}</p><div class="set">\n${chains.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div>${agents()}</section>
 <section id="examples" class="guide-step"><h2>${esc(examples.title)}</h2><p class="lead">${r(examples.text)}</p><div class="set two">\n${examples.items.map((ex) => sheet(ex.name, ex.profile, ex.fields)).join("\n")}</div></section>
-<section id="measure" class="guide-step"><h2>${esc(measure.title)}</h2><p class="lead">${r(measure.text)}</p><ul class="measure-list">${measure.items.map((x) => `<li>${r(x)}</li>`).join("")}</ul><div class="prompt-block"><h3>${esc(measure.prompt.title)}</h3><p>${r(measure.prompt.text)}</p><pre class="prompt-box"><code>${esc(measure.prompt.code)}</code></pre></div></section>
+<section id="measure" class="guide-step"><h2>${esc(measure.title)}</h2><p class="lead">${r(measure.text)}</p><ul class="measure-list">${measure.items.map((x) => `<li>${r(x)}</li>`).join("")}</ul><div class="prompt-block">${promptBox(measure.prompt.code, "h3", esc(measure.prompt.title)).replace("</div><pre", `</div><p>${r(measure.prompt.text)}</p><pre`)}</div></section>
 </main>
 <footer class="band"><nav aria-label="Sections"><a href="./">Framework</a><a href="#top">Top</a>${navLinks(SETUP_SECTIONS.slice(1))}</nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
 <script type="module">

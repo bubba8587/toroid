@@ -72,11 +72,15 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .prompt-box { margin: 0; padding: 1.2rem 1.4rem; background: var(--paper); border: 2px solid var(--ink); white-space: pre-wrap; word-break: break-word; overflow-x: auto; font: 400 .93rem/1.5 Atkinson Mono, ui-monospace, monospace; letter-spacing: -.015em; max-width: 72ch; }
 .chain > h4 { font-size: clamp(1.25rem, 1.3vw, 1.45rem); letter-spacing: -.03em; line-height: 1.08; margin-top: 0; }
 
+.agents { margin-top: 2.4rem; } .agents > h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.03em; margin-bottom: 1rem; } .agent { border-top: 1px solid var(--faint); } .agent:last-child { border-bottom: 1px solid var(--faint); }
+.agent summary { display: grid; grid-template-columns: 9rem 1fr auto; align-items: baseline; gap: .2rem 1rem; padding: .85rem 0; cursor: pointer; list-style: none; } .agent summary::-webkit-details-marker { display: none; } .agent summary::after { content: "+"; font: 500 1.2rem/1 Atkinson Mono, ui-monospace, monospace; } .agent[open] summary::after { content: "\2212"; } .agent summary b { font-size: 1.12rem; letter-spacing: -.015em; } .agent summary:hover b { text-decoration: underline var(--amber) .16em; text-underline-offset: .2em; } .kind { color: var(--soft); }
+.agent .graph { margin-top: 1.6rem; } .agent .prompt-head { margin-top: 2.2rem; } .agent .prompt-box { margin-bottom: 2.2rem; max-width: 60rem; } .prompt-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .6rem; } .prompt-head h3, .prompt-head h4 { margin: 0; } .copy { font: 550 .93rem/1.4 Atkinson Mono, ui-monospace, monospace; letter-spacing: -.02em; color: inherit; background: none; border: 2px solid var(--ink); padding: .15em .6em; cursor: pointer; } .copy:hover { background: var(--ink); color: var(--paper); }
+
 /* the plates: whatever labels, counts or sets something is in mono */
-.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .sheet dt, .profile, .back, .step > p, .ranks li::before, .closing figcaption, footer, .bar { font-family: Atkinson Mono, ui-monospace, monospace; }
+.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .sheet dt, .profile, .kind, .back, .step > p, .ranks li::before, .closing figcaption, footer, .bar { font-family: Atkinson Mono, ui-monospace, monospace; }
 .tagline { font-weight: 650; font-size: clamp(1.33rem, 2.34vw, 2.204rem); letter-spacing: -.06em; line-height: 1.12; text-wrap: balance; }
 .area h3 span { display: block; font-size: 1rem; font-weight: 500; margin-bottom: .3rem; } .area h3 span::before { content: attr(data-pad); }
-.example, .legend, .suggested, .config, .status, .sheet dt, .profile, .places, .step > p, .closing figcaption { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places, .sheet dt { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
+.example, .legend, .suggested, .config, .status, .sheet dt, .profile, .kind, .places, .step > p, .closing figcaption { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places, .sheet dt { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
 
 /* copper: rods wound once per process, and the ring at every size but the tab's */
 ::selection { background: var(--amber); color: #121212; } li::marker { color: var(--amber); }
@@ -93,6 +97,7 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 @media (max-width: 960px) { .bar nav { display: none; } .bar .home { margin-right: auto; } }
 @media (max-width: 1080px) { .bar.sub nav { display: none; } .bar.sub .home { margin-right: auto; } }
 @media (max-width: 700px) {
+  .agent summary { grid-template-columns: 1fr auto; } .agent summary .kind { grid-column: 1 / -1; }
   .source { --size: 46px; rotate: 90deg; } .first { grid-column: span 2; } .hard { padding-bottom: 46vw; } .hard .slab { width: 62vw; right: -12vw; top: auto; bottom: -24vw; translate: none; }
   body { gap: 3.72rem; } .top { min-height: 62vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.736rem 1.4rem; } .area h3, .form h3 { font-size: 1.155rem; }
   .ops, .domain > header, .set, .set.many, .set.six, .set.two, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .ops .lead, .set.one .words, .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 1.92rem; } .set { gap: 2.108rem; } .domains { margin-top: 1.86rem; }

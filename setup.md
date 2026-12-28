@@ -44,6 +44,312 @@ Following ISA-88, logical chains stay portable across teams and hardware; your P
 - **Maintenance.** Chains for Dependencies upgrades, Builds and releases, Tools/scripts, and poka-yoke hardening—turning repeat prompt corrections into static types, linters, permissions, or hooks. Ideal for overnight lights-out runs.
 - **Inventory.** Chains for Queue Triage, Docs cleanup, and preparation—kitting the work item, governing Decisions/Specs, and relevant files before a run starts, and trimming startup tools (SMED) so context stays lean. Pull-trigger preparation via Kanban to keep a small buffer ready.
 
+### What do these agents look like?
+
+<details><summary>Production: <b>Fix agent, using Decision Tree Engineering (DTE)</b></summary>
+
+DTE keeps decisions in rings, with A at the core. Each ring answers to the ones above it.
+
+**Trigger:** bug in the Queue. **Scope:** function side only. **Ring:** C
+
+| Process | Areas | Config |
+|---|---|---|
+| Search | Queue, Decisions, Specs | Only the governing decision, its parents and its spec |
+| Observe | Functional code, Tests | Reproduce the bug |
+| Prove | Functional code, Specs | Must say which side is wrong |
+| Add | Queue (DTE inbox) | If the intent is wrong or missing. Ends the chain |
+| Decide | Functional code | How to fix it, within the governing decision |
+| Add | Tests | The check that would have caught it |
+| Fix | Functional code | Cites the decision it serves |
+| Review | Tests, Specs | Checks against the governing ring and its parent |
+| Revise | Queue | Close the item |
+
+```text
+Run this process chain in order.
+
+Fix agent, using Decision Tree Engineering (DTE)
+DTE keeps decisions in rings, with A at the core. Each ring answers to the ones above it.
+Trigger: bug in the Queue
+Scope: function side only
+Ring: C
+
+1. Search (Queue, Decisions, Specs): Only the governing decision, its parents and its spec
+2. Observe (Functional code, Tests): Reproduce the bug
+3. Prove (Functional code, Specs): Must say which side is wrong
+4. Add (Queue (DTE inbox)): If the intent is wrong or missing. Ends the chain
+5. Decide (Functional code): How to fix it, within the governing decision
+6. Add (Tests): The check that would have caught it
+7. Fix (Functional code): Cites the decision it serves
+8. Review (Tests, Specs): Checks against the governing ring and its parent
+9. Revise (Queue): Close the item
+
+Processes
+- Observe: Establishes what is true.
+- Search: Establishes what should be true.
+- Prove: Establishes whether what is true matches what should be true, and why.
+- Decide: Establishes what should be true from now on.
+- Add: Creates new artifacts.
+- Revise: Alters an artifact’s content, form or location.
+- Review: a Prove by someone other than whoever did the work
+- Fix: a Revise with the intent locked
+
+Artifacts carry provenance labels, and every process must define how it handles provenance.
+Your Playbook must define your ratification rules.
+```
+
+</details>
+
+<details><summary>Production: <b>Intent agent, using DTE</b></summary>
+
+**Trigger:** DTE inbox item. **Scope:** intent side only. **Ring:** C
+
+| Process | Areas | Config |
+|---|---|---|
+| Search | Decisions, Specs | Its parents, plus everything the change would affect |
+| Decide | Decisions | Ring C or deeper |
+| Add, Revise | Queue | Anything above Ring C, or human-ratified, needs a human. Ends the chain |
+| Add, Revise, Replace | Decisions, Specs | Records who decided |
+| Add | Queue | The function work this creates |
+| Revise | Queue | Close the DTE inbox item |
+
+```text
+Run this process chain in order.
+
+Intent agent, using DTE
+Trigger: DTE inbox item
+Scope: intent side only
+Ring: C
+
+1. Search (Decisions, Specs): Its parents, plus everything the change would affect
+2. Decide (Decisions): Ring C or deeper
+3. Add, Revise (Queue): Anything above Ring C, or human-ratified, needs a human. Ends the chain
+4. Add, Revise, Replace (Decisions, Specs): Records who decided
+5. Add (Queue): The function work this creates
+6. Revise (Queue): Close the DTE inbox item
+
+Processes
+- Search: Establishes what should be true.
+- Decide: Establishes what should be true from now on.
+- Add: Creates new artifacts.
+- Replace: Swaps an artifact for a different one.
+- Revise: Alters an artifact’s content, form or location.
+
+Artifacts carry provenance labels, and every process must define how it handles provenance.
+Your Playbook must define your ratification rules.
+```
+
+</details>
+
+<details><summary>Quality: <b>Tests agent</b></summary>
+
+**Trigger:** something is red. **Scope:** the tests and what they say, never the code they judge
+
+| Process | Areas | Config |
+|---|---|---|
+| Observe | Tests | What is red, since when, which commits |
+| Search | Decisions, Specs, Queue | What each failing test holds the code to |
+| Observe | Tests, Functional code | Each failing test run alone, then the commit that broke it |
+| Prove | Tests, Functional code, Specs | Which side is wrong: the code or the test |
+| Add | Queue | The code is wrong: an item with the commit, the test and how to see it. Ends the chain for that item |
+| Decide | Tests | Agent: how a test that is wrong should read |
+| Add, Revise, Prune | Tests | The checks asked for; the tests Proven wrong |
+| Review | Tests, Specs | No test holds the code to less than it did |
+
+```text
+Run this process chain in order.
+
+Tests agent
+Trigger: something is red
+Scope: the tests and what they say, never the code they judge
+
+1. Observe (Tests): What is red, since when, which commits
+2. Search (Decisions, Specs, Queue): What each failing test holds the code to
+3. Observe (Tests, Functional code): Each failing test run alone, then the commit that broke it
+4. Prove (Tests, Functional code, Specs): Which side is wrong: the code or the test
+5. Add (Queue): The code is wrong: an item with the commit, the test and how to see it. Ends the chain for that item
+6. Decide (Tests): Agent: how a test that is wrong should read
+7. Add, Revise, Prune (Tests): The checks asked for; the tests Proven wrong
+8. Review (Tests, Specs): No test holds the code to less than it did
+
+Processes
+- Observe: Establishes what is true.
+- Search: Establishes what should be true.
+- Prove: Establishes whether what is true matches what should be true, and why.
+- Decide: Establishes what should be true from now on.
+- Add: Creates new artifacts.
+- Prune: Removes unneeded artifacts.
+- Revise: Alters an artifact’s content, form or location.
+- Review: a Prove by someone other than whoever did the work
+
+Artifacts carry provenance labels, and every process must define how it handles provenance.
+Your Playbook must define your ratification rules.
+```
+
+</details>
+
+<details><summary>Maintenance: <b>Dependencies agent</b></summary>
+
+**Trigger:** schedule
+
+| Process | Areas | Config |
+|---|---|---|
+| Observe | Dependencies, Functional code, Tests |  |
+| Search | Decisions, Specs, Queue |  |
+| Ponder, Predict | Dependencies | Compare alternatives, predict what breaks |
+| Decide | Dependencies | Agent: minor versions, unused packages |
+| Add, Revise | Queue | Anything needing a human Decide. Ends the chain for that item |
+| Add, Prune, Deduplicate, Replace | Dependencies | Only what the agent Decided |
+| Fix | Functional code | Limited to what the change broke |
+| Review | Tests, Specs |  |
+
+**Upgrade branch**
+
+- **Observe:** a newer version exists
+- **Search:** Decisions, Specs for any pin or rule on this dependency
+- **Ponder:** its release notes, for anything that affects the project
+- **Upgrade:** on a trial copy
+- **Observe:** Proven tests still pass
+- **Nothing new and all pass:** keep it, end of chain
+- **Anything else:** back to the full chain, at Decide
+
+```text
+Run this process chain in order.
+
+Dependencies agent
+Trigger: schedule
+
+1. Observe (Dependencies, Functional code, Tests)
+2. Search (Decisions, Specs, Queue)
+3. Ponder, Predict (Dependencies): Compare alternatives, predict what breaks
+4. Decide (Dependencies): Agent: minor versions, unused packages
+5. Add, Revise (Queue): Anything needing a human Decide. Ends the chain for that item
+6. Add, Prune, Deduplicate, Replace (Dependencies): Only what the agent Decided
+7. Fix (Functional code): Limited to what the change broke
+8. Review (Tests, Specs)
+
+Upgrade branch
+- Observe: a newer version exists
+- Search: Decisions, Specs for any pin or rule on this dependency
+- Ponder: its release notes, for anything that affects the project
+- Upgrade: on a trial copy
+- Observe: Proven tests still pass
+- Nothing new and all pass: keep it, end of chain
+- Anything else: back to the full chain, at Decide
+
+Processes
+- Observe: Establishes what is true.
+- Search: Establishes what should be true.
+- Ponder: Establishes what could be true.
+- Prove: Establishes whether what is true matches what should be true, and why.
+- Decide: Establishes what should be true from now on.
+- Add: Creates new artifacts.
+- Prune: Removes unneeded artifacts.
+- Deduplicate: Merges redundant artifacts.
+- Replace: Swaps an artifact for a different one.
+- Revise: Alters an artifact’s content, form or location.
+- Predict: a Ponder whose output is testable predictions
+- Review: a Prove by someone other than whoever did the work
+- Upgrade: a Replace with a newer version of the same artifact
+- Fix: a Revise with the intent locked
+
+Artifacts carry provenance labels, and every process must define how it handles provenance.
+Your Playbook must define your ratification rules.
+```
+
+</details>
+
+<details><summary>Inventory: <b>Triage agent</b></summary>
+
+**Trigger:** a sort is asked for. **Scope:** where each open item sits, never the work in it or whether it’s done
+
+| Process | Areas | Config |
+|---|---|---|
+| Observe | Queue | Every item in the batch, read whole |
+| Search | Playbook, Decisions, Specs | Whatever recorded intent answers an item. Report conflicts |
+| Triage | Queue | One place for each part of an item |
+| Split | Queue | An item whose parts got different places |
+| Move | Queue | To its place, whole |
+| Append | Queue | Existing words locked. The question, for an item that needs a human |
+| Review | Queue, Playbook | Every item is accounted for |
+
+```text
+Run this process chain in order.
+
+Triage agent
+Trigger: a sort is asked for
+Scope: where each open item sits, never the work in it or whether it’s done
+
+1. Observe (Queue): Every item in the batch, read whole
+2. Search (Playbook, Decisions, Specs): Whatever recorded intent answers an item. Report conflicts
+3. Triage (Queue): One place for each part of an item
+4. Split (Queue): An item whose parts got different places
+5. Move (Queue): To its place, whole
+6. Append (Queue): Existing words locked. The question, for an item that needs a human
+7. Review (Queue, Playbook): Every item is accounted for
+
+Processes
+- Observe: Establishes what is true.
+- Search: Establishes what should be true.
+- Prove: Establishes whether what is true matches what should be true, and why.
+- Decide: Establishes what should be true from now on.
+- Split: Separates multipurpose artifacts into single-purpose artifacts.
+- Revise: Alters an artifact’s content, form or location.
+- Review: a Prove by someone other than whoever did the work
+- Triage: a Decide limited to the Queue
+- Append: a Revise with the existing content locked
+- Move: a Revise where only the location changes
+
+Artifacts carry provenance labels, and every process must define how it handles provenance.
+Your Playbook must define your ratification rules.
+```
+
+</details>
+
+<details><summary>Inventory: <b>Docs agent</b></summary>
+
+**Trigger:** a range of commits. **Scope:** what the commits made untrue, and nothing else
+
+| Process | Areas | Config |
+|---|---|---|
+| Observe | Functional code, UX/User Flow, Tests | What a user or another module would now see differently |
+| Search | Decisions, Specs, Docs, Queue | Every place that describes what changed |
+| Prove | Specs, Docs, Queue | Which statements are now false, or finished, with the code line that shows it |
+| Add | Queue | What this chain can’t settle, as an item saying both sides. Ends the chain for that item |
+| Decide | Specs, Docs, Queue | The smallest edit that makes each false statement true |
+| Revise, Prune | Specs, Docs, Queue | Correct the statement; delete an item the code has finished |
+| Review | Specs, Docs, Queue | Against the code |
+
+```text
+Run this process chain in order.
+
+Docs agent
+Trigger: a range of commits
+Scope: what the commits made untrue, and nothing else
+
+1. Observe (Functional code, UX/User Flow, Tests): What a user or another module would now see differently
+2. Search (Decisions, Specs, Docs, Queue): Every place that describes what changed
+3. Prove (Specs, Docs, Queue): Which statements are now false, or finished, with the code line that shows it
+4. Add (Queue): What this chain can’t settle, as an item saying both sides. Ends the chain for that item
+5. Decide (Specs, Docs, Queue): The smallest edit that makes each false statement true
+6. Revise, Prune (Specs, Docs, Queue): Correct the statement; delete an item the code has finished
+7. Review (Specs, Docs, Queue): Against the code
+
+Processes
+- Observe: Establishes what is true.
+- Search: Establishes what should be true.
+- Prove: Establishes whether what is true matches what should be true, and why.
+- Decide: Establishes what should be true from now on.
+- Add: Creates new artifacts.
+- Prune: Removes unneeded artifacts.
+- Revise: Alters an artifact’s content, form or location.
+- Review: a Prove by someone other than whoever did the work
+
+Artifacts carry provenance labels, and every process must define how it handles provenance.
+Your Playbook must define your ratification rules.
+```
+
+</details>
+
 ## 5. Same chain, two factories
 
 Here is how the exact same Fix agent chain binds to two different businesses through the Playbook alone—without altering its logical steps.

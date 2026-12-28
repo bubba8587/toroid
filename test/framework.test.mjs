@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { F, L2, NEEDS, domainOf, outputs } from "../build.mjs";
+import { AGENTS, F, L2, NEEDS, domainOf, outputs, prompt } from "../build.mjs";
 
 const areas = F.areas.map((a) => a.name);
 const chains = [...F.chains.chains, ...(L2.chains?.chains ?? [])];
@@ -27,7 +27,7 @@ test("every child form names its parent process", () => {
   }
 });
 test("every chain step uses defined processes and areas", () => {
-  for (const c of chains) for (const [p, a] of c.steps) {
+  for (const c of [...chains, ...AGENTS]) for (const [p, a] of c.steps) {
     for (const name of p.split(", ")) assert.ok(domainOf[name], `${c.name}: ${name}`);
     for (const name of a.split(", ")) assert.ok(areas.includes(name.replace(/ \(.*\)$/, "")), `${c.name}: ${name}`);
   }
@@ -36,7 +36,7 @@ test("every Decide comes after a Search, every Prove after an Observe and a Sear
   const all = F.processes.domains.flatMap((d) => d.processes);
   const parent = Object.fromEntries(F.childForms.forms.map((f) => [f.name, f.parent]));
   for (const [p, { bound }] of Object.entries(NEEDS)) assert.ok(all.find((x) => x.name === p).bounds.includes(bound), `${p}: ${bound}`);
-  for (const c of chains) c.steps.forEach(([p], i) => {
+  for (const c of [...chains, ...AGENTS]) c.steps.forEach(([p], i) => {
     const before = c.steps.slice(0, i).filter(([, , cfg]) => !/\bends the chain\b/i.test(cfg)).flatMap(([names]) => names.split(", ").map((n) => parent[n] ?? n));
     for (const name of p.split(", ").map((n) => parent[n] ?? n)) {
       for (const need of NEEDS[name]?.after ?? []) assert.ok(before.includes(need), `${c.name}, step ${i + 1}`);
@@ -45,7 +45,7 @@ test("every Decide comes after a Search, every Prove after an Observe and a Sear
 });
 test("every Prove, a Review included, covers only areas already Observed or Searched", () => {
   const parent = Object.fromEntries(F.childForms.forms.map((f) => [f.name, f.parent]));
-  for (const c of chains) {
+  for (const c of [...chains, ...AGENTS]) {
     const learned = new Set();
     c.steps.forEach(([p, a, cfg], i) => {
       const names = p.split(", ").map((n) => parent[n] ?? n), over = a.split(", ").map((n) => n.replace(/ \(.*\)$/, ""));
@@ -89,6 +89,11 @@ test("sources that turned out to be about something else stay out", () => {
   for (const name of ["layer-2-evidence.md", "layer-2.json", "setup.json"]) {
     assert.doesNotMatch(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), /iso\.org\/standard\/77582|Inspection_in_manufacturing/, name);
   }
+});
+test("each agent in the setup guide is one of its four operations, and its prompt stands alone", () => {
+  const kinds = new Set(AGENTS.map((c) => c.kind));
+  assert.deepEqual([...kinds].sort(), JSON.parse(readFileSync(new URL("../setup.json", import.meta.url), "utf8")).chains.items.map((x) => x.name).sort());
+  for (const c of AGENTS) for (const [p] of c.steps) for (const name of p.split(", ")) assert.ok(prompt(c).includes(`\n- ${name}: `), `${c.name}: ${name}`);
 });
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);
