@@ -61,6 +61,7 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Decide | Functional code | How to fix it, within the governing decision |
 | Add | Tests | The check that would have caught it |
 | Fix | Functional code | Cites the decision it serves |
+| Observe | Functional code, Tests | The bug is gone, and the new test fails without the Fix |
 | Review | Functional code, Tests, Specs | Checks the fix and new test against the governing ring and its parent |
 | Revise | Queue | Close the item |
 
@@ -80,21 +81,47 @@ Ring: C
 5. Decide (Functional code): How to fix it, within the governing decision
 6. Add (Tests): The check that would have caught it
 7. Fix (Functional code): Cites the decision it serves
-8. Review (Functional code, Tests, Specs): Checks the fix and new test against the governing ring and its parent
-9. Revise (Queue): Close the item
+8. Observe (Functional code, Tests): The bug is gone, and the new test fails without the Fix
+9. Review (Functional code, Tests, Specs): Checks the fix and new test against the governing ring and its parent
+10. Revise (Queue): Close the item
 
-Processes
+Learn processes produce findings and change nothing, including provenance.
 - Observe: Establishes what is true.
+  - Does not care about what should be true (Search).
+  - Human/agent provenance is irrelevant. Only the truth of the observation matters.
 - Search: Establishes what should be true.
+  - Does not care about what is true (Observe).
+  - Findings are ranked by provenance:
+    1. Human-ratified decisions, the ultimate arbiter of what should be true
+    2. Other human-ratified artifacts
+    3. Unratified human
+    4. Unratified agent intent
+    5. Other unratified agent artifacts
+    6. Unratified outside source
+  - Within a rank, Docs and Queue come last.
 - Prove: Establishes whether what is true matches what should be true, and why.
+  - Needs both an Observe and a Search.
+  - Anything changed since it was Observed must be Observed again first.
+
+Choose produces intent.
 - Decide: Establishes what should be true from now on.
+  - Comes after a Search.
+  - Must record its own provenance.
+  - A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.
+
+Balance processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Add: Creates new artifacts.
+
+Refine processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Revise: Alters an artifact’s content, form or location.
+
+Child forms
 - Review: a Prove by someone other than whoever did the work
 - Fix: a Revise with the intent locked
 
-Artifacts carry provenance labels, and every process must define how it handles provenance.
-Your Playbook must define your ratification rules.
+The hard rules
+- Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human, or outside source—any of which can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+- Your Playbook must define your ratification rules. Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
 ```
 
 </details>
@@ -109,6 +136,8 @@ Your Playbook must define your ratification rules.
 | Decide | Decisions | Ring C or deeper |
 | Add, Revise | Queue | Anything above Ring C, or human-ratified, needs a human. Ends the chain |
 | Add, Revise, Replace | Decisions, Specs | Records who decided |
+| Observe | Decisions, Specs | The changed intent as it now stands, and everything the change affects |
+| Review | Decisions, Specs | It agrees with its parents, and nothing it affects still says otherwise |
 | Add | Queue | The function work this creates |
 | Revise | Queue | Close the DTE inbox item |
 
@@ -124,18 +153,48 @@ Ring: C
 2. Decide (Decisions): Ring C or deeper
 3. Add, Revise (Queue): Anything above Ring C, or human-ratified, needs a human. Ends the chain
 4. Add, Revise, Replace (Decisions, Specs): Records who decided
-5. Add (Queue): The function work this creates
-6. Revise (Queue): Close the DTE inbox item
+5. Observe (Decisions, Specs): The changed intent as it now stands, and everything the change affects
+6. Review (Decisions, Specs): It agrees with its parents, and nothing it affects still says otherwise
+7. Add (Queue): The function work this creates
+8. Revise (Queue): Close the DTE inbox item
 
-Processes
+Learn processes produce findings and change nothing, including provenance.
+- Observe: Establishes what is true.
+  - Does not care about what should be true (Search).
+  - Human/agent provenance is irrelevant. Only the truth of the observation matters.
 - Search: Establishes what should be true.
+  - Does not care about what is true (Observe).
+  - Findings are ranked by provenance:
+    1. Human-ratified decisions, the ultimate arbiter of what should be true
+    2. Other human-ratified artifacts
+    3. Unratified human
+    4. Unratified agent intent
+    5. Other unratified agent artifacts
+    6. Unratified outside source
+  - Within a rank, Docs and Queue come last.
+- Prove: Establishes whether what is true matches what should be true, and why.
+  - Needs both an Observe and a Search.
+  - Anything changed since it was Observed must be Observed again first.
+
+Choose produces intent.
 - Decide: Establishes what should be true from now on.
+  - Comes after a Search.
+  - Must record its own provenance.
+  - A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.
+
+Balance processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Add: Creates new artifacts.
 - Replace: Swaps an artifact for a different one.
+
+Refine processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Revise: Alters an artifact’s content, form or location.
 
-Artifacts carry provenance labels, and every process must define how it handles provenance.
-Your Playbook must define your ratification rules.
+Child forms
+- Review: a Prove by someone other than whoever did the work
+
+The hard rules
+- Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human, or outside source—any of which can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+- Your Playbook must define your ratification rules. Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
 ```
 
 </details>
@@ -149,10 +208,12 @@ Your Playbook must define your ratification rules.
 | Observe | Tests | Which tests failed, since when, and in which commits |
 | Search | Decisions, Specs, Queue | The governing Decision or Spec behind each failing test |
 | Observe | Tests, Functional code | Run each failing test in isolation and identify the breaking commit |
-| Prove | Tests, Functional code, Specs | Determine whether the code or the test is wrong |
+| Prove | Tests, Functional code, Specs | Determine which is wrong: the code, the test, or neither (a test can fail by chance, or because it leans on another test) |
 | Add | Queue | If the code is wrong, file a bug citing the commit, failing test, and reproduction steps. Ends the chain for that item |
+| Add | Queue | If it can’t be told which is wrong, file it for a human Decide with what was tried. Ends the chain for that item |
 | Decide | Tests | Agent: how to update a test Proven wrong against Specs |
 | Add, Revise, Prune | Tests | Add requested checks and update or Prune tests Proven wrong |
+| Observe | Tests | Each new or changed test passes, and fails when what it guards is broken; then the full suite once |
 | Review | Tests, Specs | Confirm no updated test weakens coverage or relaxes a Spec requirement |
 
 ```text
@@ -165,24 +226,51 @@ Scope: Tests only—never modifies Functional code
 1. Observe (Tests): Which tests failed, since when, and in which commits
 2. Search (Decisions, Specs, Queue): The governing Decision or Spec behind each failing test
 3. Observe (Tests, Functional code): Run each failing test in isolation and identify the breaking commit
-4. Prove (Tests, Functional code, Specs): Determine whether the code or the test is wrong
+4. Prove (Tests, Functional code, Specs): Determine which is wrong: the code, the test, or neither (a test can fail by chance, or because it leans on another test)
 5. Add (Queue): If the code is wrong, file a bug citing the commit, failing test, and reproduction steps. Ends the chain for that item
-6. Decide (Tests): Agent: how to update a test Proven wrong against Specs
-7. Add, Revise, Prune (Tests): Add requested checks and update or Prune tests Proven wrong
-8. Review (Tests, Specs): Confirm no updated test weakens coverage or relaxes a Spec requirement
+6. Add (Queue): If it can’t be told which is wrong, file it for a human Decide with what was tried. Ends the chain for that item
+7. Decide (Tests): Agent: how to update a test Proven wrong against Specs
+8. Add, Revise, Prune (Tests): Add requested checks and update or Prune tests Proven wrong
+9. Observe (Tests): Each new or changed test passes, and fails when what it guards is broken; then the full suite once
+10. Review (Tests, Specs): Confirm no updated test weakens coverage or relaxes a Spec requirement
 
-Processes
+Learn processes produce findings and change nothing, including provenance.
 - Observe: Establishes what is true.
+  - Does not care about what should be true (Search).
+  - Human/agent provenance is irrelevant. Only the truth of the observation matters.
 - Search: Establishes what should be true.
+  - Does not care about what is true (Observe).
+  - Findings are ranked by provenance:
+    1. Human-ratified decisions, the ultimate arbiter of what should be true
+    2. Other human-ratified artifacts
+    3. Unratified human
+    4. Unratified agent intent
+    5. Other unratified agent artifacts
+    6. Unratified outside source
+  - Within a rank, Docs and Queue come last.
 - Prove: Establishes whether what is true matches what should be true, and why.
+  - Needs both an Observe and a Search.
+  - Anything changed since it was Observed must be Observed again first.
+
+Choose produces intent.
 - Decide: Establishes what should be true from now on.
+  - Comes after a Search.
+  - Must record its own provenance.
+  - A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.
+
+Balance processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Add: Creates new artifacts.
 - Prune: Removes unneeded artifacts.
+
+Refine processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Revise: Alters an artifact’s content, form or location.
+
+Child forms
 - Review: a Prove by someone other than whoever did the work
 
-Artifacts carry provenance labels, and every process must define how it handles provenance.
-Your Playbook must define your ratification rules.
+The hard rules
+- Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human, or outside source—any of which can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+- Your Playbook must define your ratification rules. Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
 ```
 
 </details>
@@ -200,11 +288,14 @@ Your Playbook must define your ratification rules.
 | Add, Revise | Queue | Anything needing a human Decide. Ends the chain for that item |
 | Add, Prune, Deduplicate, Replace | Dependencies | Only what the agent Decided |
 | Fix | Functional code | Limited to what the change broke |
+| Revert | Dependencies, Functional code | Any update whose Fix would change how the product behaves |
+| Observe | Dependencies, Functional code, Tests | It installs, builds and runs, and what the tests say now |
 | Review | Functional code, Tests, Specs | Confirm the update matches policies and all checks pass |
+| Add, Revise | Queue | What was updated, what was held back and why |
 
 **Upgrade branch**
 
-- **Observe:** a newer version exists
+- **Observe:** a newer version exists, and has been public for at least a week
 - **Search:** Decisions, Specs for any pin or rule on this dependency
 - **Ponder:** its release notes, for anything that affects the project
 - **Upgrade:** on a trial copy
@@ -225,10 +316,13 @@ Trigger: schedule
 5. Add, Revise (Queue): Anything needing a human Decide. Ends the chain for that item
 6. Add, Prune, Deduplicate, Replace (Dependencies): Only what the agent Decided
 7. Fix (Functional code): Limited to what the change broke
-8. Review (Functional code, Tests, Specs): Confirm the update matches policies and all checks pass
+8. Revert (Dependencies, Functional code): Any update whose Fix would change how the product behaves
+9. Observe (Dependencies, Functional code, Tests): It installs, builds and runs, and what the tests say now
+10. Review (Functional code, Tests, Specs): Confirm the update matches policies and all checks pass
+11. Add, Revise (Queue): What was updated, what was held back and why
 
 Upgrade branch
-- Observe: a newer version exists
+- Observe: a newer version exists, and has been public for at least a week
 - Search: Decisions, Specs for any pin or rule on this dependency
 - Ponder: its release notes, for anything that affects the project
 - Upgrade: on a trial copy
@@ -236,24 +330,52 @@ Upgrade branch
 - Nothing new and all pass: keep it, end of chain
 - Anything else: back to the full chain, at Decide
 
-Processes
+Learn processes produce findings and change nothing, including provenance.
 - Observe: Establishes what is true.
+  - Does not care about what should be true (Search).
+  - Human/agent provenance is irrelevant. Only the truth of the observation matters.
 - Search: Establishes what should be true.
+  - Does not care about what is true (Observe).
+  - Findings are ranked by provenance:
+    1. Human-ratified decisions, the ultimate arbiter of what should be true
+    2. Other human-ratified artifacts
+    3. Unratified human
+    4. Unratified agent intent
+    5. Other unratified agent artifacts
+    6. Unratified outside source
+  - Within a rank, Docs and Queue come last.
 - Ponder: Establishes what could be true.
+  - Needs no recorded intent.
+  - Its findings are speculation until Observed or Decided.
 - Prove: Establishes whether what is true matches what should be true, and why.
+  - Needs both an Observe and a Search.
+  - Anything changed since it was Observed must be Observed again first.
+
+Choose produces intent.
 - Decide: Establishes what should be true from now on.
+  - Comes after a Search.
+  - Must record its own provenance.
+  - A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.
+
+Balance processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Add: Creates new artifacts.
 - Prune: Removes unneeded artifacts.
 - Deduplicate: Merges redundant artifacts.
 - Replace: Swaps an artifact for a different one.
+
+Refine processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Revise: Alters an artifact’s content, form or location.
+
+Child forms
 - Predict: a Ponder whose output is testable predictions
 - Review: a Prove by someone other than whoever did the work
 - Upgrade: a Replace with a newer version of the same artifact
+- Revert: a Replace with an earlier version of the same artifact
 - Fix: a Revise with the intent locked
 
-Artifacts carry provenance labels, and every process must define how it handles provenance.
-Your Playbook must define your ratification rules.
+The hard rules
+- Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human, or outside source—any of which can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+- Your Playbook must define your ratification rules. Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
 ```
 
 </details>
@@ -265,11 +387,12 @@ Your Playbook must define your ratification rules.
 | Process | Areas | Config |
 |---|---|---|
 | Observe | Queue | Read every open item in the batch completely |
-| Search | Playbook, Decisions, Specs | Find recorded intent relevant to each item and report conflicts |
+| Search | Playbook, Decisions, Specs | Find recorded intent relevant to each item, with its provenance, and report conflicts. An unratified agent decision never stands in for a human’s answer |
 | Triage | Queue | Separate what an agent can do now from what needs a human Decide, and assign each item or distinct part to its Queue lane |
 | Split | Queue | Split any multi-part item whose parts belong to different lanes |
 | Move | Queue | Move each item intact into its assigned Queue lane |
 | Append | Queue | Append clarifying questions for items needing human input without altering existing text |
+| Observe | Queue | The Queue as it now stands, its items counted against the count before |
 | Review | Queue, Playbook | Confirm every item in the batch is accounted for and routed correctly |
 
 ```text
@@ -280,27 +403,53 @@ Trigger: schedule or uncategorized Queue batch
 Scope: Routing and splitting open Queue items—never implementing them or judging completion
 
 1. Observe (Queue): Read every open item in the batch completely
-2. Search (Playbook, Decisions, Specs): Find recorded intent relevant to each item and report conflicts
+2. Search (Playbook, Decisions, Specs): Find recorded intent relevant to each item, with its provenance, and report conflicts. An unratified agent decision never stands in for a human’s answer
 3. Triage (Queue): Separate what an agent can do now from what needs a human Decide, and assign each item or distinct part to its Queue lane
 4. Split (Queue): Split any multi-part item whose parts belong to different lanes
 5. Move (Queue): Move each item intact into its assigned Queue lane
 6. Append (Queue): Append clarifying questions for items needing human input without altering existing text
-7. Review (Queue, Playbook): Confirm every item in the batch is accounted for and routed correctly
+7. Observe (Queue): The Queue as it now stands, its items counted against the count before
+8. Review (Queue, Playbook): Confirm every item in the batch is accounted for and routed correctly
 
-Processes
+Learn processes produce findings and change nothing, including provenance.
 - Observe: Establishes what is true.
+  - Does not care about what should be true (Search).
+  - Human/agent provenance is irrelevant. Only the truth of the observation matters.
 - Search: Establishes what should be true.
+  - Does not care about what is true (Observe).
+  - Findings are ranked by provenance:
+    1. Human-ratified decisions, the ultimate arbiter of what should be true
+    2. Other human-ratified artifacts
+    3. Unratified human
+    4. Unratified agent intent
+    5. Other unratified agent artifacts
+    6. Unratified outside source
+  - Within a rank, Docs and Queue come last.
 - Prove: Establishes whether what is true matches what should be true, and why.
+  - Needs both an Observe and a Search.
+  - Anything changed since it was Observed must be Observed again first.
+
+Choose produces intent.
 - Decide: Establishes what should be true from now on.
+  - Comes after a Search.
+  - Must record its own provenance.
+  - A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.
+
+Balance processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Split: Separates multipurpose artifacts into single-purpose artifacts.
+
+Refine processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Revise: Alters an artifact’s content, form or location.
+
+Child forms
 - Review: a Prove by someone other than whoever did the work
 - Triage: a Decide limited to the Queue
 - Append: a Revise with the existing content locked
 - Move: a Revise where only the location changes
 
-Artifacts carry provenance labels, and every process must define how it handles provenance.
-Your Playbook must define your ratification rules.
+The hard rules
+- Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human, or outside source—any of which can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+- Your Playbook must define your ratification rules. Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
 ```
 
 </details>
@@ -314,10 +463,11 @@ Your Playbook must define your ratification rules.
 | Observe | Functional code, UX/User Flow, Tests | Behavior, APIs, or user flows changed by the commits |
 | Search | Decisions, Specs, Docs, Queue | Every recorded statement that describes what changed |
 | Prove | Specs, Docs, Queue | Identify statements now outdated—or Queue items now completed—citing the exact code lines |
-| Add | Queue | File ambiguous mismatches or conflicts with human-made or human-ratified intent for a human Decide. Ends the chain for that item |
-| Decide | Specs, Docs, Queue | Smallest edit to bring Docs, Queue, and agent-made unratified Specs in line with the code |
+| Add | Queue | File for a human Decide: code that breaks a Decision or a rule a Spec states on purpose, and any conflict with human-made or human-ratified intent. Ends the chain for that item |
+| Decide | Specs, Docs, Queue | The smallest edit that makes each outdated statement true. Code isn’t automatically right: an agent-made unratified Spec changes only where the commits set out to change it |
 | Revise, Prune | Specs, Docs, Queue | Update outdated Docs and agent-made unratified Specs; Prune Queue items completed by the commits |
-| Review | Specs, Docs, Queue | Verify every edit against the code and confirm no human-made or human-ratified Spec was altered |
+| Observe | Specs, Docs, Queue | Every edited statement as it now stands |
+| Review | Specs, Docs, Queue | Verify every edit against the code, and confirm no rule, number or exception was lost and no human-made or human-ratified Spec was altered |
 
 ```text
 Run this process chain in order.
@@ -329,23 +479,49 @@ Scope: Outdated statements affected by the commit range, and nothing else
 1. Observe (Functional code, UX/User Flow, Tests): Behavior, APIs, or user flows changed by the commits
 2. Search (Decisions, Specs, Docs, Queue): Every recorded statement that describes what changed
 3. Prove (Specs, Docs, Queue): Identify statements now outdated—or Queue items now completed—citing the exact code lines
-4. Add (Queue): File ambiguous mismatches or conflicts with human-made or human-ratified intent for a human Decide. Ends the chain for that item
-5. Decide (Specs, Docs, Queue): Smallest edit to bring Docs, Queue, and agent-made unratified Specs in line with the code
+4. Add (Queue): File for a human Decide: code that breaks a Decision or a rule a Spec states on purpose, and any conflict with human-made or human-ratified intent. Ends the chain for that item
+5. Decide (Specs, Docs, Queue): The smallest edit that makes each outdated statement true. Code isn’t automatically right: an agent-made unratified Spec changes only where the commits set out to change it
 6. Revise, Prune (Specs, Docs, Queue): Update outdated Docs and agent-made unratified Specs; Prune Queue items completed by the commits
-7. Review (Specs, Docs, Queue): Verify every edit against the code and confirm no human-made or human-ratified Spec was altered
+7. Observe (Specs, Docs, Queue): Every edited statement as it now stands
+8. Review (Specs, Docs, Queue): Verify every edit against the code, and confirm no rule, number or exception was lost and no human-made or human-ratified Spec was altered
 
-Processes
+Learn processes produce findings and change nothing, including provenance.
 - Observe: Establishes what is true.
+  - Does not care about what should be true (Search).
+  - Human/agent provenance is irrelevant. Only the truth of the observation matters.
 - Search: Establishes what should be true.
+  - Does not care about what is true (Observe).
+  - Findings are ranked by provenance:
+    1. Human-ratified decisions, the ultimate arbiter of what should be true
+    2. Other human-ratified artifacts
+    3. Unratified human
+    4. Unratified agent intent
+    5. Other unratified agent artifacts
+    6. Unratified outside source
+  - Within a rank, Docs and Queue come last.
 - Prove: Establishes whether what is true matches what should be true, and why.
+  - Needs both an Observe and a Search.
+  - Anything changed since it was Observed must be Observed again first.
+
+Choose produces intent.
 - Decide: Establishes what should be true from now on.
+  - Comes after a Search.
+  - Must record its own provenance.
+  - A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.
+
+Balance processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Add: Creates new artifacts.
 - Prune: Removes unneeded artifacts.
+
+Refine processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
 - Revise: Alters an artifact’s content, form or location.
+
+Child forms
 - Review: a Prove by someone other than whoever did the work
 
-Artifacts carry provenance labels, and every process must define how it handles provenance.
-Your Playbook must define your ratification rules.
+The hard rules
+- Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human, or outside source—any of which can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+- Your Playbook must define your ratification rules. Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
 ```
 
 </details>

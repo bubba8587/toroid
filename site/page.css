@@ -99,7 +99,7 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 @media (max-width: 700px) {
   .agent summary { grid-template-columns: 1fr auto; } .agent summary .kind { grid-column: 1 / -1; }
   .source { --size: 46px; rotate: 90deg; } .first { grid-column: span 2; } .hard { padding-bottom: 46vw; } .hard .slab { width: 62vw; right: -12vw; top: auto; bottom: -24vw; translate: none; }
-  body { gap: 3.72rem; } .top { min-height: 62vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.736rem 1.4rem; } .area h3, .form h3 { font-size: 1.155rem; }
+  body { gap: 3.72rem; overflow-x: clip; } .top { min-height: 62vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.736rem 1.4rem; } .area h3, .form h3 { font-size: 1.155rem; }
   .ops, .domain > header, .set, .set.many, .set.six, .set.two, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .ops .lead, .set.one .words, .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 1.92rem; } .set { gap: 2.108rem; } .domains { margin-top: 1.86rem; }
   .layer { grid-template-columns: minmax(0, 1fr); }
   .graph { gap: 1.7rem; } .step { padding: 0 0 0 2.6rem; } .step .name { min-height: 18px; margin-top: -2px; } .step.dead { margin-left: 2.6rem; }

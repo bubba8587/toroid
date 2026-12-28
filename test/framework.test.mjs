@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { AGENTS, F, L2, NEEDS, domainOf, outputs, prompt } from "../build.mjs";
+import { AGAIN, AGENTS, F, L2, NEEDS, domainOf, outputs, prompt } from "../build.mjs";
 
 const areas = F.areas.map((a) => a.name);
 const chains = [...F.chains.chains, ...(L2.chains?.chains ?? [])];
@@ -54,6 +54,21 @@ test("every Prove, a Review included, covers only areas already Observed or Sear
     });
   }
 });
+test("nothing is Proven after a step changed it, until it is Observed again", () => {
+  const prove = F.processes.domains.flatMap((d) => d.processes).find((p) => p.name === "Prove");
+  assert.ok(prove.bounds.includes(AGAIN));
+  const parent = Object.fromEntries(F.childForms.forms.map((f) => [f.name, f.parent]));
+  for (const c of [...chains, ...AGENTS]) {
+    const stale = new Set();
+    c.steps.forEach(([p, a, cfg], i) => {
+      const names = p.split(", ").map((n) => parent[n] ?? n), over = a.split(", ").map((n) => n.replace(/ \(.*\)$/, ""));
+      if (names.includes("Prove")) for (const area of over) assert.ok(!stale.has(area), `${c.name}, step ${i + 1}: ${area} changed since it was Observed`);
+      if (/\bends the chain\b/i.test(cfg)) return;
+      if (names.some((n) => ["Balance", "Refine"].includes(domainOf[n]))) over.forEach((area) => stale.add(area));
+      if (names.includes("Observe")) over.forEach((area) => stale.delete(area));
+    });
+  }
+});
 test("internal links resolve and areas and domains are cross-linked", () => {
   const html = outputs()["index.html"];
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
@@ -94,6 +109,12 @@ test("each agent in the setup guide is one of its four operations, and its promp
   const kinds = new Set(AGENTS.map((c) => c.kind));
   assert.deepEqual([...kinds].sort(), JSON.parse(readFileSync(new URL("../setup.json", import.meta.url), "utf8")).chains.items.map((x) => x.name).sort());
   for (const c of AGENTS) for (const [p] of c.steps) for (const name of p.split(", ")) assert.ok(prompt(c).includes(`\n- ${name}: `), `${c.name}: ${name}`);
+  // A Search is no use without its ranking, nor a rule without what it means.
+  const search = F.processes.domains.flatMap((d) => d.processes).find((p) => p.name === "Search");
+  for (const c of AGENTS) {
+    for (const rank of search.bounds.find((b) => b.ranks).ranks) assert.ok(prompt(c).includes(rank), `${c.name}: ${rank}`);
+    for (const r of F.rules.rules) assert.ok(prompt(c).includes(r.text), `${c.name}: ${r.rule}`);
+  }
 });
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);

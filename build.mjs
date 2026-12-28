@@ -25,6 +25,7 @@ const refs = (text, own, base = "") => text.replace(NAMES, (name) => (name === o
 const domainRefs = (text, base = "") => text.replace(DOMAINS, (name) => `<a class="ref" href="${base}#${idOf(name)}">${name}</a>`);
 const linked = ({ text, name }, wrap) => esc(text).replace(name, wrap);
 // The bounds that put one process after others, verified by the tests.
+export const AGAIN = "Anything changed since it was Observed must be Observed again first.";
 export const NEEDS = { Decide: { after: ["Search"], bound: "Comes after a Search." }, Prove: { after: ["Observe", "Search"], bound: "Needs both an Observe and a Search." } };
 // Suggestions that stand as sentences are listed; the rest follow the word inline.
 const listed = (p) => p.suggested.length > 2;
@@ -122,18 +123,25 @@ function chain(c, level = 3, base = "") {
 }
 /** The chains the setup guide shows, each with its kind: one of framework.json's, or its own. */
 export const AGENTS = S.chains.agents.items.map(({ use, ...own }) => ({ ...(use ? F.chains.chains.find((c) => c.name === use) : own), kind: own.kind }));
-const ALL = [...F.processes.domains.flatMap((d) => d.processes), ...F.childForms.forms];
-/** A chain as a prompt that needs no other file: its steps, and layer 1's own words for each process it uses. */
+const plain = (s) => s.replace(/\*/g, "");
+const boundMd = (b) => (typeof b === "string" ? [`  - ${plain(b)}`] : [`  - ${b.text}`, ...b.ranks.map((r, i) => `    ${i + 1}. ${r}`)]);
+/** A chain as a prompt that needs no other file: its steps, and layer 1's own words for each process it uses, its bounds
+ * and its domain's handling of provenance included. */
 export function prompt(c) {
   const line = ([p, areas, config], i) => `${i + 1}. ${p} (${areas})${config ? `: ${config}` : ""}`;
   const used = new Set([...c.steps, ...(c.branch?.steps ?? [])].flatMap(([p]) => p.split(", ")));
-  for (const f of F.childForms.forms) if (used.has(f.name)) used.add(f.parent);
+  const forms = F.childForms.forms.filter((f) => used.has(f.name));
+  for (const f of forms) used.add(f.parent);
   return [
     "Run this process chain in order.", "",
     c.name, ...(c.text ? [c.text] : []), ...c.facts.map(([k, v]) => `${k}: ${v}`), "", ...c.steps.map(line),
     ...(c.branch ? ["", c.branch.name, ...c.branch.steps.map(([k, v]) => `- ${k}: ${v}`)] : []),
-    "", "Processes", ...ALL.filter((p) => used.has(p.name)).map((p) => `- ${p.name}: ${p.text.replace(/\*/g, "")}`),
-    "", ...F.rules.rules.map((r) => r.rule),
+    ...F.processes.domains.flatMap((d) => {
+      const processes = d.processes.filter((p) => used.has(p.name));
+      return processes.length ? ["", `${d.name} ${d.text}`, ...processes.flatMap((p) => [`- ${p.name}: ${plain(p.text)}`, ...p.bounds.flatMap(boundMd)])] : [];
+    }),
+    ...(forms.length ? ["", F.childForms.title, ...forms.map((f) => `- ${f.name}: ${f.text}`)] : []),
+    "", F.rules.title, ...F.rules.rules.map((r) => `- ${r.rule} ${r.text}`),
   ].join("\n");
 }
 const promptBox = (code, h = "h4", title = "Prompt") => `<div class="prompt-head"><${h}>${title}</${h}><button type="button" class="copy" hidden>Copy</button></div><pre class="prompt-box"><code>${esc(code)}</code></pre>`;
@@ -156,7 +164,7 @@ ${section("implementing", implementing)}
 ${section("outcomes", outcomes)}`;
 }
 const setKind = (n) => (n === 1 ? " one" : n === 2 ? " two" : n === 3 || n === 6 ? " six" : n > 4 ? " many" : "");
-const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="#own">$&</a>');
+const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="setup.html">$&</a>');
 const markRule = (s) => esc(s).replace(/provenance labels|ratification rules/, "<mark>$&</mark>");
 const SECTIONS = [["#areas", "Areas"], ["#processes", "Processes"], ["#forms", "Child forms"], ["#chains", "Chains"], ["#factory", "The factory"], ["setup.html", "Setup guide"]];
 const SETUP_SECTIONS = [["./", "Framework"], ["#inputs", "Inputs"], ["#repo", "Repository"], ["#playbook", "Playbook"], ["#chains", "Operations"], ["#examples", "Examples"], ["#measure", "Measure"]];

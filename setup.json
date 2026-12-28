@@ -146,12 +146,17 @@
             [
               "Prove",
               "Tests, Functional code, Specs",
-              "Determine whether the code or the test is wrong"
+              "Determine which is wrong: the code, the test, or neither (a test can fail by chance, or because it leans on another test)"
             ],
             [
               "Add",
               "Queue",
               "If the code is wrong, file a bug citing the commit, failing test, and reproduction steps. Ends the chain for that item"
+            ],
+            [
+              "Add",
+              "Queue",
+              "If it can’t be told which is wrong, file it for a human Decide with what was tried. Ends the chain for that item"
             ],
             [
               "Decide",
@@ -162,6 +167,11 @@
               "Add, Revise, Prune",
               "Tests",
               "Add requested checks and update or Prune tests Proven wrong"
+            ],
+            [
+              "Observe",
+              "Tests",
+              "Each new or changed test passes, and fails when what it guards is broken; then the full suite once"
             ],
             [
               "Review",
@@ -196,7 +206,7 @@
             [
               "Search",
               "Playbook, Decisions, Specs",
-              "Find recorded intent relevant to each item and report conflicts"
+              "Find recorded intent relevant to each item, with its provenance, and report conflicts. An unratified agent decision never stands in for a human’s answer"
             ],
             [
               "Triage",
@@ -217,6 +227,11 @@
               "Append",
               "Queue",
               "Append clarifying questions for items needing human input without altering existing text"
+            ],
+            [
+              "Observe",
+              "Queue",
+              "The Queue as it now stands, its items counted against the count before"
             ],
             [
               "Review",
@@ -257,12 +272,12 @@
             [
               "Add",
               "Queue",
-              "File ambiguous mismatches or conflicts with human-made or human-ratified intent for a human Decide. Ends the chain for that item"
+              "File for a human Decide: code that breaks a Decision or a rule a Spec states on purpose, and any conflict with human-made or human-ratified intent. Ends the chain for that item"
             ],
             [
               "Decide",
               "Specs, Docs, Queue",
-              "Smallest edit to bring Docs, Queue, and agent-made unratified Specs in line with the code"
+              "The smallest edit that makes each outdated statement true. Code isn’t automatically right: an agent-made unratified Spec changes only where the commits set out to change it"
             ],
             [
               "Revise, Prune",
@@ -270,9 +285,14 @@
               "Update outdated Docs and agent-made unratified Specs; Prune Queue items completed by the commits"
             ],
             [
+              "Observe",
+              "Specs, Docs, Queue",
+              "Every edited statement as it now stands"
+            ],
+            [
               "Review",
               "Specs, Docs, Queue",
-              "Verify every edit against the code and confirm no human-made or human-ratified Spec was altered"
+              "Verify every edit against the code, and confirm no rule, number or exception was lost and no human-made or human-ratified Spec was altered"
             ]
           ]
         }

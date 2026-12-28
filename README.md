@@ -73,6 +73,7 @@ Establishes what *could* be true.
 Establishes whether what is true matches what should be true, and why.
 
 - Needs both an Observe and a Search.
+- Anything changed since it was Observed must be Observed again first.
 
 *Suggested:* use a different agent from the one that did the work.
 
@@ -178,11 +179,14 @@ A process chain is a trigger and a sequence of processes, each with its areas an
 | Add, Revise | Queue | Anything needing a human Decide. Ends the chain for that item |
 | Add, Prune, Deduplicate, Replace | Dependencies | Only what the agent Decided |
 | Fix | Functional code | Limited to what the change broke |
+| Revert | Dependencies, Functional code | Any update whose Fix would change how the product behaves |
+| Observe | Dependencies, Functional code, Tests | It installs, builds and runs, and what the tests say now |
 | Review | Functional code, Tests, Specs | Confirm the update matches policies and all checks pass |
+| Add, Revise | Queue | What was updated, what was held back and why |
 
 **Upgrade branch**
 
-- **Observe:** a newer version exists
+- **Observe:** a newer version exists, and has been public for at least a week
 - **Search:** Decisions, Specs for any pin or rule on this dependency
 - **Ponder:** its release notes, for anything that affects the project
 - **Upgrade:** on a trial copy
@@ -205,6 +209,7 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Decide | Functional code | How to fix it, within the governing decision |
 | Add | Tests | The check that would have caught it |
 | Fix | Functional code | Cites the decision it serves |
+| Observe | Functional code, Tests | The bug is gone, and the new test fails without the Fix |
 | Review | Functional code, Tests, Specs | Checks the fix and new test against the governing ring and its parent |
 | Revise | Queue | Close the item |
 
@@ -218,6 +223,8 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Decide | Decisions | Ring C or deeper |
 | Add, Revise | Queue | Anything above Ring C, or human-ratified, needs a human. Ends the chain |
 | Add, Revise, Replace | Decisions, Specs | Records who decided |
+| Observe | Decisions, Specs | The changed intent as it now stands, and everything the change affects |
+| Review | Decisions, Specs | It agrees with its parents, and nothing it affects still says otherwise |
 | Add | Queue | The function work this creates |
 | Revise | Queue | Close the DTE inbox item |
 

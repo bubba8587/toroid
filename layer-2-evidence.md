@@ -71,7 +71,6 @@ Wall-clock latency favors off-line inspection even more strongly because frontli
 
 ## Open questions for the core framework
 
-1. **Stale observations:** If a chain mutates an artifact it already Observed, must it run a fresh Observe before a subsequent Prove?
-2. **Partial learning:** How should a Prove represent checking only a subset of items in scope?
-3. **Playbook Search rank:** Decisions, Specs, and UX/User Flow are named as intent areas; where does Playbook sit in Search provenance ranking?
-4. **Paraphrased human intent:** When an agent records “the author decided X” without human ratification, should Search rank it as unratified agent intent?
+1. **Partial learning:** How should a Prove represent checking only a subset of items in scope?
+2. **Playbook Search rank:** Decisions, Specs, and UX/User Flow are named as intent areas; where does Playbook sit in Search provenance ranking?
+3. **Paraphrased human intent:** When an agent records “the author decided X” without human ratification, should Search rank it as unratified agent intent?
