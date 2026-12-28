@@ -64,10 +64,13 @@ function chainMd(c) {
   return out;
 }
 function layer2Md() {
-  const { rules, resources, settings, chains } = L2;
-  const out = [`# ${L2.title}`, "", `*${L2.status}. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text, ...rules.flatMap((r) => ["", `**${r.rule}**`, "", r.text])];
-  for (const part of [resources, settings]) out.push("", `## ${part.title}`, "", part.link ? linkedMd(part) : part.text, ...part.items.flatMap((x) => ["", processMd(x)]));
-  out.push("", `## ${chains.title}`, ...chains.chains.flatMap(chainMd));
+  const { resources, differences, implementing, outcomes } = L2;
+  const out = [`# ${L2.title}`, "", `*${L2.status}. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text];
+  for (const part of [resources, differences, implementing, outcomes]) {
+    out.push("", `## ${part.title}`);
+    if (part.text) out.push("", part.link ? linkedMd(part) : part.text);
+    out.push("", ...part.items.map((x) => `- **${x.name}.** ${x.text}`));
+  }
   return out.join("\n") + "\n";
 }
 const linkedMd = ({ text, link }) => text.replace(link.name, `[${link.name}](${link.url})`);
@@ -100,20 +103,25 @@ function chain(c, level = 3) {
   const branch = b ? `<h4>${b.name}</h4>${graph(b.steps.map(([k, v], i) => stop(`${k}:`, `<p>${refs(esc(v))}</p>`, i ? Math.min(i, acts) - 1 : "", i < acts ? "" : `ending end-stop${i < b.steps.length - 1 ? " dead" : ""}`, "h5")), " fork")}` : "";
   return `<article class="chain"><h${level}>${esc(c.name)}</h${level}>${c.text ? `<p>${esc(c.text)}</p>` : ""}${graph([start, ...steps])}${branch}</article>`;
 }
-const standard = ({ text, link }) => domainRefs(esc(text)).replace(link.name, `<a href="${link.url}">${link.name}</a>`);
+const standard = ({ text, link }) => {
+  const linked = refs(domainRefs(esc(text)));
+  return link ? linked.replace(link.name, `<a href="${link.url}">${link.name}</a>`) : linked;
+};
+const factoryCard = (x, art = () => "") => `<article class="process"${art !== factoryNoArt ? ` id="${idOf(x.name)}"` : ""}>${art(x.name)}<h4>${esc(x.name)}</h4><p>${refs(esc(x.text))}</p></article>`;
+const factoryNoArt = () => "";
 function layer2() {
-  const { rules, resources, settings, chains } = L2;
-  const part = (p, lead, art) => `<section id="${idOf(p.title)}" class="part"><h3>${p.title}</h3><p class="lead">${lead}</p><div class="set${setKind(p.items.length)}">\n${p.items.map((x) => processHtml(x, false, art, 4)).join("\n")}</div></section>`;
-  return `<section id="factory" class="layer band"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${esc(L2.text).replace("six resources", '<a href="#resources">$&</a>').replace("five settings", '<a href="#settings">$&</a>')}</p></header><div class="laws">${rules.map((r) => `<div class="hard-rule"><p class="rule">${esc(r.rule)}</p><p>${esc(r.text)}</p></div>`).join("\n")}</div></section>
-${part(resources, standard(resources), resourceIcon)}
-${part(settings, refs(esc(settings.text)), processArt)}
-<section id="planning" class="chains part"><header><h3>${chains.title}</h3></header>
-${chains.chains.map((c) => chain(c, 4)).join("\n")}</section>`;
+  const { resources, differences, implementing, outcomes } = L2;
+  const section = (id, p, art = factoryNoArt) => `<section id="${id}" class="part"><h3>${p.title}</h3>${p.text ? `<p class="lead">${standard(p)}</p>` : ""}<div class="set${setKind(p.items.length)}">\n${p.items.map((x) => factoryCard(x, art)).join("\n")}</div></section>`;
+  return `<section id="factory" class="layer band"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${esc(L2.text)}</p></header></section>
+${section("resources", resources, resourceIcon)}
+${section("differences", differences)}
+${section("implementing", implementing)}
+${section("outcomes", outcomes)}`;
 }
-const setKind = (n) => (n === 1 ? " one" : n === 6 ? " six" : n > 4 ? " many" : "");
+const setKind = (n) => (n === 1 ? " one" : n === 2 ? " two" : n === 3 || n === 6 ? " six" : n > 4 ? " many" : "");
 const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="#own">$&</a>');
 const markRule = (s) => esc(s).replace(/provenance labels|ratification rules/, "<mark>$&</mark>");
-const SECTIONS = [["areas", "Areas"], ["processes", "Processes"], ["forms", "Child forms"], ["chains", "Chains"], ["factory", "Layer 2"]];
+const SECTIONS = [["areas", "Areas"], ["processes", "Processes"], ["forms", "Child forms"], ["chains", "Chains"], ["factory", "The factory"]];
 const sectionLinks = () => SECTIONS.map(([id, name]) => `<a href="#${id}">${name}</a>`).join("");
 // Clear over the top of the page, orange with the wordmark once it scrolls (site/page.js).
 const bar = () => `<div class="bar"><div><a class="home" href="#top">${wordmark()}</a><nav aria-label="Page">${sectionLinks()}</nav><a href="${REPO}">GitHub</a><button type="button" class="theme" hidden>${themeIcon()}</button></div></div>`;

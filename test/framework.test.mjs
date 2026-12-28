@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { F, L2, NEEDS, domainOf, outputs } from "../build.mjs";
 
 const areas = F.areas.map((a) => a.name);
-const chains = [...F.chains.chains, ...L2.chains.chains];
+const chains = [...F.chains.chains, ...(L2.chains?.chains ?? [])];
 const processes = F.processes.domains.flatMap((d) => d.processes.map((p) => p.name));
 
 test("the text's counts match the lists", () => {
@@ -62,11 +62,13 @@ test("internal links resolve and areas and domains are cross-linked", () => {
     assert.ok(html.includes(`href="#${id}"`), `missing link to #${id}`);
   }
 });
-test("layer 2's counts match its lists, and its names are its own", () => {
-  const { resources, settings } = L2, words = ["", "one", "two", "three", "four", "five", "six"];
-  assert.ok(L2.text.includes(`${words[resources.items.length]} resources`) && L2.text.includes(`${words[settings.items.length]} settings`));
-  const names = [...resources.items, ...settings.items].map((x) => x.name);
+test("factory resource counts match and names are unique", () => {
+  const { resources, differences, implementing, outcomes } = L2;
+  assert.equal(resources.items.length, 6);
+  assert.match(resources.text, /^Six scarce resources\b/);
+  const names = resources.items.map((x) => x.name);
   assert.equal(new Set([...names, ...areas, ...Object.keys(domainOf)]).size, names.length + areas.length + Object.keys(domainOf).length);
+  for (const part of [differences, implementing, outcomes]) assert.ok(part.items.length > 0, part.title);
 });
 test("the page has one h1, and no heading skips a level", () => {
   const levels = [...outputs()["index.html"].matchAll(/<h(\d)[ >]/g)].map((m) => +m[1]);

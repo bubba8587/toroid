@@ -40,7 +40,7 @@ h1 { line-height: 0; } .wordmark { width: clamp(10rem, 15vw, 13rem); margin-bott
 .domain > header { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1.28rem, 3.4vw, 2.108rem); align-items: baseline; padding-top: 1.36rem; margin-bottom: 1.984rem; } .domain > header p { max-width: none; display: contents; font-size: 1.201rem; line-height: 1.4; } .domain b { font-size: clamp(1.468rem, 1.62vw, 1.744rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; } .domain > header span { grid-column: 2 / -1; font-size: 1.201rem; line-height: 1.4; max-width: 62ch; }
 .set { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.48rem clamp(1.28rem, 3.4vw, 2.108rem); }
 .process { display: grid; align-content: start; gap: .85rem; } .process h3 { font-size: 1.399rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-top: .9rem; } .process .text { font-size: 1.164rem; line-height: 1.32; font-weight: 600; } .process ul { display: grid; gap: .4rem; } .suggested { color: var(--soft); } .suggested em { font-weight: 400; } .suggested ul { margin-top: .35rem; }
-.set.one .process { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; } .set.one .words { grid-column: 2 / -1; display: grid; gap: .85rem; } .set.one h3 { margin-top: 0; } .set.many { grid-template-columns: repeat(5, minmax(0, 1fr)); } .set.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.set.one .process { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; } .set.one .words { grid-column: 2 / -1; display: grid; gap: .85rem; } .set.one h3 { margin-top: 0; } .set.many { grid-template-columns: repeat(5, minmax(0, 1fr)); } .set.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ranks { list-style: none; counter-reset: rank; margin: .7rem 0 .4rem; padding: 0; display: grid; gap: .32rem; line-height: 1.14; } .ranks li { counter-increment: rank; display: grid; grid-template-columns: 1.15em 1fr; } .ranks li::before { content: counter(rank); color: var(--soft); font-weight: 400; }
 .ranks li:nth-child(1) { font-size: 1.238rem; font-weight: 800; letter-spacing: -.015em; } .ranks li:nth-child(2) { font-size: 1.169rem; font-weight: 700; } .ranks li:nth-child(3) { font-size: 1.118rem; font-weight: 600; } .ranks li:nth-child(4) { font-size: 1.06rem; font-weight: 500; } .ranks li:nth-child(5) { font-size: 1rem; font-weight: 420; } .ranks li:nth-child(6) { font-size: .94rem; color: var(--soft); }
 .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.356rem clamp(1.28rem, 3.4vw, 2.108rem); margin-top: 1.86rem; } .form { display: grid; align-content: start; gap: .4rem; } .form .art { max-width: 146px; } .form h3 { font-size: 1.247rem; font-weight: 800; letter-spacing: -.02em; margin-top: .7rem; line-height: 1.1; } .form p { line-height: 1.38; }
@@ -58,10 +58,10 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .closing { display: grid; gap: .6rem; padding-top: 1rem; scroll-margin-top: 3rem; } .closing figcaption { color: var(--soft); }
 .blank { display: block; width: 100%; height: 88px; } .gap { fill: var(--paper); stroke: var(--soft); stroke-width: 2.4; stroke-dasharray: .1 5.2; stroke-linecap: round; }
 
-/* layer 2 */
-.layer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.6rem, 5vw, 5rem); align-items: start; } .layer header { display: grid; gap: 1.1rem; justify-items: start; } .laws { display: grid; gap: 1.7rem; } .laws .hard-rule { gap: .6rem; } .laws .rule { font-size: clamp(1.35rem, 1.9vw, 1.65rem); }
+/* the factory */
+.layer { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; } .layer header { display: grid; gap: 1.1rem; justify-items: start; } .layer .lead { max-width: 62ch; }
 .status { border: 2px dashed var(--ink); padding: .25em .7em; }
-.part { gap: 1rem; } .part > h3, .part > header > h3 { font-size: clamp(1.45rem, 2vw, 1.95rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; } .part > .set { margin-top: 1.4rem; } .part .process h4 { font-size: 1.4rem; letter-spacing: -.03em; line-height: 1; margin: .5rem 0 0; } .part .process .icon { width: 44px; height: 44px; stroke-width: 1.2; margin-left: -4px; }
+.part { gap: 1rem; } .part > h3, .part > header > h3 { font-size: clamp(1.45rem, 2vw, 1.95rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; } .part > .set { margin-top: 1.4rem; } .part .process h4 { font-size: 1.32rem; letter-spacing: -.025em; line-height: 1.12; margin: .35rem 0 0; } .part .process p { line-height: 1.45; } .part .process .icon { width: 44px; height: 44px; stroke-width: 1.2; margin-left: -4px; }
 .chain > h4 { font-size: clamp(1.25rem, 1.3vw, 1.45rem); letter-spacing: -.03em; line-height: 1.08; margin-top: 0; }
 
 /* the plates: whatever labels, counts or sets something is in mono */
@@ -86,7 +86,7 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 @media (max-width: 700px) {
   .source { --size: 46px; rotate: 90deg; } .first { grid-column: span 2; } .hard { padding-bottom: 46vw; } .hard .slab { width: 62vw; right: -12vw; top: auto; bottom: -24vw; translate: none; }
   body { gap: 3.72rem; } .top { min-height: 62vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.736rem 1.4rem; } .area h3, .form h3 { font-size: 1.155rem; }
-  .ops, .domain > header, .set, .set.many, .set.six, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .ops .lead, .set.one .words, .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 1.92rem; } .set { gap: 2.108rem; } .domains { margin-top: 1.86rem; }
+  .ops, .domain > header, .set, .set.many, .set.six, .set.two, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .ops .lead, .set.one .words, .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 1.92rem; } .set { gap: 2.108rem; } .domains { margin-top: 1.86rem; }
   .layer { grid-template-columns: minmax(0, 1fr); }
   .graph { gap: 1.7rem; } .step { padding: 0 0 0 2.6rem; } .step .name { min-height: 18px; margin-top: -2px; } .step.dead { margin-left: 2.6rem; }
 }

@@ -221,8 +221,8 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Add | Queue | The function work this creates |
 | Revise | Queue | Close the DTE inbox item |
 
-## Layer 2: the factory
+## The factory
 
-*Draft: agent-made, unratified.* Layer 1 defines what a chain does logically. Layer 2 binds it to a real operation through six resources that constrain execution and five settings that govern how each chain uses them. Like an ISA-88 recipe, the logical chain stays portable while its settings and compliance gates adapt to your organization.
+*Draft: agent-made, unratified.* The areas, processes, and two hard rules above define the logical building blocks. Turning them into a real operation means mapping those blocks to your people, computers, budgets, and compliance requirements—using established operations standards so your team can run the system and improve it continuously.
 
 [Read it here](layer-2.md)

@@ -1,130 +1,36 @@
-# Layer 2: the factory
+# The factory
 
 *Draft: agent-made, unratified. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*
 
-Layer 1 defines what a chain does logically. Layer 2 binds it to a real operation through six resources that constrain execution and five settings that govern how each chain uses them. Like an ISA-88 recipe, the logical chain stays portable while its settings and compliance gates adapt to your organization.
+The areas, processes, and two hard rules above define the logical building blocks. Turning them into a real operation means mapping those blocks to your people, computers, budgets, and compliance requirements—using established operations standards so your team can run the system and improve it continuously.
 
-**Every setting must cite the input that justifies it.**
+## Scarce resources
 
-Inputs are your available resources, external obligations, authority rules, and priority goals. When an input changes, the dependent setting is revised. Without baseline measurements, take the conservative setting and flag it as an assumption until measured.
+Six scarce resources constrain a software factory, mapping onto [ISA-95](https://en.wikipedia.org/wiki/ANSI/ISA-95)’s model of material (files), equipment (computers), and personnel (attention), alongside context, budget, and calendar time.
 
-**Satisfy obligations and authority first, then optimize the constraint.**
+- **Files.** Only one process can edit a file at a time. Even when multiple runs edit copies concurrently, they still converge on a single merge.
+- **Computers.** AI agents, test suites, builds, and running programs are constrained by the hardware you own locally or rent via cloud runners.
+- **Attention.** Human attention is bounded by your workforce and hours in a day, especially for judgment, sign-off, and anything only a named person may Decide or Ratify.
+- **Context.** A single agent run holds only so much working memory before token costs climb across turns and accuracy drops.
+- **Money.** Operating budget across token agreements, cloud compute, dependencies, and staff—split between fixed capacity already paid for, like owned hardware and flat-rate plans, and metered usage up to a spend cap.
+- **Time.** Calendar delivery time across active execution, queue waits, and approvals.
 
-In Theory of Constraints terms, the constraint is the single bottleneck limiting throughput—a reviewer, shared machine, contested file, or budget ceiling. Improving non-bottleneck steps adds no throughput until the constraint shifts.
+## Where software differs from a physical plant
 
-## Resources
+- **Pre-release rework is cheap.** A defective physical part is scrapped; defective code is patched. Until code ships or touches live data, catching a defect slightly later costs little more than catching it inline—so reserve inline hold points for irreversible or regulated steps, and run slower Tests and Reviews off-line.
+- **Agent capacity scales on demand with tokens.** Physical plants staff fixed shifts, so idle operators are waste. In a software factory, idle agents cost nothing—optimize for human attention, owned computers, and flat-rate quotas, and run parallel agents wherever file ownership doesn’t overlap.
 
-Agent instances can be spawned on demand; the resources they consume cannot. [ISA-95](https://en.wikipedia.org/wiki/ANSI/ISA-95) models factory resources as personnel, equipment (including physical assets), and material—here mapped to attention and context, machines, and files—while money and time measure consumption. Learn reads concurrently; Choose waits on decision authority; Balance and Refine serialize writes on the files they hold.
+## Implementing Toroid for your business
 
-### Files
+Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical process chains stay separate from your org chart, hardware, and budgets—the same chain runs in a solo shop or a regulated enterprise by changing how it’s configured in the Playbook.
 
-The repository artifacts and data processes operate on (ISA-95 material).
+- **Map your inputs into the Playbook.** Start from what you actually have and owe: people and approval authority, owned and cloud computers, token and compute spend agreements, compliance obligations, and business priorities. From those inputs you set file ownership cells—splitting shared monument files that unrelated jobs collide on—along with model and computer assignments, Segregation of Duties or compensating controls for solo operators, hold points, and finite-capacity or lights-out schedules.
+- **Cover all four operations from ISA-95 Part 3.** Balance chains across Production for features, fixes, and specs; Quality for off-line Tests, independent Review, and Audit weighted by failure impact via FMEA and adjusted under ISO 2859-1 switching rules; Maintenance for Dependencies, builds, tools, and poka-yoke guardrails; and Inventory for Queue Triage, kitting context, and Docs pulled via Kanban.
+- **Make software observable for continuous improvement.** Ad-hoc AI coding is a black box—you can’t apply Lean, Theory of Constraints, or DMAIC to work you can’t measure. Because every step in Toroid is a named process recorded in Queue and Audit, cycle time, wait time, rework, and spend become measurable across any repo—letting your operations toolkit act on whichever constraint actually governs your project, whether that’s test runtime, merge contention, human sign-off, or token cost.
 
-- Reads and copies run concurrently; mutations serialize per file.
-- Contested files cannot be scaled with extra spend or agents.
+## Why it pays off
 
-*Suggested:* when files are the constraint, Split monuments (files touched by unrelated jobs) or generate them at merge.
-
-### Machines
-
-Local hardware and cloud compute that execute processes (ISA-95 equipment and physical assets).
-
-- Finite capacity per time window; unused machine-hours expire.
-
-*Suggested:* when machines are the constraint, schedule lights-out runs in off-peak hours, rebalance across available hosts, and lease elastic capacity last.
-
-### Attention
-
-Human review capacity, judgment, and organizational authority (ISA-95 personnel).
-
-- Governs anything only a named human role may Decide, spend on, or Ratify.
-
-*Suggested:* when attention is the constraint, delegate reversible Decides to agents and run an independent agent Review before human escalation.
-
-### Context
-
-The working memory available to a single agent run.
-
-- Every file and tool output accumulated in context increases token cost and degrades accuracy on subsequent turns.
-
-*Suggested:* when context is the constraint, apply kitting (pre-select governing intent and files), strip startup tools (SMED), or divide work across smaller runs.
-
-### Money
-
-Operating budget across token agreements, compute, dependencies, and human labor.
-
-- Committed flat-rate capacity has zero marginal cost up to its quota; metered usage incurs direct cost up to its cap.
-
-*Suggested:* when money is the constraint, fill flat-rate base load before metered peak capacity and assign the smallest qualified model class per process.
-
-### Time
-
-Wall-clock lead time across execution, queuing, and approval waits.
-
-- Non-renewable; queue wait time usually dominates execution time.
-
-*Suggested:* when time is the constraint, parallelize independent cells and decouple slow verification from fast frontline runs.
-
-## Settings
-
-Every active chain specifies all five settings in the Playbook; individual process segments may override them.
-
-### Assignment
-
-Maps each process segment to a qualified personnel class (human role or model tier) and equipment class.
-
-- Enforces least privilege: grant only the files, credentials, and machines the segment requires.
-
-*Suggested:* apply segregation of duties so no actor Reviews its own mutation or weakens the checks governing it (use compensating controls for a solo operator).
-
-### Layout
-
-Defines file-ownership boundaries and write-lock scopes across concurrent chains.
-
-- Mutating runs that touch overlapping files must serialize.
-
-*Suggested:* apply cellular manufacturing: cluster co-changing files into cells, each with its own Queue lane and one mutating run at a time.
-
-### Release
-
-Governs dispatching rules, operating windows, and the rate at which runs enter the factory.
-
-- Average release rate cannot exceed the throughput of the active constraint.
-
-*Suggested:* use drum-buffer-rope: hold a small Kanban buffer ahead of the constraint to prevent starvation, and throttle release everywhere else.
-
-### Lot size
-
-Determines how many Queue items or files a single run batches together.
-
-- Bounded by the operator’s attention span or the agent’s effective context window.
-
-*Suggested:* batch larger when startup overhead dominates, and smaller when downstream chains wait on the cell’s files.
-
-### Inspection
-
-Specifies verification depth, timing, fault response (Andon), and audit retention.
-
-- Irreversible actions, external inputs, and compliance gates are mandatory hold points: verified and released before proceeding.
-
-*Suggested:* move slower Tests and Reviews to an off-line inspection chain—software rework is cheap—and tighten or halt checks under ISO 2859-1 switching rules if defect rates climb.
-
-## Factory planning chain
-
-### Factory agent
-
-Initializes all five settings for a new chain, then adjusts one setting at a time using Theory of Constraints focusing steps.
-
-**Trigger:** schedule, changed input, or trial checkpoint
-
-| Process | Areas | Config |
-|---|---|---|
-| Search | Decisions, Playbook, Queue | Load priority goals, obligations, current settings, and any open prediction |
-| Observe | Playbook, Queue, Audit | Measure resource capacity, cycle times, and queue waits; identify the active constraint |
-| Prove | Decisions, Playbook, Queue, Audit | Check whether priority goals are met and whether the prior change matched its prediction |
-| Ponder, Predict | Playbook | Propose one change in TOC order: exploit the constraint, subordinate other chains, and elevate capacity last |
-| Decide | Playbook | Agent: changes within delegated authority that are reversible and do not weaken checks |
-| Add, Revise | Queue | Escalate changes needing a human Decide (spend caps, authority, ratified rules, looser checks, or irreversible actions). Ends the chain for that item |
-| Add, Revise, Revert | Playbook | Record each setting with its justifying input; Revert any failed trial before applying a new change |
-| Review | Playbook, Decisions | Verify all five settings against obligations, goals, and Layer 1 bounds before activation |
-| Add, Revise | Queue | Log the new testable prediction and close the completed one |
+- **Higher output without merge collisions.** Partitioning work into file cells lets parallel agents ship cleanly instead of piling up merge conflicts and unreviewed backlogs.
+- **Lower cost per shipped change.** Saturating owned hardware and flat-rate plans before metered APIs, sizing models to the step, and trimming startup context via SMED and kitting cut variable spend directly.
+- **Faster delivery with real guardrails.** Off-line checks keep frontline work moving while inline hold points protect releases, live data, and compliance gates.
+- **Improvements that compound.** Encoding recurring root causes into tests, hooks, and the Playbook through Kaizen and poka-yoke permanently lowers rework and human review load—turning token spend into an improving operational asset.

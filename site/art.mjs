@@ -20,7 +20,7 @@ export const areaIcon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hi
 // What's scarce.
 const RESOURCE = {
   Files: '<path d="M8 3h7l4 4v10H8zM15 3v4h4M8 7H5v14h10v-4"/>',
-  Machines: '<rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/>',
+  Computers: '<rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/>',
   Attention: '<path d="M2.5 12C5 7.500 8.300 5.500 12 5.500s7 2 9.500 6.500c-2.500 4.500-5.800 6.500-9.500 6.500S5 16.500 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
   Context: '<path d="M7 3H4v18h3M17 3h3v18h-3M8.500 8h7M8.500 12h7M8.500 16h4"/>',
   Money: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
