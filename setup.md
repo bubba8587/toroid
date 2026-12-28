@@ -19,10 +19,10 @@ Record what you actually have, owe, and care about before configuring any chain.
 
 ## 2. Map your repository
 
-Before running multiple agents concurrently, inspect 30 to 90 days of non-merge commit history—skipping generated or lock files and bulk formatting or rename commits touching more than 20 files—so file ownership reflects real day-to-day changes.
+Before running multiple agents concurrently, inspect 30 to 90 days of non-merge commit history—skipping bulk formatting or rename commits—so file ownership reflects real day-to-day changes.
 
-- **Find and remove monuments.** Flag files touched in more than ~15% of commits or across three or more otherwise unrelated areas—such as lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file.
-- **Draw file cells.** Cluster directories or files by co-change frequency—for example, grouping paths that change together in at least 30% of their commits, aiming for 3 to 8 cells with low cross-cell overlap (cellular manufacturing). Give each cell its own Queue lane with one mutating run at a time, and set a fixed lock order for multi-cell work.
+- **Find and remove monuments.** Flag files that keep turning up across otherwise unrelated commits—such as lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file.
+- **Draw file cells.** Set monuments aside, then group files that commonly change together (cellular manufacturing). Give each cell its own Queue lane with one mutating run at a time, and set a fixed lock order for multi-cell work.
 - **Separate intent from function.** Establish where Decisions, Specs, UX/User Flow, and Playbook live versus Functional code and Tests. Consider Decision Tree Engineering (DTE) for hierarchical decisions, and keep each Revise scoped to one side at a time.
 
 ## 3. Draft your Playbook
@@ -266,7 +266,7 @@ Your Playbook must define your ratification rules.
 |---|---|---|
 | Observe | Queue | Read every open item in the batch completely |
 | Search | Playbook, Decisions, Specs | Find recorded intent relevant to each item and report conflicts |
-| Triage | Queue | Assign each item or distinct part to its target cell or Queue lane |
+| Triage | Queue | Separate what an agent can do now from what needs a human Decide, and assign each item or distinct part to its Queue lane |
 | Split | Queue | Split any multi-part item whose parts belong to different lanes |
 | Move | Queue | Move each item intact into its assigned Queue lane |
 | Append | Queue | Append clarifying questions for items needing human input without altering existing text |
@@ -281,7 +281,7 @@ Scope: Routing and splitting open Queue items—never implementing them or judgi
 
 1. Observe (Queue): Read every open item in the batch completely
 2. Search (Playbook, Decisions, Specs): Find recorded intent relevant to each item and report conflicts
-3. Triage (Queue): Assign each item or distinct part to its target cell or Queue lane
+3. Triage (Queue): Separate what an agent can do now from what needs a human Decide, and assign each item or distinct part to its Queue lane
 4. Split (Queue): Split any multi-part item whose parts belong to different lanes
 5. Move (Queue): Move each item intact into its assigned Queue lane
 6. Append (Queue): Append clarifying questions for items needing human input without altering existing text
@@ -314,10 +314,10 @@ Your Playbook must define your ratification rules.
 | Observe | Functional code, UX/User Flow, Tests | Behavior, APIs, or user flows changed by the commits |
 | Search | Decisions, Specs, Docs, Queue | Every recorded statement that describes what changed |
 | Prove | Specs, Docs, Queue | Identify statements now outdated—or Queue items now completed—citing the exact code lines |
-| Add | Queue | File ambiguous mismatches or conflicts with human-ratified Specs for a human Decide. Ends the chain for that item |
-| Decide | Specs, Docs, Queue | Smallest edit to bring Docs, Queue, and unratified Specs in line with the code |
-| Revise, Prune | Specs, Docs, Queue | Update outdated Docs and unratified Specs; Prune Queue items completed by the commits |
-| Review | Specs, Docs, Queue | Verify every edit against the code and confirm no human-ratified Spec was altered |
+| Add | Queue | File ambiguous mismatches or conflicts with human-made or human-ratified intent for a human Decide. Ends the chain for that item |
+| Decide | Specs, Docs, Queue | Smallest edit to bring Docs, Queue, and agent-made unratified Specs in line with the code |
+| Revise, Prune | Specs, Docs, Queue | Update outdated Docs and agent-made unratified Specs; Prune Queue items completed by the commits |
+| Review | Specs, Docs, Queue | Verify every edit against the code and confirm no human-made or human-ratified Spec was altered |
 
 ```text
 Run this process chain in order.
@@ -329,10 +329,10 @@ Scope: Outdated statements affected by the commit range, and nothing else
 1. Observe (Functional code, UX/User Flow, Tests): Behavior, APIs, or user flows changed by the commits
 2. Search (Decisions, Specs, Docs, Queue): Every recorded statement that describes what changed
 3. Prove (Specs, Docs, Queue): Identify statements now outdated—or Queue items now completed—citing the exact code lines
-4. Add (Queue): File ambiguous mismatches or conflicts with human-ratified Specs for a human Decide. Ends the chain for that item
-5. Decide (Specs, Docs, Queue): Smallest edit to bring Docs, Queue, and unratified Specs in line with the code
-6. Revise, Prune (Specs, Docs, Queue): Update outdated Docs and unratified Specs; Prune Queue items completed by the commits
-7. Review (Specs, Docs, Queue): Verify every edit against the code and confirm no human-ratified Spec was altered
+4. Add (Queue): File ambiguous mismatches or conflicts with human-made or human-ratified intent for a human Decide. Ends the chain for that item
+5. Decide (Specs, Docs, Queue): Smallest edit to bring Docs, Queue, and agent-made unratified Specs in line with the code
+6. Revise, Prune (Specs, Docs, Queue): Update outdated Docs and agent-made unratified Specs; Prune Queue items completed by the commits
+7. Review (Specs, Docs, Queue): Verify every edit against the code and confirm no human-made or human-ratified Spec was altered
 
 Processes
 - Observe: Establishes what is true.
@@ -374,7 +374,7 @@ Here is how the same base Fix agent chain adapts to two different businesses thr
 
 ## 6. Measure and improve
 
-Record four lightweight facts in your run logs on every execution—then review them on a regular cadence: find the constraint where work waits or fails most, change one Playbook setting at a time, log a testable prediction in the Queue, and verify after enough runs to tell (reverting if it didn’t help or made something else worse). Audit checks turn recurring log patterns into findings and actionable Queue items.
+Record four lightweight facts in your run logs (kept in Docs) on every execution—then review them on a regular cadence: find the constraint where work waits or fails most, change one Playbook setting at a time, log a testable prediction in the Queue, and verify after enough runs to tell (reverting if it didn’t help or made something else worse). Audit checks turn recurring log patterns into findings and actionable Queue items.
 
 - Timestamps per run and per process step (queued, started, waiting, completed)
 - Files touched and any merge conflicts or cell-lock waits
@@ -387,7 +387,7 @@ Hand this starter prompt to an agent inside your repository to bootstrap your fi
 
 ```text
 Read Toroid’s framework and setup guide from https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json, and setup.json in https://github.com/bubba8587/toroid), then set up this repository:
-1. Inspect the last 60 days of non-merge git log—excluding generated/lock files and bulk commits touching >20 files—to flag monuments (files in >15% of commits or 3+ unrelated areas) and cluster candidate file cells (paths co-changing in >=30% of their commits, aiming for 3–8 cells).
+1. Inspect the last 60 days of non-merge git log—excluding bulk formatting or rename commits—to flag monuments (files that keep turning up across unrelated commits, generated and lock files included), then set those aside and group files that commonly change together into candidate cells.
 2. Interview me for the six Step 1 inputs: people & authority, computers, spend agreements, obligations, work cadence, and business priorities. Do not guess missing inputs.
-3. Draft PLAYBOOK.md—marked unratified agent-made until a human Ratifies it—defining provenance granularity, how every process handles provenance, ratification rules, area owners for all 13 areas, file cells, computer/model schedules, hold points, off-line inspection, initial chains across Production, Quality, Maintenance, and Inventory, and a run-log + regular improvement loop (find the constraint, change one setting at a time, check the prediction, and revert if worse).
+3. Draft PLAYBOOK.md—marked unratified agent-made until a human Ratifies it—defining provenance granularity, how every process handles provenance, ratification rules, area owners for all 13 areas, file cells, computer/model schedules, hold points, off-line inspection, initial chains across Production, Quality, Maintenance, and Inventory, and a run log in Docs + regular improvement loop (find the constraint, change one setting at a time, check the prediction, and revert if worse).
 ```

@@ -40,15 +40,15 @@
   },
   "repo": {
     "title": "2. Map your repository",
-    "text": "Before running multiple agents concurrently, inspect 30 to 90 days of non-merge commit history—skipping generated or lock files and bulk formatting or rename commits touching more than 20 files—so file ownership reflects real day-to-day changes.",
+    "text": "Before running multiple agents concurrently, inspect 30 to 90 days of non-merge commit history—skipping bulk formatting or rename commits—so file ownership reflects real day-to-day changes.",
     "items": [
       {
         "name": "Find and remove monuments",
-        "text": "Flag files touched in more than ~15% of commits or across three or more otherwise unrelated areas—such as lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file."
+        "text": "Flag files that keep turning up across otherwise unrelated commits—such as lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file."
       },
       {
         "name": "Draw file cells",
-        "text": "Cluster directories or files by co-change frequency—for example, grouping paths that change together in at least 30% of their commits, aiming for 3 to 8 cells with low cross-cell overlap (cellular manufacturing). Give each cell its own Queue lane with one mutating run at a time, and set a fixed lock order for multi-cell work."
+        "text": "Set monuments aside, then group files that commonly change together (cellular manufacturing). Give each cell its own Queue lane with one mutating run at a time, and set a fixed lock order for multi-cell work."
       },
       {
         "name": "Separate intent from function",
@@ -201,7 +201,7 @@
             [
               "Triage",
               "Queue",
-              "Assign each item or distinct part to its target cell or Queue lane"
+              "Separate what an agent can do now from what needs a human Decide, and assign each item or distinct part to its Queue lane"
             ],
             [
               "Split",
@@ -257,22 +257,22 @@
             [
               "Add",
               "Queue",
-              "File ambiguous mismatches or conflicts with human-ratified Specs for a human Decide. Ends the chain for that item"
+              "File ambiguous mismatches or conflicts with human-made or human-ratified intent for a human Decide. Ends the chain for that item"
             ],
             [
               "Decide",
               "Specs, Docs, Queue",
-              "Smallest edit to bring Docs, Queue, and unratified Specs in line with the code"
+              "Smallest edit to bring Docs, Queue, and agent-made unratified Specs in line with the code"
             ],
             [
               "Revise, Prune",
               "Specs, Docs, Queue",
-              "Update outdated Docs and unratified Specs; Prune Queue items completed by the commits"
+              "Update outdated Docs and agent-made unratified Specs; Prune Queue items completed by the commits"
             ],
             [
               "Review",
               "Specs, Docs, Queue",
-              "Verify every edit against the code and confirm no human-ratified Spec was altered"
+              "Verify every edit against the code and confirm no human-made or human-ratified Spec was altered"
             ]
           ]
         }
@@ -331,7 +331,7 @@
   },
   "measure": {
     "title": "6. Measure and improve",
-    "text": "Record four lightweight facts in your run logs on every execution—then review them on a regular cadence: find the constraint where work waits or fails most, change one Playbook setting at a time, log a testable prediction in the Queue, and verify after enough runs to tell (reverting if it didn’t help or made something else worse). Audit checks turn recurring log patterns into findings and actionable Queue items.",
+    "text": "Record four lightweight facts in your run logs (kept in Docs) on every execution—then review them on a regular cadence: find the constraint where work waits or fails most, change one Playbook setting at a time, log a testable prediction in the Queue, and verify after enough runs to tell (reverting if it didn’t help or made something else worse). Audit checks turn recurring log patterns into findings and actionable Queue items.",
     "items": [
       "Timestamps per run and per process step (queued, started, waiting, completed)",
       "Files touched and any merge conflicts or cell-lock waits",
@@ -341,7 +341,7 @@
     "prompt": {
       "title": "Run this with an agent",
       "text": "Hand this starter prompt to an agent inside your repository to bootstrap your first Playbook:",
-      "code": "Read Toroid’s framework and setup guide from https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json, and setup.json in https://github.com/bubba8587/toroid), then set up this repository:\n1. Inspect the last 60 days of non-merge git log—excluding generated/lock files and bulk commits touching >20 files—to flag monuments (files in >15% of commits or 3+ unrelated areas) and cluster candidate file cells (paths co-changing in >=30% of their commits, aiming for 3–8 cells).\n2. Interview me for the six Step 1 inputs: people & authority, computers, spend agreements, obligations, work cadence, and business priorities. Do not guess missing inputs.\n3. Draft PLAYBOOK.md—marked unratified agent-made until a human Ratifies it—defining provenance granularity, how every process handles provenance, ratification rules, area owners for all 13 areas, file cells, computer/model schedules, hold points, off-line inspection, initial chains across Production, Quality, Maintenance, and Inventory, and a run-log + regular improvement loop (find the constraint, change one setting at a time, check the prediction, and revert if worse)."
+      "code": "Read Toroid’s framework and setup guide from https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json, and setup.json in https://github.com/bubba8587/toroid), then set up this repository:\n1. Inspect the last 60 days of non-merge git log—excluding bulk formatting or rename commits—to flag monuments (files that keep turning up across unrelated commits, generated and lock files included), then set those aside and group files that commonly change together into candidate cells.\n2. Interview me for the six Step 1 inputs: people & authority, computers, spend agreements, obligations, work cadence, and business priorities. Do not guess missing inputs.\n3. Draft PLAYBOOK.md—marked unratified agent-made until a human Ratifies it—defining provenance granularity, how every process handles provenance, ratification rules, area owners for all 13 areas, file cells, computer/model schedules, hold points, off-line inspection, initial chains across Production, Quality, Maintenance, and Inventory, and a run log in Docs + regular improvement loop (find the constraint, change one setting at a time, check the prediction, and revert if worse)."
     }
   }
 }

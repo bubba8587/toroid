@@ -20,7 +20,7 @@ Because the published ISO/ISA standards are paywalled, this section relies on pu
 
 ## Trials
 
-- **Setup guide trial (Solenoid, 2026-12-28):** Running the starter prompt with a fresh agent inside [Solenoid](https://github.com/bubba8587/solenoid) surfaced eight concrete improvements—closing the improvement loop after logging, adding direct URLs to Toroid’s files, tightening the “same base chain” and test-gate wording, clarifying `Ratify` vs. release approval, keeping raw run logs out of `Queue`/`Audit`, enforcing Hard Rule 1 provenance labels and per-process rules on drafted Playbooks, adding repo-clustering cutoffs/exclusions, and grounding the expected outcomes—all incorporated into the current draft.
+- **Setup guide trial (Solenoid, 2026-12-28):** Running the starter prompt with a fresh agent inside [Solenoid](https://github.com/bubba8587/solenoid) surfaced eight concrete improvements—closing the improvement loop after logging, adding direct URLs to Toroid’s files, tightening the “same base chain” and test-gate wording, clarifying `Ratify` vs. release approval, keeping raw run logs out of `Queue`/`Audit`, enforcing Hard Rule 1 provenance labels and per-process rules on drafted Playbooks, clarifying how to find monuments and cells, and grounding the expected outcomes—all incorporated into the current draft.
 - Earlier paper trials of prior drafts remain in git history. Production telemetry from full live rollouts will be added as projects adopt the guide.
 
 ## Baseline measurements (Solenoid)
