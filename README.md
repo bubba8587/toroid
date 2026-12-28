@@ -225,4 +225,4 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 
 *Draft: agent-made, unratified.* The areas, processes, and two hard rules above define the logical building blocks. Turning them into a real operation means mapping those blocks to your people, computers, budgets, and compliance requirements—using established operations standards so your team can run the system and improve it continuously.
 
-[Read it here](layer-2.md)
+[Read it here](layer-2.md) · [Setup guide](setup.md)

@@ -9,8 +9,10 @@ const SITE = "https://bubba8587.github.io/toroid/";
 const REPO = "https://github.com/bubba8587/toroid";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 export const F = JSON.parse(read("framework.json"));
-/** Layer 2, a draft until it’s ratified. */
+/** The factory section, a draft until it’s ratified. */
 export const L2 = JSON.parse(read("layer-2.json"));
+/** The setup guide, a draft until it’s ratified. */
+export const S = JSON.parse(read("setup.json"));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const html = (s) => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
 export const domainOf = Object.fromEntries(F.processes.domains.flatMap((d) => d.processes.map((p) => [p.name, d.name])));
@@ -19,8 +21,8 @@ const idOf = (name) => name.toLowerCase().replace(/[^a-z]+/g, "-");
 const NAMES = new RegExp(`\\b(${[...Object.keys(domainOf), ...F.areas.map((a) => a.name)].sort((a, b) => b.length - a.length).join("|")})\\b`, "g");
 const DOMAINS = new RegExp(`\\b(${F.processes.domains.map((d) => d.name).join("|")})\\b`, "g");
 /** Every process, child form or area named in some text, linked to its definition, but for the one the text belongs to. */
-const refs = (text, own) => text.replace(NAMES, (name) => (name === own ? name : `<a class="ref" href="#${idOf(name)}">${name}</a>`));
-const domainRefs = (text) => text.replace(DOMAINS, (name) => `<a class="ref" href="#${idOf(name)}">${name}</a>`);
+const refs = (text, own, base = "") => text.replace(NAMES, (name) => (name === own ? name : `<a class="ref" href="${base}#${idOf(name)}">${name}</a>`));
+const domainRefs = (text, base = "") => text.replace(DOMAINS, (name) => `<a class="ref" href="${base}#${idOf(name)}">${name}</a>`);
 const linked = ({ text, name }, wrap) => esc(text).replace(name, wrap);
 // The bounds that put one process after others, verified by the tests.
 export const NEEDS = { Decide: { after: ["Search"], bound: "Comes after a Search." }, Prove: { after: ["Observe", "Search"], bound: "Needs both an Observe and a Search." } };
@@ -50,7 +52,7 @@ function readme() {
   out.push("", `## ${F.childForms.title}`, "", F.childForms.text, "", ...F.childForms.forms.map((f) => `- **${f.name}:** ${f.text}`));
   out.push("", `## ${F.rules.title}`, ...F.rules.rules.flatMap((r) => ["", `**${r.rule}**`, "", r.text]), "", `## ${F.chains.title}`, "", F.chains.text);
   for (const c of F.chains.chains) out.push(...chainMd(c));
-  out.push("", `## ${L2.title}`, "", `*${L2.status}.* ${L2.text}`, "", "[Read it here](layer-2.md)");
+  out.push("", `## ${L2.title}`, "", `*${L2.status}.* ${L2.text}`, "", "[Read it here](layer-2.md) · [Setup guide](setup.md)");
   return out.join("\n") + "\n";
 }
 function chainMd(c) {
@@ -70,7 +72,20 @@ function layer2Md() {
     out.push("", `## ${part.title}`);
     if (part.text) out.push("", part.link ? linkedMd(part) : part.text);
     out.push("", ...part.items.map((x) => `- **${x.name}.** ${x.text}`));
+    if (part.guide) out.push("", part.guide.text.replace(part.guide.name, `[${part.guide.name}](${part.guide.md})`));
   }
+  return out.join("\n") + "\n";
+}
+function setupMd() {
+  const { inputs, repo, playbook, chains, examples, measure } = S;
+  const out = [`# Toroid: ${S.title}`, "", `*${S.status}. Back to [Toroid](README.md) · [The factory](layer-2.md).*`, "", S.text];
+  out.push("", `## ${inputs.title}`, "", inputs.text, "", "| Input | What to record | Example |", "|---|---|---|", ...inputs.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
+  out.push("", `## ${repo.title}`, "", repo.text, "", ...repo.items.map((x) => `- **${x.name}.** ${x.text}`));
+  out.push("", `## ${playbook.title}`, "", playbook.text, "", ...playbook.items.map(([k, v]) => `- **${k}:** ${v}`));
+  out.push("", `## ${chains.title}`, "", chains.text, "", ...chains.items.map((x) => `- **${x.name}.** ${x.text}`));
+  out.push("", `## ${examples.title}`, "", examples.text);
+  for (const ex of examples.items) out.push("", `### ${ex.name}`, "", `*${ex.profile}*`, "", ...ex.fields.map(([k, v]) => `- **${k}:** ${v}`));
+  out.push("", `## ${measure.title}`, "", measure.text, "", ...measure.items.map((x) => `- ${x}`), "", `### ${measure.prompt.title}`, "", measure.prompt.text, "", "```text", measure.prompt.code, "```");
   return out.join("\n") + "\n";
 }
 const linkedMd = ({ text, link }) => text.replace(link.name, `[${link.name}](${link.url})`);
@@ -103,15 +118,16 @@ function chain(c, level = 3) {
   const branch = b ? `<h4>${b.name}</h4>${graph(b.steps.map(([k, v], i) => stop(`${k}:`, `<p>${refs(esc(v))}</p>`, i ? Math.min(i, acts) - 1 : "", i < acts ? "" : `ending end-stop${i < b.steps.length - 1 ? " dead" : ""}`, "h5")), " fork")}` : "";
   return `<article class="chain"><h${level}>${esc(c.name)}</h${level}>${c.text ? `<p>${esc(c.text)}</p>` : ""}${graph([start, ...steps])}${branch}</article>`;
 }
-const standard = ({ text, link }) => {
-  const linked = refs(domainRefs(esc(text)));
+const standard = ({ text, link }, base = "") => {
+  const linked = refs(domainRefs(esc(text), base), "", base);
   return link ? linked.replace(link.name, `<a href="${link.url}">${link.name}</a>`) : linked;
 };
-const factoryCard = (x, art = () => "") => `<article class="process"${art !== factoryNoArt ? ` id="${idOf(x.name)}"` : ""}>${art(x.name)}<h4>${esc(x.name)}</h4><p>${refs(esc(x.text))}</p></article>`;
 const factoryNoArt = () => "";
+const factoryCard = (x, art = factoryNoArt, base = "", h = "h4") => `<article class="process"${art !== factoryNoArt ? ` id="${idOf(x.name)}"` : ""}>${art(x.name)}<${h}>${esc(x.name)}</${h}><p>${refs(esc(x.text), "", base)}</p>${x.example ? `<p class="example">${esc(x.example)}</p>` : ""}</article>`;
 function layer2() {
   const { resources, differences, implementing, outcomes } = L2;
-  const section = (id, p, art = factoryNoArt) => `<section id="${id}" class="part"><h3>${p.title}</h3>${p.text ? `<p class="lead">${standard(p)}</p>` : ""}<div class="set${setKind(p.items.length)}">\n${p.items.map((x) => factoryCard(x, art)).join("\n")}</div></section>`;
+  const guide = (g) => g ? `<p class="guide">${esc(g.text).replace(g.name, `<a href="${g.html}">${g.name}</a>`)}</p>` : "";
+  const section = (id, p, art = factoryNoArt) => `<section id="${id}" class="part"><h3>${p.title}</h3>${p.text ? `<p class="lead">${standard(p)}</p>` : ""}<div class="set${setKind(p.items.length)}">\n${p.items.map((x) => factoryCard(x, art)).join("\n")}</div>${guide(p.guide)}</section>`;
   return `<section id="factory" class="layer band"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${esc(L2.text)}</p></header></section>
 ${section("resources", resources, resourceIcon)}
 ${section("differences", differences)}
@@ -121,21 +137,21 @@ ${section("outcomes", outcomes)}`;
 const setKind = (n) => (n === 1 ? " one" : n === 2 ? " two" : n === 3 || n === 6 ? " six" : n > 4 ? " many" : "");
 const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="#own">$&</a>');
 const markRule = (s) => esc(s).replace(/provenance labels|ratification rules/, "<mark>$&</mark>");
-const SECTIONS = [["areas", "Areas"], ["processes", "Processes"], ["forms", "Child forms"], ["chains", "Chains"], ["factory", "The factory"]];
-const sectionLinks = () => SECTIONS.map(([id, name]) => `<a href="#${id}">${name}</a>`).join("");
+const SECTIONS = [["#areas", "Areas"], ["#processes", "Processes"], ["#forms", "Child forms"], ["#chains", "Chains"], ["#factory", "The factory"], ["setup.html", "Setup guide"]];
+const SETUP_SECTIONS = [["./", "Framework"], ["#inputs", "Inputs"], ["#repo", "Repository"], ["#playbook", "Playbook"], ["#chains", "Operations"], ["#examples", "Examples"], ["#measure", "Measure"]];
+const navLinks = (list) => list.map(([href, name]) => `<a href="${href}">${name}</a>`).join("");
 // Clear over the top of the page, orange with the wordmark once it scrolls (site/page.js).
-const bar = () => `<div class="bar"><div><a class="home" href="#top">${wordmark()}</a><nav aria-label="Page">${sectionLinks()}</nav><a href="${REPO}">GitHub</a><button type="button" class="theme" hidden>${themeIcon()}</button></div></div>`;
-function page() {
-  return `<!doctype html>
+const bar = (list = SECTIONS, home = "#top", cls = "") => `<div class="bar${cls}"><div><a class="home" href="${home}">${wordmark()}</a><nav aria-label="Page">${navLinks(list)}</nav><a href="${REPO}">GitHub</a><button type="button" class="theme" hidden>${themeIcon()}</button></div></div>`;
+const docHead = (title, desc, canonical) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${F.title}: ${F.tagline}</title>
-<meta name="description" content="${esc(F.about)}">
-<link rel="canonical" href="${SITE}">
-<meta property="og:type" content="website"><meta property="og:url" content="${SITE}">
-<meta property="og:title" content="${F.title}"><meta property="og:description" content="${F.tagline}">
+<title>${title}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website"><meta property="og:url" content="${canonical}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${F.title}: ${F.tagline}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
@@ -143,7 +159,9 @@ function page() {
 <script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
 ${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComponent(coilTile())}`)}</style>
-</head>
+</head>`;
+function page() {
+  return `${docHead(`${F.title}: ${F.tagline}`, F.about, SITE)}
 <body id="top">
 ${ringDefs()}
 ${bar()}
@@ -166,7 +184,33 @@ ${F.chains.chains.map((c) => chain(c)).join("\n")}
 </section>
 ${layer2()}
 </main>
-<footer class="band"><nav aria-label="Sections"><a href="#top">Top</a>${sectionLinks()}</nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
+<footer class="band"><nav aria-label="Sections"><a href="#top">Top</a>${navLinks(SECTIONS)}</nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
+<script type="module">
+const LEADS = ${JSON.stringify(LEADS)};
+${read("site/page.js")}</script>
+</body>
+</html>
+`;
+}
+function setupPage() {
+  const { inputs, repo, playbook, chains, examples, measure } = S;
+  const r = (t) => refs(esc(t), "", "./");
+  const dteLink = (t) => r(t).replace(F.areas[0].link.name, `<a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a>`);
+  const sheet = (title, profile, fields) => `<article class="sheet"><h3>${esc(title)}</h3>${profile ? `<p class="profile">${esc(profile)}</p>` : ""}<dl>${fields.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${r(v)}</dd></div>`).join("")}</dl></article>`;
+  return `${docHead(`${F.title}: ${S.title}`, S.text, `${SITE}setup.html`)}
+<body id="top">
+${ringDefs()}
+${bar(SETUP_SECTIONS, "./", " sub")}
+<header class="subtop"><p class="status">${esc(S.status)}</p><h1>${esc(S.title)}</h1><p class="lead">${r(S.text)}</p><p class="back"><a href="./">&larr; Back to the Toroid framework</a></p></header>
+<main>
+<section id="inputs" class="guide-step"><h2>${esc(inputs.title)}</h2><p class="lead">${r(inputs.text)}</p><div class="set six">\n${inputs.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div></section>
+<section id="repo" class="guide-step"><h2>${esc(repo.title)}</h2><p class="lead">${r(repo.text)}</p><div class="set six">\n${repo.items.map((x) => `<article class="process"><h3>${esc(x.name)}</h3><p>${dteLink(x.text)}</p></article>`).join("\n")}</div></section>
+<section id="playbook" class="guide-step"><h2>${esc(playbook.title)}</h2><p class="lead">${r(playbook.text)}</p><div class="sheet checklist"><dl>${playbook.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${r(v)}</dd></div>`).join("")}</dl></div></section>
+<section id="chains" class="guide-step"><h2>${esc(chains.title)}</h2><p class="lead">${standard({ text: chains.text, link: L2.implementing.link }, "./")}</p><div class="set">\n${chains.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div></section>
+<section id="examples" class="guide-step"><h2>${esc(examples.title)}</h2><p class="lead">${r(examples.text)}</p><div class="set two">\n${examples.items.map((ex) => sheet(ex.name, ex.profile, ex.fields)).join("\n")}</div></section>
+<section id="measure" class="guide-step"><h2>${esc(measure.title)}</h2><p class="lead">${r(measure.text)}</p><ul class="measure-list">${measure.items.map((x) => `<li>${r(x)}</li>`).join("")}</ul><div class="prompt-block"><h3>${esc(measure.prompt.title)}</h3><p>${r(measure.prompt.text)}</p><pre class="prompt-box"><code>${esc(measure.prompt.code)}</code></pre></div></section>
+</main>
+<footer class="band"><nav aria-label="Sections"><a href="./">Framework</a><a href="#top">Top</a>${navLinks(SETUP_SECTIONS.slice(1))}</nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
 <script type="module">
 const LEADS = ${JSON.stringify(LEADS)};
 ${read("site/page.js")}</script>
@@ -175,5 +219,5 @@ ${read("site/page.js")}</script>
 `;
 }
 
-export const outputs = () => ({ "README.md": readme(), "layer-2.md": layer2Md(), "toroid.svg": icon() + "\n", "wordmark.svg": wordmark({ alone: true }) + "\n", "index.html": page() });
+export const outputs = () => ({ "README.md": readme(), "layer-2.md": layer2Md(), "setup.md": setupMd(), "toroid.svg": icon() + "\n", "wordmark.svg": wordmark({ alone: true }) + "\n", "index.html": page(), "setup.html": setupPage() });
 if (process.argv[1] === fileURLToPath(import.meta.url)) for (const [name, text] of Object.entries(outputs())) writeFileSync(new URL(name, import.meta.url), text);

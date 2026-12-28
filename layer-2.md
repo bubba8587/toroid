@@ -24,9 +24,11 @@ Six scarce resources constrain a software factory, mapping onto [ISA-95](https:/
 
 Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical process chains stay separate from your org chart, hardware, and budgets—the same chain runs in a solo shop or a regulated enterprise by changing how it’s configured in the Playbook.
 
-- **Map your inputs into the Playbook.** Start from what you actually have and owe: people and approval authority, owned and cloud computers, token and compute spend agreements, compliance obligations, and business priorities. From those inputs you set file ownership cells—splitting shared monument files that unrelated jobs collide on—along with model and computer assignments, Segregation of Duties or compensating controls for solo operators, hold points, and finite-capacity or lights-out schedules.
-- **Cover all four operations from ISA-95 Part 3.** Balance chains across Production for features, fixes, and specs; Quality for off-line Tests, independent Review, and Audit weighted by failure impact via FMEA and adjusted under ISO 2859-1 switching rules; Maintenance for Dependencies, builds, tools, and poka-yoke guardrails; and Inventory for Queue Triage, kitting context, and Docs pulled via Kanban.
-- **Make software observable for continuous improvement.** Ad-hoc AI coding is a black box—you can’t apply Lean, Theory of Constraints, or DMAIC to work you can’t measure. Because every step in Toroid is a named process recorded in Queue and Audit, cycle time, wait time, rework, and spend become measurable across any repo—letting your operations toolkit act on whichever constraint actually governs your project, whether that’s test runtime, merge contention, human sign-off, or token cost.
+- **Map your inputs into the Playbook.** Start from what you actually have and owe: people and approval authority, owned and cloud computers, token and compute spend agreements, compliance obligations, and business priorities. Those inputs determine your file cells, model and computer schedules, hold points, and Segregation of Duties.
+- **Cover all four operations from ISA-95 Part 3.** Balance chains across Production (features, fixes, specs), Quality (off-line Tests, independent Review, and Audit), Maintenance (Dependencies, builds, tools, and poka-yoke guardrails), and Inventory (Queue Triage, context kitting, and Docs).
+- **Make software observable for continuous improvement.** Ad-hoc AI coding is a black box—you can’t apply Lean, Theory of Constraints, or DMAIC to work you can’t measure. Because every step in Toroid is a named process recorded in Queue and Audit, cycle time, wait time, rework, and spend become measurable across any repository.
+
+Walk through the [Setup guide](setup.md) to inventory your inputs, map your repository into file cells, and draft your Playbook.
 
 ## Why it pays off
 

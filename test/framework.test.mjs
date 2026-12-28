@@ -70,10 +70,19 @@ test("factory resource counts match and names are unique", () => {
   assert.equal(new Set([...names, ...areas, ...Object.keys(domainOf)]).size, names.length + areas.length + Object.keys(domainOf).length);
   for (const part of [differences, implementing, outcomes]) assert.ok(part.items.length > 0, part.title);
 });
-test("the page has one h1, and no heading skips a level", () => {
-  const levels = [...outputs()["index.html"].matchAll(/<h(\d)[ >]/g)].map((m) => +m[1]);
-  assert.equal(levels.filter((l) => l === 1).length, 1);
-  levels.forEach((l, i) => assert.ok(l >= 1 && l <= 6 && (!i || l <= levels[i - 1] + 1), `heading ${i + 1}: h${levels[i - 1]} to h${l}`));
+test("the pages have one h1, and no heading skips a level", () => {
+  for (const name of ["index.html", "setup.html"]) {
+    const levels = [...outputs()[name].matchAll(/<h(\d)[ >]/g)].map((m) => +m[1]);
+    assert.equal(levels.filter((l) => l === 1).length, 1, name);
+    levels.forEach((l, i) => assert.ok(l >= 1 && l <= 6 && (!i || l <= levels[i - 1] + 1), `${name} heading ${i + 1}: h${levels[i - 1]} to h${l}`));
+  }
+});
+test("setup.html internal and cross-page anchors resolve", () => {
+  const indexIds = new Set([...outputs()["index.html"].matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const setupHtml = outputs()["setup.html"];
+  const setupIds = new Set([...setupHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, target] of setupHtml.matchAll(/href="#([^"]+)"/g)) assert.ok(setupIds.has(target), `setup.html broken anchor #${target}`);
+  for (const [, target] of setupHtml.matchAll(/href="\.\/#([^"]+)"/g)) assert.ok(indexIds.has(target), `setup.html broken cross-page anchor ./#${target}`);
 });
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);
