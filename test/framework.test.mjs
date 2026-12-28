@@ -84,6 +84,12 @@ test("setup.html internal and cross-page anchors resolve", () => {
   for (const [, target] of setupHtml.matchAll(/href="#([^"]+)"/g)) assert.ok(setupIds.has(target), `setup.html broken anchor #${target}`);
   for (const [, target] of setupHtml.matchAll(/href="\.\/#([^"]+)"/g)) assert.ok(indexIds.has(target), `setup.html broken cross-page anchor ./#${target}`);
 });
+test("sources that turned out to be about something else stay out", () => {
+  // 77582 is an identity management standard; the Wikipedia page argues for checking during production, not off-line.
+  for (const name of ["layer-2-evidence.md", "layer-2.json", "setup.json"]) {
+    assert.doesNotMatch(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), /iso\.org\/standard\/77582|Inspection_in_manufacturing/, name);
+  }
+});
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);
 });

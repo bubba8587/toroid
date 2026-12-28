@@ -78,7 +78,7 @@
       ],
       [
         "Quality gates & fault response",
-        "Place inline hold points on irreversible releases, live data, and compliance gates. Run slower Tests and Reviews off-line. Weight verification depth by failure impact (FMEA), tighten or pause chains on consecutive failures (ISO 2859-1 switching rules), and define what halts and who gets notified on systemic faults (Andon)."
+        "Place inline hold points on irreversible releases, live data, and compliance gates. Run slower Tests and Reviews off-line. Weight verification depth by failure impact (FMEA), tighten or pause chains on repeated failures (ISO 2859-1 switching rules), and define what halts and who gets notified on faults (Andon)."
       ]
     ]
   },

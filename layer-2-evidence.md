@@ -16,7 +16,7 @@ Because the published ISO/ISA standards are paywalled, this section relies on pu
 | File-ownership cells, pull buffers, and kitting | [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing), [Kanban](https://en.wikipedia.org/wiki/Kanban) |
 | Fixed vs. metered capacity, finite-capacity scheduling, lights-out runs | [Base load](https://en.wikipedia.org/wiki/Base_load), [Finite-capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/), [Lights-out manufacturing](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)) |
 | Independent approval and solo compensating controls | [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties), [Compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/) |
-| Risk-weighted verification, mandatory gates, off-line checks, and adaptive inspection | [FMEA](https://asq.org/quality-resources/fmea), [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Inspection in manufacturing](https://en.wikipedia.org/wiki/Inspection_in_manufacturing), [ISO 2859-1:2026](https://www.iso.org/standard/77582.html) |
+| Risk-weighted verification, mandatory gates, off-line checks, and adaptive inspection | [FMEA](https://asq.org/quality-resources/fmea), [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [ISO 2859-1:2026](https://www.iso.org/standard/2859-1) |
 
 ## Baseline measurements (Solenoid)
 

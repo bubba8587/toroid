@@ -33,7 +33,7 @@ Capture your shared operating rules in one place before turning on automated cha
 - **Area owners & decision scope:** Assign an owner to each of the 13 areas. State which reversible, bounded Decides an agent may make and which must escalate to a human Queue item.
 - **Cells & least privilege:** Record cell file boundaries, multi-cell lock rules, and least-privilege access—each run gets only the paths, secrets, computers, and network access its processes need.
 - **Computers, models & budgets:** Put shared hardware on one finite-capacity schedule, saturate owned computers and flat-rate plans (base load) before metered APIs (peak load), route unattended work to overnight lights-out windows, and assign model tiers to match process difficulty.
-- **Quality gates & fault response:** Place inline hold points on irreversible releases, live data, and compliance gates. Run slower Tests and Reviews off-line. Weight verification depth by failure impact (FMEA), tighten or pause chains on consecutive failures (ISO 2859-1 switching rules), and define what halts and who gets notified on systemic faults (Andon).
+- **Quality gates & fault response:** Place inline hold points on irreversible releases, live data, and compliance gates. Run slower Tests and Reviews off-line. Weight verification depth by failure impact (FMEA), tighten or pause chains on repeated failures (ISO 2859-1 switching rules), and define what halts and who gets notified on faults (Andon).
 
 ## 4. Cover all four operations
 
