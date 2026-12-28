@@ -1,6 +1,6 @@
 # Layer 2: evidence and sources
 
-*Goes with [draft 6 of layer 2](layer-2.md). Agent-made and unratified.*
+*Goes with [draft 7 of layer 2](layer-2.md). Agent-made and unratified.*
 
 ## Standards
 
@@ -14,27 +14,13 @@ These are descriptions of the standards, not their text, which is sold. **Each n
 | [COSO](https://www.wikipedia.org/wiki/Committee_of_Sponsoring_Organizations_of_the_Treadway_Commission) | Control activities include authorizations and segregation of duties | Its 17 principles |
 | [ISO 9001](https://info.advisera.com/hubfs/9001Academy/9001Academy_FreeDownloads/Clause_by_clause_explanation_of_ISO_9001_2015_EN.pdf) | Clauses 5.3 (roles), 8.5.2 (traceability) and 8.7 (nonconforming outputs) exist | What each requires |
 | [ISO 2859-1](https://www.iso.org/standard/2859-1) | The 2026 edition’s normal, tightened, reduced and skip-lot inspection, with rules for switching | The thresholds, which assume a steady series of similar lots |
-| [ISO 22400](https://www.iso.org/standard/54497.html) | It defines indicators for manufacturing operations | Whether it includes the ones used here |
 | [ISO 22468](https://www.isotc154.org/standards/iso-22468-2020/) | Value stream management, and that it covers data processes | Its method |
+| [AIAG control plan](https://aiag.org/quality/quality-core-tools/control-plan) | That a control plan carries a reaction plan with an owner | Its form |
 | [ISO 13053](https://www.iso.org/standard/52901.html) | It sets out the DMAIC phases | Its detail |
 
-## Sources
+## Patterns
 
-Mostly encyclopedias, glossaries and trade articles. Check the original texts before ratifying.
-
-- **Resources:** [renewable and nonrenewable resources](https://link.springer.com/chapter/10.1007/978-3-662-00074-8_7), [job-shop scheduling](https://www.wikipedia.com/wiki/Job-shop_problem), [inventory carrying cost](https://en.wikipedia.org/wiki/Economic_order_quantity), [lead time](https://leanconstruction.org/blog/key-definitions-cycle-time-lead-time-takt-time/), [make or buy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/make-or-buy-decisions)
-- **Price:** [cost of delay](https://en.wikipedia.org/wiki/Cost_of_delay), [shadow price](https://pubsonline.informs.org/doi/fpi/10.1287/inte.12.2.61)
-- **Layout:** [production flow analysis](https://www.brainkart.com/article/Production-Flow-Analysis_6419/), [monument](https://www.lean.org/lexicon-terms/monument/), [final assembly and feeder lines](https://www.wikipedia.org/wiki/Feeder_line_(manufacturing)), [5S](https://asq.org/quality-resources/lean/five-s-tutorial)
-- **Lot size:** [economic production quantity](https://en.wikipedia.org/wiki/Economic_production_quantity), [lot size and quality (Porteus, 1986)](https://pubsonline.informs.org/doi/fpi/10.1287/opre.34.1.137), [SMED](https://leanproduction.com/smed), [lot splitting](https://www.eng.buffalo.edu/~nagi/papers/IJPE-SGD.pdf)
-- **Preparation:** [kanban](https://www.wikipedia.org/wiki/Kanban), [kitting](https://www.ease.io/blog/kitting-in-manufacturing/)
-- **Flow:** [theory of constraints](https://leanproduction.com/theory-of-constraints), [drum-buffer-rope](https://www.bdc.ca/en/articles-tools/operations/operational-efficiency/production-planning-drum-buffer-rope), [Kingman’s formula](https://en.wikipedia.org/wiki/Kingman%27s_formula)
-- **Inspection:** [unpaced lines and buffers](https://www.allaboutlean.com/mixed-model-sequencing-5/), [off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [self-checks and successive checks](https://www.championx.com/resource-library/improving-quality-successive-checks/), [poka-yoke](https://mag.toyota.co.uk/poka-yoke/), [economic inspection interval](https://cris.iucc.ac.il/en/publications/economic-design-of-offline-inspections-for-a-batch-production-pro/), [material on hold](https://tulip.co/blog/material-review-board/), [hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [the 171 projects](https://arxiv.org/abs/1609.04886), [Deming’s third point](https://curiouscat.com/management/deming/ceasedependanceonmassinspection)
-- **Sheets and method:** [routing and route sheets](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2345383.html), [control plan and reaction plan](https://aiag.org/quality/quality-core-tools/control-plan), [methods engineering](https://www.wikipedia.com/wiki/Methods_engineering), [activity-based costing](https://www.shopify.com/blog/activity-based-costing), [first-pass yield](https://en.wikipedia.org/wiki/First-pass_yield)
-
-Used from general knowledge, with no source yet: finite capacity, standard cost, the six method study steps in that order.
-- **Goals and demand:** [product-process matrix](https://en.wikipedia.org/wiki/Hayes-Wheelwright_matrix), [make-to-stock and make-to-order](https://www.wikipedia.org/wiki/Order_fulfilment), [fast tracking](https://www.pmi.org/learning/library/fast-tracking-projects-save-time-3847)
-- **People and authority:** [RACI](https://en.wikipedia.org/wiki/Responsibility_assignment_matrix), [delegation of authority](https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/), [segregation of duties](https://wikipedia.com/wiki/Separation_of_duties), [compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/)
-- **Equipment and agreements:** [finite capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/), [lights-out production](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)), [level and chase strategies](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/aggregate-planning), [take-or-pay](https://ideas.repec.org/h/spr/oprchp/978-3-319-00795-3_59.html), [rough-cut capacity planning](https://docs.oracle.com/en/applications/jd-edwards/supply-chain-manufacturing/9.2/eoarp/understanding-capacity-planning.html), [lot traceability](https://www.siemens.com/en-us/technology/lot-traceability/)
+Each pattern’s source is in [production.json](production.json). Most are encyclopedias, glossaries and trade articles, so they need checking against original texts before layer 2 is ratified.
 
 ## Measurements from one project
 
@@ -70,7 +56,7 @@ By the same formula, starting at 16k in place of 61k to 68k would have saved the
 | Preparation: setup | An agent with only its chain’s tools started at 16,000 tokens. General ones started at 61,000 to 68,000 |
 | Preparation: kanban | A script cut 249 items to 50 worth checking, and kept all 3 known to be finished |
 | Inspection: cost | In one long session, turns that ran tests were at most 32% of the token cost and 48% of the time spent waiting on tools. The 43 runs caught 5 real defects |
-| Inspection: rework | A study of 171 software projects found no consistent sign that issues fixed later took more effort |
+| Inspection: rework | [A study of 171 software projects](https://arxiv.org/abs/1609.04886) found no consistent sign that issues fixed later took more effort |
 
 **Test turns are an upper bound,** since a turn that also did other work is counted whole.
 

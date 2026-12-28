@@ -1,0 +1,14 @@
+{
+  "name": "A solo developer",
+  "goals": ["responsiveness", "cost", "reliability", "agility", "assets"],
+  "obligations": [],
+  "people": [{ "name": "Sam", "hours": 10, "accountable": ["every area"] }],
+  "authority": { "ratifies": "Sam" },
+  "equipment": [{ "name": "the laptop", "kind": "local", "hours": 100, "idle": "overnight" }],
+  "agreements": [{ "for": "the AI subscription", "type": "flat" }],
+  "material": { "repositories": ["app"], "history": true, "monuments": [] },
+  "demand": [
+    { "chain": "Fix agent, using Decision Tree Engineering (DTE)", "area": "Functional code", "arrives": "bursts", "alike": false, "canWait": false, "due": "", "permanent": ["a release"], "week": { "runs": 15, "personMinutes": 5, "computerMinutes": 20 } },
+    { "chain": "Dependencies agent", "area": "Dependencies", "arrives": "steady", "alike": true, "canWait": true, "due": "", "permanent": [], "week": { "runs": 1, "personMinutes": 20, "computerMinutes": 60 } }
+  ]
+}

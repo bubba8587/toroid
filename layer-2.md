@@ -1,194 +1,171 @@
 # Layer 2: production
 
-*Draft 6, 2026-12-28. Agent-made and unratified. `framework.json` and the site are unchanged. Sources and measurements: [layer-2-evidence.md](layer-2-evidence.md).*
+*Draft 7, 2026-12-28. Agent-made and unratified. `framework.json` and the site are unchanged. Built from [production.json](production.json) by `node tools/layer-2.mjs`. What’s been checked: [layer-2-evidence.md](layer-2-evidence.md).*
 
 Layer 1 is the logic: the areas, the processes and the rules for chaining them. Everyone gets the same one.
 
-Layer 2 turns that logic into *your* factory. You bring what you have and what you want. Established operations patterns say what follows from it. Out come your Playbook and your chains, set up on purpose instead of ad hoc.
+Layer 2 turns that logic into *your* factory. You say what you want and what you have. Proven operations patterns settle the rest. Out come your Playbook and your chains, set up on purpose instead of ad hoc.
 
-> **What you have and want + Layer 1’s logic + proven patterns → your Playbook and chains**
+> **What you want and have + Layer 1’s logic + proven patterns → your Playbook and chains**
+
+It runs: `node tools/derive.mjs examples/solo.json`
 
 ## What it stands on
 
-Factories solved this problem long ago and wrote the answers down. Layer 2 borrows from the standards instead of inventing.
-
-| Standard | What it’s for | What Layer 2 takes from it |
+| Standard or framework | What it’s for | What Layer 2 takes |
 |---|---|---|
-| **ISA-95** (IEC 62264) | Connecting a business to its factory floor | The four parts below |
-| **ISA-88** (IEC 61512) | Batch production | Keeping the recipe apart from the equipment, in four levels |
-| **SCOR** | Supply chain performance | How to state a goal |
-| **COSO** | Internal control | Who may approve what |
-| **ISO 9001** | Quality management | What to record, and what to do with work that fails |
-| **ISO 2859-1** | Inspection by sampling | How often to inspect |
-| **ISO 22400, ISO 22468** | Performance indicators, value streams | How to measure a factory and see where work waits |
-| **ISO 13053** (Six Sigma) | Process improvement | The improvement cycle |
+| **ISA-95** (IEC 62264) | Exchanging information between a business and its plants | Four kinds of it: capability, definition, schedule and performance |
+| **ISA-88** (IEC 61512) | Batch production | Keeping a recipe apart from the equipment that runs it |
+| **SCOR** | Supply chain performance | Five ways to say what you want |
+| **COSO** | Internal control | Authority and segregation of duties |
+| **ISO 9001** | Quality management | Traceability and records |
+| **ISO 2859-1** | Inspection by sampling | When to inspect more closely, and when to ease off |
+| **AIAG control plan** | Automotive quality | The control plan and its reaction plan |
+| **ISO 22468, ISO 13053** | Value streams, Six Sigma | How to measure a factory and improve it |
 
-Borrowing from a standard isn’t the same as conforming to it. Nothing here certifies anyone.
+Borrowing from a standard isn’t conforming to it. Nothing here certifies anyone.
 
-## The four parts
+## From logic to a running agent
 
-From ISA-95’s split of operations into capability, definition, schedule and performance:
-
-| Part | Question | What you do |
-|---|---|---|
-| **1. Capability** | What do we have, and what do we want? | Write it down |
-| **2. Definition** | How should our work be done? | Derive it from the patterns |
-| **3. Schedule** | Does it fit? | Check the load against capacity |
-| **4. Performance** | How did it go? | Measure, find the constraint, improve |
-
-**Two rules hold it together:**
-
-- **Every setting names the input and the pattern it came from.** One that can’t is ad hoc.
-- **When an input changes, derive again whatever named it.** A new hire, a new contract or a faster machine changes the factory.
-
-In the patterns, a bold term is an established one from manufacturing, operations or internal control. *Area* always means one of Toroid’s 13, not ISA-95’s use of the word.
-
-## 1. Capability: what you bring
-
-| Input | Write down |
-|---|---|
-| **Goals** | Which of SCOR’s five comes first: **reliability** (done right), **responsiveness** (done fast), **agility** (copes with change), **cost** or **assets** (what you own is well used). How good is good enough for the rest. Deadlines |
-| **Demand** | The kinds of work, how often each comes, and how alike they are |
-| **People** | Who, for how many hours, and what each is good at |
-| **Authority** | Who is accountable for each area, who may decide what, and up to what amount |
-| **Equipment** | Local and rented computers, what each can run, and who shares it |
-| **Agreements** | How you pay for tokens, computers, services and contractors: flat, metered or committed, with their limits |
-| **Material** | The repositories and files, and the record of past work on them |
-| **Obligations** | Laws, contracts and standards you must be able to show you met |
-
-A solo developer can fill this in on one page. A company already has most of it, in its org chart, its contracts and its budget.
-
-## 2. Definition: what follows from it
-
-ISA-88 keeps a recipe apart from the equipment that runs it, so one recipe can run in many plants. A chain goes through the same four levels:
+ISA-88 moves a recipe through four levels, so one recipe can run in many plants. A chain does the same.
 
 | ISA-88 | Here | What it knows |
 |---|---|---|
-| **General recipe** | A chain in Layer 1’s terms | The processes, areas and order. Nothing about you |
-| **Site recipe** | That chain, under your Playbook | Your areas, your people and who may Decide |
-| **Master recipe** | That chain, with its route sheet and control plan | Your equipment, agreements and limits |
+| **General recipe** | A chain in Layer 1’s terms | Processes, areas and order. Nothing about you |
+| **Site recipe** | That chain under your Playbook | Your people, authority and obligations |
+| **Master recipe** | That chain with a route sheet and a control plan | Your kinds of equipment, your agreements and limits |
 | **Control recipe** | One run | This bug, this commit, today |
 
-So Layer 1 is the general recipe, and Layer 2 is how you get to a master recipe. Buy a new machine and only the master recipe changes. Change who’s in charge and only the site recipe does, and what’s built on it.
+Layer 2 may move a step into a chain of its own. It never drops one.
 
-To derive them, find the rows below that describe you. Each names a pattern and what it sets.
+## 1. Say what you want and have
 
-### Goals and demand
-
-| If | Use | Which sets |
+| | | Write down |
 |---|---|---|
-| Work is varied and rarely repeats | **Job shop** | A few general chains, each started by a person |
-| The same work keeps coming | **Batch** or **line** production | A chain for each kind, with its own trigger |
-| Requests must be met fast, and are predictable | **Make-to-stock** | Work Triaged and prepared before anyone asks |
-| Requests are one of a kind | **Make-to-order** | Nothing prepared ahead. The request is the trigger |
-| Responsiveness comes first | **Fast tracking** | Start the next job before the last is inspected, where rework is cheap |
-| Cost comes first | **Economic lot sizing** | Lots big enough to be worth their setup |
-| Reliability comes first | **Hold points** | Work stops until it’s inspected |
-| Agility comes first | **SMED** | Light setup and small lots, so a chain can change direction cheaply |
+| **What you want** | Goals | The order these matter to you: reliability (done right), responsiveness (done fast), agility (copes with change), cost, assets (what you pay for gets used) |
+|  | Obligations | Laws, contracts and standards. For each: does it need independent approval, a record of each change, and for how long? Does it cover data only some equipment may hold? |
+|  | Demand | For each kind of work: how it arrives, whether the items are alike, whether it can wait, any dates you’ve promised, and what in it can’t be undone |
+| **What you have** | People | Who, for how many hours a week, and which areas each is accountable for |
+|  | Authority | Who Ratifies |
+|  | Equipment | Each computer: local or rented, hours a week, when it sits idle, and whether it may hold protected data |
+|  | Agreements | For tokens, computers and services: flat with a limit, paid by use, or a committed minimum |
+|  | Material | The repositories, whether there’s a record of past work, and any file nearly every job changes |
 
-### People and authority
+A solo developer can fill this in on one page. A company already has most of it, in its org chart, contracts and budget. The two files in [examples](examples) show the form.
 
-| If | Use | Which sets |
-|---|---|---|
-| Anyone might ask “who owns this?” | **RACI** | One accountable owner for each area |
-| Decisions differ in size or risk | **Delegation of authority** | Which Decides an agent makes, which a person makes, and who |
-| No one should approve their own work | **Segregation of duties** | The chain that changes something isn’t the chain that Proves it |
-| There’s only one of you | **Compensating controls** | A separate agent Reviews, and you spot-check |
-| Work piles up waiting for a person | **Drum-buffer-rope** | A short queue for them, and new work held back while it’s full |
-| A skill is needed now and then | **Subcontracting** | A paid reviewer or designer, at named steps |
+## 2. Derive the settings
 
-### Equipment and agreements
+**Each setting takes the first row that’s true.** Where it says *all that apply*, it takes every one. The rows are always in this order:
 
-| If | Use | Which sets |
-|---|---|---|
-| Several chains share one computer | **Finite-capacity scheduling** | One queue for it, and an order |
-| It sits idle at night | **Lights-out production** | Long unattended chains, such as full test runs, go there |
-| You pay a flat rate with a limit | **Level strategy** | Steady use, with a queue of low-priority work to fill the gaps |
-| You pay by use | **Chase strategy** | Spending follows the work, up to a set authority |
-| You’ve committed to a minimum | **Take-or-pay** | Steady work goes there first. Only peaks go elsewhere |
-| You could build it, buy it or hire it | **Make or buy** | A recorded Decide for each dependency and service |
+1. Obligations, promised dates included
+2. What can’t be undone
+3. Your goals, in your order
+4. What you have and what arrives
+5. The default
 
-### Material
+So a goal can never override an obligation, and two patterns can never both win.
 
-| If | Use | Which sets |
-|---|---|---|
-| Agents get in each other’s way | **Production flow analysis**, then **cells** | Files grouped by which ones past work changed together, each with its own queue |
-| Nearly every job changes one file | Break up the **monument** | A Split, or that file made once at merge |
-| Agents spend their effort finding things | **Kitting** and **5S** | What each chain is handed, and a chain that Prunes and Deduplicates |
-| A chain often finds nothing to do | **Kanban** | A cheap signal that says whether there’s work, and how much |
+### Playbook
 
-### Inspection
+Set once, and shared by every chain.
 
-| If | Use | Which sets |
-|---|---|---|
-| Testing or review is slower than the work | **Off-line inspection** | Its own chain, with a buffer of uninspected work before it |
-| A chain keeps passing, or starts failing | **Switching rules** (ISO 2859-1) | Normal inspection to start. Less often after a run of passes, more often after failures |
-| The frontline can check something in seconds | **Self-check** | It’s part of the working chain |
-| A mistake can be made impossible | **Poka-yoke** | A permission or a hook, not an instruction |
-| You must show how something came to be | **Lot traceability** | Provenance recorded per item, not per file |
-| Something can’t be undone | **Hold point** | A person or a separate chain releases it |
-| A check fails | **Reaction plan** | What stops, who’s told and which chain fixes it |
+| Setting | When | It’s set to | Pattern |
+|---|---|---|---|
+| **Area owners** | There’s only one of you | *you* is accountable for every area | [RACI](https://en.wikipedia.org/wiki/Responsibility_assignment_matrix) |
+|  | By default | One accountable person for each area: *you* | [RACI](https://en.wikipedia.org/wiki/Responsibility_assignment_matrix) |
+| **Who Decides** (all that apply) | Something in it can’t be undone | The area’s owner Decides what can’t be undone: *those things* | [Delegation of authority](https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/) |
+|  | By default | Agents Decide what can be undone, inside one area. *Whoever you named* Ratifies | [Delegation of authority](https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/) |
+| **Cells** (all that apply) | Nearly every job changes one file | Take *that file* out of the way: Split it, or make it once at merge | [Monument](https://www.lean.org/lexicon-terms/monument/) |
+|  | There’s a record of past work | Group files by which ones past work changed together | [Production flow analysis](https://www.brainkart.com/article/Production-Flow-Analysis_6419/) |
+|  | By default | Each group is a cell with its own queue. With no record yet, start with one for each repository | [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing) |
+| **Spending** (all that apply) | You’ve committed to a minimum | Steady work fills *what you committed to* first. Only peaks go elsewhere | [Base load and peak load](https://world-kinect.com/news-insights/energy/planning-peak-load-how-organizations-manage-energy-procurement) |
+|  | You pay a flat rate with a limit | Use *it* evenly, and keep low-priority work ready to fill the gaps | [Level strategy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/aggregate-planning) |
+|  | You pay by use | Spend on *it* follows the work | [Chase strategy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/aggregate-planning) |
+|  | By default | The owner sets a limit on each, and Decides anything over it | [Delegation of authority](https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/) |
+| **Retention** | An obligation needs a record of each change | Keep the record of each change for *as long as it says* | [Retention schedule](https://en.wikipedia.org/wiki/Retention_schedule) |
+|  | By default | Keep what version control keeps | [Retention schedule](https://en.wikipedia.org/wiki/Retention_schedule) |
 
-**In software, rework is usually cheap.** Bad code is patched, not scrapped, so inspecting later is often right. Keep a hold point where it isn’t: when other work will be stacked on it, when a person would have to look twice, and when it can’t be undone.
+### Route sheet
 
-**When two patterns pull apart, the goals decide.** Fast tracking and hold points disagree. Whichever goal comes first settles it, and the choice is a Decide with its reason.
+One for each chain: how the work moves.
 
-## 3. Schedule: does it fit?
+| Setting | When | It’s set to | Pattern |
+|---|---|---|---|
+| **Cell** | By default | One run to a cell at a time. It holds that cell’s files until its work is merged | [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing) |
+| **Release** | Cost or assets is your first goal, and the items are alike | Start when a full lot is waiting | [Reorder point](https://en.wikipedia.org/wiki/Reorder_point) |
+|  | By default | Start when an item arrives | [Make-to-order](https://www.wikipedia.org/wiki/Order_fulfilment) |
+| **Lot size** | Cost or assets is your first goal, and the items are alike | As many items as balance setup against the cost of carrying more, and no more than one run finishes well | [Economic production quantity](https://en.wikipedia.org/wiki/Economic_production_quantity) |
+|  | By default | One item | [One-piece flow](https://en.wikipedia.org/wiki/Continuous-flow_manufacturing) |
+| **Kit** | The work touches protected data | The item, its rulings and the cell’s files, with protected data left out | [Kitting](https://www.ease.io/blog/kitting-in-manufacturing/) |
+|  | By default | The item, the rulings that govern it and the files of its cell | [Kitting](https://www.ease.io/blog/kitting-in-manufacturing/) |
+| **Work center** | The work touches protected data | *cleared equipment*, and nowhere else | [Finite-capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/) |
+|  | A computer sits idle at known times, and the work can wait | *that computer, then*, unattended | [Lights-out production](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)) |
+|  | You’ve committed to a minimum | *what you committed to* first, then whatever is paid by use | [Base load and peak load](https://world-kinect.com/news-insights/energy/planning-peak-load-how-organizations-manage-energy-procurement) |
+|  | By default | *your equipment*, with one queue for every chain that uses it | [Finite-capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/) |
+| **Queue order** | The work has due dates you’ve agreed to | The earliest due first | [Earliest due date](https://en.wikipedia.org/wiki/Earliest_due_date) |
+|  | Responsiveness is your first goal | The quickest first | [Shortest processing time](https://en.wikipedia.org/wiki/Shortest_job_next) |
+|  | By default | The oldest first | [First come, first served](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)) |
+| **Staffing** (all that apply) | An obligation needs independent approval | Someone who didn’t ask for or make the change approves it | [Segregation of duties](https://wikipedia.com/wiki/Separation_of_duties) |
+|  | Something in it can’t be undone | *owner* Decides: *those things* | [Delegation of authority](https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/) |
+|  | By default | Agents do the rest, and any step layer 1 gives a person stays theirs | [Delegation of authority](https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/) |
 
-**Rough-cut capacity planning** checks a plan against the resources most likely to run out, before anyone builds it.
+### Control plan
 
-1. Give each chain a **bill of resources**: what one run takes.
-2. Multiply by how often it runs.
-3. Compare with what you have.
+One for each chain: how the work is checked.
 
-Layer 1’s processes already say what a chain will take:
+| Setting | When | It’s set to | Pattern |
+|---|---|---|---|
+| **Self-check** | By default | Whatever the run can check in seconds, before it hands over | [Self-check](https://www.championx.com/resource-library/improving-quality-successive-checks/) |
+| **Inspector** | An obligation needs independent approval | A chain that whoever made the change doesn’t control | [Segregation of duties](https://wikipedia.com/wiki/Separation_of_duties) |
+|  | There’s only one of you | A separate agent, and *owner* spot-checks its work | [Compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/) |
+|  | By default | A separate chain, with another accountable owner where there is one | [Segregation of duties](https://wikipedia.com/wiki/Separation_of_duties) |
+| **When** | An obligation needs independent approval | Before merge | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/) |
+|  | Reliability is your first goal | Before merge | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/) |
+|  | By default | After merge, while the next job runs | [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection) |
+| **How closely** | An obligation needs independent approval | Every change, fully | [100% inspection](https://en.wikipedia.org/wiki/Acceptance_sampling) |
+|  | It arrives steadily, and the items are alike | Start at normal. Tighten after repeated failures, and ease off only after a long run of passes. A new model, chain or Playbook goes back to normal | [Switching rules](https://www.iso.org/standard/2859-1) |
+|  | By default | Every change. The items are too unlike to sample | [100% inspection](https://en.wikipedia.org/wiki/Acceptance_sampling) |
+| **Hold points** (all that apply) | The work touches protected data | Before anything touches protected data | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/) |
+|  | Something in it can’t be undone | Before *those things* | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/) |
+|  | By default | Before other work is stacked on something uninspected | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/) |
+| **Reaction plan** (all that apply) | Something in it can’t be undone | If it’s already out, *owner* Decides what to do | [Reaction plan](https://aiag.org/quality/quality-core-tools/control-plan) |
+|  | By default | Stop that cell, tell *owner*, and put the fix first in its queue. Revert if the fix can’t be quick | [Andon](https://mag.toyota.co.uk/jidoka-toyota-production-system/) |
+| **Records** | An obligation needs a record of each change | Who made, inspected and approved each change, kept for *as long as it says* | [Traceability](https://www.siemens.com/en-us/technology/lot-traceability/) |
+|  | By default | Provenance as layer 1 has it, by file | [Traceability](https://www.siemens.com/en-us/technology/lot-traceability/) |
 
-| Processes | Mostly take | And |
-|---|---|---|
-| **Learn** | Tokens | Change nothing, so any number can run at once |
-| **Choose** | A person, if a human Decides | Make everything after them wait |
-| **Balance, Refine** | The files they change | Take turns. Split makes more files to work on, and Deduplicate fewer |
+**Why testing sits off-line by default.** Agents work at the speed of thought, tests at the speed of a computer, and review at the speed of a person. Tie them together and everything runs at the slowest pace. In software a defect is patched, not scrapped, so finding it a little later usually costs about the same. The hold points cover the cases where it doesn’t.
 
-Agents themselves are rarely what runs out. They’re labor you can add in seconds, for the price of their tokens. It’s usually people, files or a shared computer.
+## 3. Check that it fits
 
-If it doesn’t fit, in this order: **need less** (a signal, a kit, a smaller lot), **move it** (off hours, a different machine), **add more** (rent, subcontract), or **plan for less**.
+A schedule is only real if there’s capacity for it. **Rough-cut capacity planning** checks the few resources most likely to run out:
 
-## What comes out
+1. For each chain, estimate what one run takes of a person and of a computer. Guess the first time, then measure.
+2. Multiply by the runs in a week.
+3. Compare with the hours you have.
 
-**Your Playbook** holds what every chain shares: area owners, who may Decide what, ratification rules, cells, spending rules and reaction plans.
-
-**Each chain** keeps Layer 1’s trigger, processes, areas and config, and gains two sheets:
-
-| Route sheet | Comes from |
+| Layer 1’s processes | Mostly take |
 |---|---|
-| **Cell:** the files it holds | Material |
-| **Lot size:** how much one run takes on | Goals, agreements |
-| **Signal:** what says there’s work | Demand |
-| **Kit:** what it’s handed | Material |
-| **Work center:** where it runs, and when | Equipment, agreements |
-| **Staffing:** which steps a person does | People, authority |
+| **Learn** | Tokens, plus a computer if something runs, and a person if a person does it. They change nothing, so they never wait for a file |
+| **Choose** | A person, if a human Decides, and everything after it waits |
+| **Balance, Refine** | A turn on each file they change. Split makes more files to work on. Deduplicate makes fewer |
 
-| Control plan | Comes from |
-|---|---|
-| **Self-check:** what it checks itself | Equipment |
-| **Inspection:** what’s checked, by whom and how often | Goals, equipment |
-| **Hold points:** what must be released | Authority, obligations |
-| **Reaction plan:** what happens on a failure | People, authority |
-| **Records:** what must be kept, for how long | Obligations |
+Agents themselves rarely run out. They’re labor you can add in seconds for the price of their tokens.
 
-## 4. Performance: how did it go?
+**If it doesn’t fit,** try these in order: need less of the resource, move the work to idle hours, add capacity by renting or **subcontracting**, or plan for less.
 
-Improvement is a chain too. It follows Six Sigma’s **DMAIC** cycle, and it’s made of Layer 1 processes.
+## 4. Improve it
+
+Improvement is a chain too. It follows Six Sigma’s **DMAIC**.
 
 | Phase | Processes | Do |
 |---|---|---|
-| **Define** | Search, Decide | Pick the goal that’s being missed |
-| **Measure** | Observe | Draw the **value stream**: each step, how long it takes and how long work waits before it |
-| **Analyze** | Observe, Search, Prove | Find the **constraint**, the step everything else waits on, and why |
-| **Improve** | Ponder, Decide, Revise | Change one setting. Name the pattern it came from |
-| **Control** | Observe, Prove | Did it help? Keep it or Revert it. Then start again, because the constraint moves |
+| **Define** | Observe, Search, Decide | Pick the goal that’s being missed |
+| **Measure** | Observe | Draw the **value stream**: each step, how long it takes, and how long work waits before it |
+| **Analyze** | Search, Prove | Find the **constraint**, the step everything else waits on |
+| **Improve** | Ponder, Decide, Revise, Observe, Prove | Change one input or one setting. Revert it if it didn’t help |
+| **Control** | Revise, Observe | Update the sheets, and keep watching |
 
-Pick a few indicators, each tied to a goal:
+Then start again. By the **theory of constraints**, easing one constraint only moves it.
 
 | Goal | Watch |
 |---|---|
@@ -196,34 +173,43 @@ Pick a few indicators, each tied to a goal:
 | Responsiveness | **Lead time,** split into working and waiting |
 | Agility | How long it takes to switch to something urgent |
 | Cost | Spend for each finished item |
-| Assets | How much of what you already pay for goes unused |
+| Assets | How much of what you pay for goes unused |
 
-**When a measured result disagrees with a pattern, the result wins,** and the setting records why.
+- **When an input changes, derive again.** A new hire, a new contract or a new kind of machine changes the factory.
+- **When a measured result disagrees with a rule, the result wins.** Record the exception and why. Exceptions that keep turning up mean the rule is wrong.
 
-## Two factories, one chain
+## One chain, two factories
 
-Both start from Layer 1’s *Fix agent*: a bug comes in, and it’s Searched, Observed, Proven, Decided, Fixed and Reviewed. The sequence is the same. The factories aren’t.
+Layer 1’s *Fix agent*, derived for each file in [examples](examples). These are the settings that came out different, each with its reason in italics.
 
-| | A solo developer | A 40-person company |
+|  | A solo developer | A 40-person company |
 |---|---|---|
-| **Goals** | Responsiveness first | Reliability first, with proof |
-| **People** | One, two hours a day | Six teams, a security lead |
-| **Equipment** | A laptop | A shared pool of rented computers |
-| **Agreement** | A flat subscription with a limit | A yearly commitment, then metered |
-| **Obligations** | None | Yearly audits |
-| | | |
-| **Cell** | Whole project, two or three cells | One per team |
-| **Work center** | The laptop. Full tests run overnight (**lights-out**) | The committed pool first, metered at peaks (**take-or-pay**) |
-| **Staffing** | Agents Decide fixes. The developer Decides only what changes the product (**delegation of authority**) | Agents Decide small fixes. The team’s owner Decides the rest (**RACI**) |
-| **Inspection** | A separate agent, after the next job has started (**compensating controls, fast tracking**) | A chain the author’s team doesn’t control, before merge (**segregation of duties**) |
-| **How often** | Eases off while fixes keep passing (**switching rules**) | The same, but never below what the audit needs |
-| **Hold points** | Release | Merge, and anything touching customer data |
-| **Records** | The commit log | Provenance for every change (**lot traceability**) |
-| **Likely constraint** | The developer’s two hours | Review, at every merge |
+| **Kit** | The item, the rulings that govern it and the files of its cell. *By default* | The item, its rulings and the cell’s files, with protected data left out. *The work touches protected data* |
+| **Work center** | The laptop, with one queue for every chain that uses it. *By default* | The reserved servers, and nowhere else. *The work touches protected data* |
+| **Queue order** | The quickest first. *Responsiveness is your first goal* | The earliest due first. *The work has due dates you’ve agreed to* |
+| **Staffing** | Sam Decides: a release. *Something in it can’t be undone*<br>Agents do the rest, and any step layer 1 gives a person stays theirs. *By default* | Someone who didn’t ask for or make the change approves it. *An obligation needs independent approval*<br>Engineering lead Decides: a release and a change to live data. *Something in it can’t be undone*<br>Agents do the rest, and any step layer 1 gives a person stays theirs. *By default* |
+| **Inspector** | A separate agent, and Sam spot-checks its work. *There’s only one of you* | A chain that whoever made the change doesn’t control. *An obligation needs independent approval* |
+| **When** | After merge, while the next job runs. *By default* | Before merge. *An obligation needs independent approval* |
+| **How closely** | Every change. The items are too unlike to sample. *By default* | Every change, fully. *An obligation needs independent approval* |
+| **Hold points** | Before a release. *Something in it can’t be undone*<br>Before other work is stacked on something uninspected. *By default* | Before anything touches protected data. *The work touches protected data*<br>Before a release and a change to live data. *Something in it can’t be undone*<br>Before other work is stacked on something uninspected. *By default* |
+| **Reaction plan** | If it’s already out, Sam Decides what to do. *Something in it can’t be undone*<br>Stop that cell, tell Sam, and put the fix first in its queue. Revert if the fix can’t be quick. *By default* | If it’s already out, Engineering lead Decides what to do. *Something in it can’t be undone*<br>Stop that cell, tell Engineering lead, and put the fix first in its queue. Revert if the fix can’t be quick. *By default* |
+| **Records** | Provenance as layer 1 has it, by file. *By default* | Who made, inspected and approved each change, kept for 7 years. *An obligation needs a record of each change* |
+
+| Does it fit? | A solo developer | A 40-person company |
+|---|---|---|
+| **People** | Needs 2 hours a week, has 10 | Needs 36 hours a week, has 60 |
+| **Computers** | Needs 6 hours a week, has 100 | Needs 55 hours a week, has 2500 |
 
 ## Where the analogy breaks
 
 - **Material copies for free.** Any number of runs can Learn from one original.
-- **There’s almost no scrap,** so “cease dependence on inspection” carries over badly.
+- **There’s almost no scrap.** Deming’s “cease dependence on inspection” assumes a defect wastes the part.
 - **Runs don’t learn from practice.** Only the Playbook and the chains get better.
-- **Holding material costs the worker.** The more a run has read, the more every later step costs it.
+- **Holding material costs the worker.** The more a run has read, the more each later step costs it.
+
+## Not covered yet
+
+- An urgent job that interrupts (**expediting**), and a limit or outage in the middle of a run.
+- Which model does which step.
+- Checking each token agreement’s limit against the load, as people and computers are.
+- Lots of more than one item in either example, since neither puts cost first.

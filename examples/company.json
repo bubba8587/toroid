@@ -1,0 +1,25 @@
+{
+  "name": "A 40-person company",
+  "goals": ["reliability", "cost", "responsiveness", "assets", "agility"],
+  "obligations": [{ "name": "a yearly audit", "independent": true, "traced": true, "keep": "7 years", "protects": "customer data" }],
+  "people": [
+    { "name": "Product lead", "hours": 20, "accountable": ["Decisions", "Specs", "UX/User Flow", "Queue"] },
+    { "name": "Engineering lead", "hours": 25, "accountable": ["Functional code", "Tests", "Tools/scripts", "Docs", "Pure Visuals"] },
+    { "name": "Security lead", "hours": 15, "accountable": ["Playbook", "Audit", "Dependencies", "Builds and releases"] }
+  ],
+  "authority": { "ratifies": "Product lead" },
+  "equipment": [
+    { "name": "the reserved servers", "kind": "rented", "hours": 500, "cleared": true },
+    { "name": "servers rented by the hour", "kind": "rented", "hours": 2000 }
+  ],
+  "agreements": [
+    { "for": "the reserved servers", "type": "committed" },
+    { "for": "servers rented by the hour", "type": "metered" },
+    { "for": "AI tokens", "type": "metered" }
+  ],
+  "material": { "repositories": ["web", "api", "billing"], "history": true, "monuments": ["the shared schema file"] },
+  "demand": [
+    { "chain": "Fix agent, using Decision Tree Engineering (DTE)", "area": "Functional code", "arrives": "steady", "alike": false, "canWait": false, "due": "agreed with the customer", "permanent": ["a release", "a change to live data"], "protected": true, "week": { "runs": 80, "personMinutes": 25, "computerMinutes": 30 } },
+    { "chain": "Dependencies agent", "area": "Dependencies", "arrives": "steady", "alike": true, "canWait": true, "due": "", "permanent": ["a release"], "week": { "runs": 10, "personMinutes": 15, "computerMinutes": 90 } }
+  ]
+}
