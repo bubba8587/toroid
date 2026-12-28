@@ -26,9 +26,9 @@ A software project breaks into 13 areas, listed in order of importance. They’r
 
 Toroid recommends [Decision Tree Engineering (DTE)](https://github.com/bubba8587/decision-tree-engineering) to structure hierarchical decisions. It includes the Python tools you can vendor into your repo.
 
-## Live product operations
+## Operations and usage
 
-Toroid covers building and maintaining software products—not deploying, hosting, or running them in production. Your live product operations should feed incidents, metrics, and customer feedback into the factory’s Queue or Docs areas.
+This software factory framework is intended for building and maintaining software products. It does not cover those products’ deployment, service or other aspects of live operations. Your operations should send any relevant items to the factory’s Queue or Docs areas.
 
 ## Processes
 

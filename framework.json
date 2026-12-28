@@ -20,8 +20,8 @@
     { "name": "Queue", "owns": "Actionable content", "example": "Features, bugs, testable predictions" }
   ],
   "operations": {
-    "title": "Live product operations",
-    "text": "Toroid covers building and maintaining software products—not deploying, hosting, or running them in production. Your live product operations should feed incidents, metrics, and customer feedback into the factory’s Queue or Docs areas."
+    "title": "Operations and usage",
+    "text": "This software factory framework is intended for building and maintaining software products. It does not cover those products’ deployment, service or other aspects of live operations. Your operations should send any relevant items to the factory’s Queue or Docs areas."
   },
   "processes": {
     "title": "Processes",
