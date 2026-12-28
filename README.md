@@ -223,6 +223,6 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 
 ## Layer 2: the factory
 
-*Draft: agent-made, unratified.* Layer 1 is pure logic, identical across projects. Layer 2 binds that logic to your organization’s goals, constraints, people, machines, and budgets. An agent reads those inputs, selects from established operations and internal-control patterns, and drafts your Playbook, route sheets, and control plans.
+*Draft: agent-made, unratified.* Layer 1 (the areas, processes, and rules) is pure logic, identical across projects. Layer 2 binds that logic to your organization’s goals, constraints, people, machines, and budgets. An agent reads those inputs, selects from established operations and internal-control patterns, and drafts your Playbook, route sheets, and control plans.
 
 [Read it here](layer-2.md)

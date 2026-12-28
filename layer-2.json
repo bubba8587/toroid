@@ -1,7 +1,7 @@
 {
   "title": "Layer 2: the factory",
   "status": "Draft: agent-made, unratified",
-  "text": "Layer 1 is pure logic, identical across projects. Layer 2 binds that logic to your organization’s goals, constraints, people, machines, and budgets. An agent reads those inputs, selects from established operations and internal-control patterns, and drafts your Playbook, route sheets, and control plans.",
+  "text": "Layer 1 (the areas, processes, and rules) is pure logic, identical across projects. Layer 2 binds that logic to your organization’s goals, constraints, people, machines, and budgets. An agent reads those inputs, selects from established operations and internal-control patterns, and drafts your Playbook, route sheets, and control plans.",
   "rules": [
     "Layer 2 may add a process, schedule when it runs, assign who executes it, or hand it off to another chain by name. It cannot omit a process required by a Layer 1 bound or hard rule.",
     "Every factory setting cites the input behind it—and the operations pattern, when applicable—so it can be audited and revised when inputs change.",
@@ -42,7 +42,7 @@
     "text": "Adapted from ISA-95’s enterprise-control model (personnel, equipment, physical assets, and material—each with committed, available, or unattainable capability), extended with SCOR performance priorities, compliance obligations, authority structure, and vendor agreements.",
     "link": {
       "name": "ISA-95",
-      "url": "https://en.wikipedia.org/wiki/ANSI/ISA-95"
+      "url": "https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf"
     },
     "items": [
       {
@@ -110,7 +110,7 @@
           {
             "name": "Cellular manufacturing",
             "is": "Groups parts with similar routings into dedicated cells with their own equipment and queues.",
-            "here": "Cluster files that historically change together into cells, each with its own Queue and one mutating run at a time. Split multi-cell work or acquire cell locks in a fixed order.",
+            "here": "Cluster files that historically change together into cells, each with its own line in the Queue and one mutating run at a time. Split multi-cell work or acquire cell locks in a fixed order.",
             "when": "Multiple chains or runs mutate the repository concurrently",
             "source": "https://en.wikipedia.org/wiki/Cellular_manufacturing"
           },
@@ -149,6 +149,13 @@
             "source": "https://www.lean.org/lexicon-terms/single-minute-exchange-of-die/"
           },
           {
+            "name": "Economic production quantity (EPQ)",
+            "is": "The batch size that minimizes combined setup and holding cost.",
+            "here": "Set items per run to balance startup overhead against accumulated context, keeping each run small enough to finish every item.",
+            "when": "Queue items are small and similar",
+            "source": "https://en.wikipedia.org/wiki/Economic_production_quantity"
+          },
+          {
             "name": "Dispatching rules",
             "is": "Priority heuristics (e.g., Earliest Due Date, Shortest Processing Time) that sequence queued jobs.",
             "here": "Define explicit Queue ordering and preemption rules so urgent incidents bypass routine work predictably.",
@@ -166,14 +173,14 @@
             "is": "Validates a production plan against critical bottleneck resources before committing schedules.",
             "here": "Check projected weekly chain volume against human review hours, shared machine slots, and API rate or budget ceilings before finalizing settings.",
             "when": "Planning a new factory layout or changing chain cadence",
-            "source": "https://en.wikipedia.org/wiki/Material_requirements_planning"
+            "source": "https://docs.oracle.com/en/applications/jd-edwards/supply-chain-manufacturing/9.2/eoarp/understanding-capacity-planning.html"
           },
           {
             "name": "Base load and peak load",
-            "is": "Fixed, committed capacity carries steady base demand (level strategy); flexible metered capacity absorbs spikes (chase strategy).",
+            "is": "Fixed, committed capacity carries steady base demand; flexible metered capacity absorbs spikes.",
             "here": "Saturate flat-rate subscriptions, reserved compute, and local machines first—backfilling idle capacity with maintenance that won’t queue at the bottleneck—and spill peaks to metered APIs up to a spend cap.",
             "when": "You combine flat-rate or local resources with metered cloud or token pricing",
-            "source": "https://en.wikipedia.org/wiki/Base_load"
+            "source": "https://world-kinect.com/news-insights/energy/planning-peak-load-how-organizations-manage-energy-procurement"
           },
           {
             "name": "Finite-capacity scheduling",
@@ -192,9 +199,16 @@
           {
             "name": "Personnel qualification",
             "is": "ISA-95 qualification tests verify which personnel classes may execute each process segment.",
-            "here": "Match model tiers and human roles to step complexity: fast/cheap models for bounded Observe and Search, frontier models for Ponder, Prove, and complex Revise, and qualified humans for ratification.",
+            "here": "Match model tiers and human roles to step complexity: fast/cheap models for bounded Observe and Search, frontier models for Ponder, Prove, and complex Revise, qualified humans for ratification, and Decide by whichever class the delegation of authority names.",
             "when": "Multiple model tiers or human roles share a chain",
-            "source": "https://en.wikipedia.org/wiki/ANSI/ISA-95"
+            "source": "https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf"
+          },
+          {
+            "name": "Make or buy",
+            "is": "Compares producing a part in-house with purchasing it.",
+            "here": "Compare building in-house against adopting a dependency, paying for a service, or contracting a human reviewer or designer.",
+            "when": "Work falls outside available skills or capacity, or a supplier already provides it",
+            "source": "https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/make-or-buy-decisions"
           }
         ]
       },
@@ -246,7 +260,7 @@
           {
             "name": "Poka-yoke",
             "is": "Mistake-proofing that makes a defect structurally impossible or flags it at the moment of creation.",
-            "here": "Replace recurring prompt instructions with hard constraints: static types, schemas, linters, file permissions, and pre-commit hooks.",
+            "here": "Swap recurring prompt instructions with hard constraints: static types, schemas, linters, file permissions, and pre-commit hooks.",
             "when": "The same defect class recurs across runs",
             "source": "https://www.lean.org/lexicon-terms/error-proofing/"
           },
@@ -255,7 +269,7 @@
             "is": "Moves slow verification off the primary line so production keeps flowing while checks run asynchronously.",
             "here": "Run heavy Tests and Reviews in a dedicated chain frequent enough to stay near real time, rather than stalling fast frontline runs.",
             "when": "Checking is slower than execution and defects remain cheap to patch",
-            "source": "https://en.wikipedia.org/wiki/Inspection_in_manufacturing"
+            "source": "https://roboflow.com/blog/inline-vs-offline-inspection"
           },
           {
             "name": "Hold point",
@@ -267,16 +281,16 @@
           {
             "name": "Switching rules (ISO 2859-1)",
             "is": "Shifts lot inspection between normal, tightened, reduced, and discontinuation based on consecutive pass/fail history.",
-            "here": "Tighten Review and Tests after failures, relax them after a sustained clean streak, and halt automated acceptance if tightened checks keep failing. Reset to normal or tightened after any model or chain change.",
+            "here": "Tighten Review and Tests after failures, relax them after a sustained clean streak, and halt automated acceptance if tightened checks keep failing. After any model or chain change, restart at normal inspection, or stay tightened if already there.",
             "when": "A chain repeatedly executes comparable work over time",
-            "source": "https://www.iso.org/standard/77582.html"
+            "source": "https://www.iso.org/standard/2859-1"
           },
           {
             "name": "Andon",
-            "is": "Alert and line-stop system that pauses production on systemic faults and summons the responsible owner.",
-            "here": "On systemic failure—broken main branch, switching-rule discontinuation, or runaway spend—pause affected unattended chains, alert the area owner, and invoke the reaction plan.",
+            "is": "Alert system that lets anyone flag any abnormality and summons the responsible owner; the line stops if it isn’t resolved in time.",
+            "here": "On any failed check or abnormality, alert the area owner and invoke the reaction plan. Pause affected unattended chains if it isn’t resolved in time, and immediately on systemic failure—broken main branch, switching-rule discontinuation, or runaway spend.",
             "when": "Chains execute unattended or across shared branches",
-            "source": "https://en.wikipedia.org/wiki/Andon_(manufacturing)"
+            "source": "https://mag.toyota.co.uk/andon-toyota-production-system/"
           },
           {
             "name": "Lot traceability",
@@ -364,7 +378,7 @@
           ],
           [
             "Records & retention",
-            "Audit evidence retained and retention window required by Obligations"
+            "Compliance evidence retained and retention window required by Obligations"
           ]
         ]
       }
@@ -375,7 +389,7 @@
     "text": "ISA-88 separates process logic from plant equipment across four recipe levels so one logical chain can be bound cleanly to different teams, cells, and hardware.",
     "link": {
       "name": "ISA-88",
-      "url": "https://en.wikipedia.org/wiki/ISA-88"
+      "url": "https://www.hallam-ics.com/hubfs/Gated_Content/Guide-Introduction_to_Batch_Processing_With_S88-Hallam-ICS.pdf"
     },
     "items": [
       {
@@ -444,7 +458,7 @@
           [
             "Add",
             "Queue",
-            "List any missing inputs requiring a human Decide. Ends the chain"
+            "If inputs are missing, list them for a human Decide. Ends the chain"
           ],
           [
             "Observe",

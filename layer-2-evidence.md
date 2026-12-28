@@ -8,10 +8,10 @@ Because the published ISO/ISA standards are paywalled, Layer 2 relies on public 
 
 | Standard | Used for | Verified via | Not checked |
 |---|---|---|---|
-| ISA-95 / IEC 62264 (Parts 1–2) | Resource model (personnel, equipment, physical assets, material), capability states (committed, available, unattainable), personnel qualification, process segments | [Wikipedia](https://en.wikipedia.org/wiki/ANSI/ISA-95), OPC UA ISA-95 companion spec (OPC 10030, 2010 edition) | Paid standard text |
+| ISA-95 / IEC 62264 (Parts 1–2) | Resource model (personnel, equipment, physical assets, material), capability states (committed, available, unattainable), personnel qualification, process segments | [1999 public draft of Part 1](https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf) for all but physical assets, which come from the [OPC UA ISA-95 companion spec](https://reference.opcfoundation.org/specs/OPC-10030/7) (OPC 10030) | Paid standard text |
 | ISA-95 / IEC 62264 (Part 3) | Four operations management categories: production, quality, maintenance, inventory | [ISA Part 3 summary](https://www.isa.org/standard/isa-95-00-03) and [Wikipedia](https://en.wikipedia.org/wiki/ANSI/ISA-95) | Paid standard text |
-| ISA-88 / IEC 61512 | Four-level recipe hierarchy (general, site, master, control) separating process logic from cell/equipment binding | [Wikipedia](https://en.wikipedia.org/wiki/ISA-88) and public S88 technical guides | Paid standard text |
-| ISO 2859-1:2026 | Switching rules across normal, tightened, reduced, and discontinuation of inspection | [ISO 2859-1:2026 catalogue](https://www.iso.org/standard/77582.html) and NIST/SEMATECH e-Handbook | Paid standard text and exact switching-score tables |
+| ISA-88 / IEC 61512 | Four-level recipe hierarchy (general, site, master, control) separating process logic from cell/equipment binding | [Hallam-ICS S88 guide](https://www.hallam-ics.com/hubfs/Gated_Content/Guide-Introduction_to_Batch_Processing_With_S88-Hallam-ICS.pdf) | Paid standard text |
+| ISO 2859-1:2026 | Switching rules across normal, tightened, reduced, and discontinuation of inspection | [ISO 2859-1:2026 catalogue](https://www.iso.org/standard/2859-1) and NIST/SEMATECH e-Handbook | Paid standard text and exact switching-score tables |
 | SCOR / SCOR-DS | Five core performance attributes: reliability, responsiveness, agility, cost, asset efficiency | ASCM SCOR-DS overview and summary references | Extended SCOR-DS attributes (profit, environmental, social) |
 
 Each operations pattern links to its reference source on the site.
@@ -22,9 +22,9 @@ On 2026-12-28, paper trials were run against `Process planning agent` without ex
 
 | Trial | Findings |
 |---|---|
-| [Solenoid](https://github.com/bubba8587/solenoid) bug-fixing workflow | Independently derived off-line test execution, human hold points on answer changes, and merge-time monument generation; surfaced adding independent Review and a fast-tier model. |
+| [Solenoid](https://github.com/bubba8587/solenoid) bug-fixing workflow | Arrived at off-line test execution, human hold points on answer changes, and merge-time monument generation, all of which Solenoid already does. The agent had read Solenoid’s docs, so this isn’t independent confirmation. Surfaced adding an independent Review and a lighter agent. |
 | 40-person regulated billing org | Rough-cut capacity planning (RCCP) identified a shared monument file and one lead’s review hours as the binding constraints; spawning more agents relieved neither. |
-| 6-person B2B SaaS (post-revision trial) | Exposed missing fields for model-tier qualification (`Personnel qualification`), token/spend caps in the Playbook, multi-cell lock ordering, and downstream handoff triggers in the route sheet—all incorporated into this draft. |
+| 6-person B2B SaaS (post-revision trial; reported by the agent that ran it, with no record kept here) | Exposed missing fields for model-tier qualification (`Personnel qualification`), token/spend caps in the Playbook, multi-cell lock ordering, and downstream handoff triggers in the route sheet—all incorporated into this draft. |
 
 **None of these plans have been run live yet.**
 
@@ -54,7 +54,7 @@ This formula decomposes completed runs after the fact; it does not predict turn 
 
 | Pattern | Observation |
 |---|---|
-| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; clustering into cells cut cross-cell overlap to 13% on the same window (needs out-of-sample next-month validation). |
+| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; between cells drawn from the same window, 13% did (needs out-of-sample next-month validation). |
 | Monument | One generated binary/compiled file appeared in 22% of commits and could not be auto-merged by git. |
 | Batch sizing / context degradation | A single run asked to triage and verify 249 items skipped entire sections. |
 | SMED (startup stripping) | Restricting an agent to its chain’s toolset reduced initial context from 61k–68k tokens to 16k tokens. |
