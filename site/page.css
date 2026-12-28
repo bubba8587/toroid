@@ -70,11 +70,11 @@ footer.band { padding: 1.92rem 0; }
 ::selection { background: var(--amber); color: #121212; } li::marker { color: var(--amber); }
 .rod { height: 26px; background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat; }
 .rod i { display: block; height: 100%; width: calc(var(--loops) * 11.36px + 14px); background: url("COIL_TILE") 7px 0 / 11.36px 100% repeat-x content-box, linear-gradient(light-dark(#1a1a1a, #2c2c2c) 0 0) center / 100% 75.5% no-repeat; background-clip: content-box, border-box; padding: 0 7px; background-origin: content-box, border-box; background-position: 0 0, center; }
-.ring { display: block; overflow: visible; } .ring .core, .core { stroke: var(--core, light-dark(var(--ink), var(--paper))); } .copper { fill: var(--copper, var(--amber)); }
+.ring { display: block; overflow: visible; } .ring .core, .core { stroke: var(--core, light-dark(var(--ink), var(--paper))); } .copper { fill: var(--amber); }
 .cables { z-index: 0; } .stop { z-index: 1; } .cables.front { z-index: 2; }
 .source { position: absolute; --size: 50px; width: var(--size); height: var(--size); left: calc(9px - var(--size) / 2); top: calc(9px - var(--size) / 2); }
 .area h3 span { justify-self: start; width: fit-content; background: var(--amber); color: #121212; font-weight: 650; padding: .08em .42em; margin-bottom: .55rem; }
-.hard .slab { --core: #121212; --copper: #fafafa; position: absolute; width: clamp(11rem, 21vw, 17rem); right: 0; top: 50%; translate: 0 -50%; } 
+.hard .slab { --core: #121212; position: absolute; width: clamp(11rem, 21vw, 17rem); right: 0; top: 50%; translate: 0 -50%; } 
 @media (prefers-reduced-motion: no-preference) { @keyframes turn { to { rotate: 1turn; } } .slab { animation: turn 120s linear infinite; } }
 
 @media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sheets { grid-template-columns: minmax(0, 1fr); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
