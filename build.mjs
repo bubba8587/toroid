@@ -65,17 +65,17 @@ function chainMd(c) {
 }
 function layer2Md() {
   const { inputs, patterns, recipes, sheets, operations, chains, limits } = L2, link = (s) => linkedMd(s);
-  const out = [`# ${L2.title}`, "", `*${L2.status}. What’s been checked: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text, ""];
+  const out = [`# ${L2.title}`, "", `*${L2.status}. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text, ""];
   for (const r of L2.rules) if (typeof r === "string") out.push(`- ${r}`); else out.push(`- ${r.text}`, ...r.ranks.map((x, i) => `    ${i + 1}. ${x}`));
-  out.push("", `## ${inputs.title}`, "", link(inputs), "", "| Input | What it covers | For example |", "|---|---|---|", ...inputs.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
+  out.push("", `## ${limits.title}`, ...(limits.text ? ["", limits.text] : []), "", ...limits.items.map((x) => `- **${x.name}.** ${x.text}`));
+  out.push("", `## ${inputs.title}`, "", link(inputs), "", "| Input | Scope | Example |", "|---|---|---|", ...inputs.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
   out.push("", `## ${patterns.title}`, "", patterns.text);
   for (const g of patterns.groups) out.push("", `**${g.name}** ${g.text}`, "", `| Pattern | ${patterns.columns.join(" | ")} |`, "|---|---|---|---|", ...g.patterns.map((p) => `| [${p.name}](${p.source}) | ${p.is} | ${p.here} | ${p.when} |`));
   out.push("", `## ${sheets.title}`, "", sheets.text);
   for (const s of sheets.items) out.push("", `**${s.name}**`, "", ...s.fields.map(([k, v]) => `- **${k}:** ${v}`));
   out.push("", `## ${recipes.title}`, "", link(recipes), "", ...recipes.items.map((x, i) => `${i + 1}. **${x.name}:** ${x.text}`));
-  out.push("", `## ${operations.title}`, "", operations.text, "", "| Kind | What it does | For example |", "|---|---|---|", ...operations.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
+  out.push("", `## ${operations.title}`, "", operations.text, "", "| Category | Role | Example |", "|---|---|---|", ...operations.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
   out.push("", `## ${chains.title}`, "", chains.text, ...chains.chains.flatMap(chainMd));
-  out.push("", `## ${limits.title}`, "", ...limits.items.map((x) => `- **${x.name}.** ${x.text}`));
   return out.join("\n") + "\n";
 }
 const linkedMd = ({ text, link }) => text.replace(link.name, `[${link.name}](${link.url})`);
@@ -116,14 +116,14 @@ function layer2() {
   const rule = (r) => typeof r === "string" ? `<li>${refs(esc(r))}</li>` : `<li>${esc(r.text)}<ol class="ranks">${r.ranks.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></li>`;
   const pattern = (p) => `<article class="pattern"><h4><a href="${p.source}">${esc(p.name)}</a></h4>${[p.is, p.here, p.when].map((t, i) => `<p data-is="${patterns.columns[i]}">${i ? refs(esc(t)) : esc(t)}</p>`).join("")}</article>`;
   return `<section id="factory" class="layer"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${refs(esc(L2.text))}</p></header><ul class="bounds">${L2.rules.map(rule).join("")}</ul></section>
+${part("limits", limits, limits.text ? esc(limits.text) : "", cards(limits.items))}
 ${part("inputs", inputs, standard(inputs), cards(inputs.items, inputIcon))}
 ${part("patterns", patterns, esc(patterns.text), `<div class="groups">${patterns.groups.map((g) => `<div class="group">${coil(g.patterns.length)}<header><p><b>${g.name}</b> <span>${esc(g.text)}</span></p></header><div class="columns" aria-hidden="true"><i></i>${patterns.columns.map((c) => `<span>${c}</span>`).join("")}</div>${g.patterns.map(pattern).join("\n")}</div>`).join("\n")}</div>`)}
-${part("sheets", sheets, esc(sheets.text), `<div class="sheets">${sheets.items.map((s) => `<article class="sheet"><h4>${s.name}</h4><dl>${s.fields.map(([k, v]) => `<div><dt>${k}</dt><dd>${refs(esc(v))}</dd></div>`).join("")}</dl></article>`).join("\n")}</div>`)}
+${part("sheets", sheets, refs(esc(sheets.text)), `<div class="sheets">${sheets.items.map((s) => `<article class="sheet"><h4>${s.name}</h4><dl>${s.fields.map(([k, v]) => `<div><dt>${k}</dt><dd>${refs(esc(v))}</dd></div>`).join("")}</dl></article>`).join("\n")}</div>`)}
 ${part("recipes", recipes, standard(recipes), cards(recipes.items))}
-${part("kinds", operations, esc(operations.text), cards(operations.items))}
+${part("kinds", operations, refs(esc(operations.text)), cards(operations.items))}
 <section id="planning" class="chains part"><header><h3>${chains.title}</h3><p class="lead">${esc(chains.text)}</p></header>
-${chains.chains.map((c) => chain(c, 4)).join("\n")}</section>
-${part("limits", limits, "", cards(limits.items))}`;
+${chains.chains.map((c) => chain(c, 4)).join("\n")}</section>`;
 }
 const setKind = (n) => (n === 1 ? " one" : n > 4 ? " many" : "");
 const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="#own">$&</a>');

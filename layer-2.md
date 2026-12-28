@@ -1,179 +1,176 @@
 # Layer 2: the factory
 
-*Draft: agent-made, unratified. What’s been checked: [layer-2-evidence.md](layer-2-evidence.md).*
+*Draft: agent-made, unratified. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*
 
-Everything above is logic, and it’s the same for everyone. A factory is where it meets your people, machines, money and goals. An agent reads what you have and what you want, picks from established operations patterns, and drafts your Playbook and process chains.
+Layer 1 is pure logic, identical across projects. Layer 2 binds that logic to your organization’s goals, constraints, people, machines, and budgets. An agent reads those inputs, selects from established operations and internal-control patterns, and drafts your Playbook, route sheets, and control plans.
 
-- Layer 2 can add a process, set when it happens, say who does it, or give it to another chain by name. It can’t drop one that a bound or a hard rule needs.
-- Every setting names the input behind it, and the pattern if there is one, so it can be questioned, and redone when the input changes.
-- With no record to go on, take the cautious setting and mark it a guess until it’s measured.
-- When inputs or patterns conflict, they rank:
-    1. Obligations, authority and agreements
-    2. What can’t be undone
-    3. Goals, in your order
+- Layer 2 may add a process, schedule when it runs, assign who executes it, or hand it off to another chain by name. It cannot omit a process required by a Layer 1 bound or hard rule.
+- Every factory setting cites the input behind it—and the operations pattern, when applicable—so it can be audited and revised when inputs change.
+- Without baseline measurements, choose the conservative setting and flag it as an assumption until measured.
+- When inputs or patterns conflict, precedence is:
+    1. Obligations, authority, and vendor agreements
+    2. Irreversible actions
+    3. Priority goals, in your ranked order
 
-## What you bring
+## Where software differs from a physical factory
 
-[ISA-95](https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf), the international standard for connecting a business to its factory floor, describes a factory by its personnel, equipment and material. Each has capability that’s committed, available or unattainable. A software factory adds the agreements that supply them, and what the business wants.
+Manufacturing patterns apply because software factories share scheduling, contention, and quality-control problems—except at four boundaries where physical intuition breaks down.
 
-| Input | What it covers | For example |
+- **Rework is cheap.** Defective physical parts are scrapped; defective code is patched. Until code ships or mutates live data, catching a defect slightly downstream often costs little more than catching it inline.
+- **Agents aren’t scarce.** Agent instances can be spawned in seconds as a function of tokens. The actual bottlenecks are human attention, context windows, physical machines, spend limits, and exclusive write access to files.
+- **Reads don’t contend.** Any number of runs can Observe or Search the same repository simultaneously. Only mutating a file requires serialization.
+- **Runs are stateless.** Shop-floor operators build tacit skill over time; fresh agent runs do not. Operational improvements only persist once encoded in the Playbook, route sheets, or tooling.
+
+## Factory inputs
+
+Adapted from [ISA-95](https://en.wikipedia.org/wiki/ANSI/ISA-95)’s enterprise-control model (personnel, equipment, physical assets, and material—each with committed, available, or unattainable capability), extended with SCOR performance priorities, compliance obligations, authority structure, and vendor agreements.
+
+| Input | Scope | Example |
 |---|---|---|
-| Goals | What comes first: getting it right, speed, flexibility, cost or use of what you own | Fast fixes over low spend |
-| Demand | What arrives, how often, how alike it is and what’s been promised | Daily bugs, a quarterly release |
-| Obligations | What you must do, and be able to show you did | Audits, customer contracts, privacy law |
-| Authority | Who is accountable for each area, and what each person may approve and spend | Org chart, approval limits, who ratifies |
-| Personnel | Who does the work, in classes by what they can do. Agents count, by model | Two developers, a contract designer, a large and a small model |
-| Equipment | What the work runs on, owned or rented | A laptop, a test phone, CI runners, a GPU server |
-| Material | What the work is done to, and where it may go | Repositories, files, customer data, the record of past work |
-| Agreements | What supplies the rest, how it’s paid for and where it stops | A flat AI subscription, metered tokens, a yearly cloud commitment |
+| Goals | Priority ranking across SCOR performance attributes: reliability, responsiveness, agility, cost, and asset efficiency | Responsiveness (fast bug fixes) ahead of cost |
+| Demand | Work arrival rate, variance across item types, and external service-level commitments | Daily bug reports, biweekly releases, 4-hour P1 SLA |
+| Obligations | Regulatory, contractual, and audit requirements—plus the evidence required to prove compliance | SOC 2 change control, customer DPAs, GDPR data residency |
+| Authority | Accountable owners for all 13 areas, approval and spending thresholds, and ratification rules | Org chart, budget sign-off limits, who may Ratify |
+| Personnel | Human roles and agent model tiers grouped into capability classes | Two senior engineers, one designer, fast-tier and frontier models |
+| Equipment | Role-based compute and physical assets, owned locally or leased in the cloud | Developer workstation, test phone, two CI runners, GPU host |
+| Material | Repositories, codebases, datasets, historical logs, and where each may reside or travel | Monorepo, customer fixtures, commit and run history |
+| Agreements | Supply contracts, pricing structures (flat-rate vs. metered), rate ceilings, and hard spend caps | Flat-rate subscription, metered API with monthly cap, reserved cloud instances |
 
-## Patterns
+## Operations patterns
 
-Each comes from manufacturing, operations or internal control, under the name it has there.
+Established patterns from manufacturing, operations research, and internal control, applied under their standard names.
 
-**Layout** keeps runs out of each other’s way.
+**Layout** isolates file ownership so concurrent runs don’t collide.
 
-| Pattern | In a factory | In a software factory | Fits when |
+| Pattern | In operations | In a software factory | Applies when |
 |---|---|---|---|
-| [Monument](https://www.lean.org/lexicon-terms/monument/) | A machine so large that everything has to queue for it. | A file that nearly every job changes. Split it, or generate it once at merge, before drawing any cells. | One file turns up in work of every kind |
-| [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing) | Groups parts by the route they take, and gives each group its own machines and people. | Group files by which ones past work changed together. Each group is a cell, with its own queue and one run changing it at a time. | Several runs work at once |
-| [Kitting](https://www.ease.io/blog/kitting-in-manufacturing/) | Gathers every part for a job before it starts. | Hand a run its item, the intent that governs it and the files it needs. It still does its own Search, only a shorter one. | Runs spend their effort finding things |
+| [Monument](https://www.lean.org/lexicon-terms/monument/) | A shared, high-changeover machine that forces every job to queue behind it. | A shared file touched by nearly every change (lockfile, barrel index, generated schema). Split it or generate it at merge before drawing cells. | One file appears across unrelated commits and causes merge conflicts |
+| [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing) | Groups parts with similar routings into dedicated cells with their own equipment and queues. | Cluster files that historically change together into cells, each with its own Queue and one mutating run at a time. Split multi-cell work or acquire cell locks in a fixed order. | Multiple chains or runs mutate the repository concurrently |
+| [Kitting](https://www.ease.io/blog/kitting-in-manufacturing/) | Pre-assembles every part and specification required for a job before release to the line. | Package the Queue item, governing Decisions/Specs, and relevant file slice before a run starts so its Search stays narrow and context stays small. | Runs spend significant context or turns locating governing intent and files |
 
-**Flow** sets when work starts, and how much at once.
+**Flow** governs work release, changeover overhead, and queue order.
 
-| Pattern | In a factory | In a software factory | Fits when |
+| Pattern | In operations | In a software factory | Applies when |
 |---|---|---|---|
-| [Drum-buffer-rope](https://en.wikipedia.org/wiki/Theory_of_constraints) | The constraint sets the pace, a buffer keeps it fed, and new work is released to match. | Start work only as fast as the slowest step takes it, with a short queue in front of that step. | Work piles up waiting for one person or machine |
-| [Kanban](https://en.wikipedia.org/wiki/Kanban) | Using some is the signal to make more. | Keep a few items prepared. Taking one is the trigger to prepare the next. | One chain waits on what another prepares |
-| [Single-minute exchange of die (SMED)](https://en.wikipedia.org/wiki/Single-minute_exchange_of_die) | Does setup while the last job is still running. | Get instructions, tools and environment ready before the run starts. | Runs spend a lot on starting |
-| [Economic production quantity](https://en.wikipedia.org/wiki/Economic_production_quantity) | The lot size at which setup and holding cost least together. | Give a run enough items to be worth its setup, and few enough to finish well. | Items are small and alike |
-| [Dispatching rules](https://en.wikipedia.org/wiki/Scheduling_(production_processes)) | Choose the next job, such as the earliest due or the shortest. | Set the order of the Queue, and what may jump it. | More is waiting than can start |
+| [Drum-buffer-rope](https://en.wikipedia.org/wiki/Theory_of_constraints) | The system constraint (drum) sets pace, a bounded buffer protects it from starvation, and release (rope) is throttled to match. | Release new runs only as fast as the active bottleneck—typically human Ratify/Review capacity, a shared machine, or an API limit—can clear them. | Work-in-progress piles up waiting on one person, machine, or rate limit |
+| [Kanban](https://en.wikipedia.org/wiki/Kanban) | Downstream consumption sends a pull signal to replenish upstream stock under a WIP cap. | Keep a small bounded buffer of triaged or kitted items; pulling one triggers the upstream preparation chain to refill the slot. | One chain stalls waiting on preparation from an upstream chain |
+| [Single-minute exchange of die (SMED)](https://www.lean.org/lexicon-terms/single-minute-exchange-of-die/) | Separates internal (stopped) from external (offline) setup, converts internal steps to external, and streamlines changeover. | Pre-warm environments and load only the chain’s required tools, skills, and context so startup token overhead stays minimal. | Startup context or environment provisioning dominates run cost or latency |
+| [Dispatching rules](https://en.wikipedia.org/wiki/Scheduling_(production_processes)) | Priority heuristics (e.g., Earliest Due Date, Shortest Processing Time) that sequence queued jobs. | Define explicit Queue ordering and preemption rules so urgent incidents bypass routine work predictably. | Queued demand exceeds available execution or review capacity |
 
-**Capacity** fits the work to what you have and how you pay for it.
+**Capacity** matches demand to personnel, machines, and spend agreements.
 
-| Pattern | In a factory | In a software factory | Fits when |
+| Pattern | In operations | In a software factory | Applies when |
 |---|---|---|---|
-| [Rough-cut capacity planning](https://docs.oracle.com/en/applications/jd-edwards/supply-chain-manufacturing/9.2/eoarp/understanding-capacity-planning.html) | Checks a plan against the few resources most likely to run out. | Estimate what a week of runs needs from people, machines and token limits. | Before any plan is settled |
-| [Level strategy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/aggregate-planning) | Keeps output steady, and lets stock absorb the swings. | Run at an even rate, with low-priority work ready to fill the gaps. | You pay a flat rate with a limit |
-| [Chase strategy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/aggregate-planning) | Raises and lowers capacity with demand. | Start more runs and machines as work arrives, up to a spending limit. | You pay by use |
-| [Base load and peak load](https://world-kinect.com/news-insights/energy/planning-peak-load-how-organizations-manage-energy-procurement) | Committed capacity carries the steady part. Flexible capacity takes the peaks. | Fill what you’ve committed to pay for before anything metered, with work that doesn’t add to the constraint’s queue. | You’ve committed to a minimum |
-| [Finite-capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/) | Never books a machine for more than it can do. | Keep one schedule for each shared machine, across every chain that uses it. | Several chains need the same machine |
-| [Lights-out production](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)) | Runs with nobody there. | Send long work that needs no person to idle hours. | A machine or a flat rate goes unused at night |
-| [Make or buy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/make-or-buy-decisions) | Compares making a part with buying it. | Build it, depend on it, or pay someone to do it. | It’s outside your skills, or someone already sells it |
+| [Rough-cut capacity planning (RCCP)](https://en.wikipedia.org/wiki/Material_requirements_planning) | Validates a production plan against critical bottleneck resources before committing schedules. | Check projected weekly chain volume against human review hours, shared machine slots, and API rate or budget ceilings before finalizing settings. | Planning a new factory layout or changing chain cadence |
+| [Base load and peak load](https://en.wikipedia.org/wiki/Base_load) | Fixed, committed capacity carries steady base demand (level strategy); flexible metered capacity absorbs spikes (chase strategy). | Saturate flat-rate subscriptions, reserved compute, and local machines first—backfilling idle capacity with maintenance that won’t queue at the bottleneck—and spill peaks to metered APIs up to a spend cap. | You combine flat-rate or local resources with metered cloud or token pricing |
+| [Finite-capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/) | Schedules jobs against actual equipment availability so no shared machine is double-booked. | Maintain a single reservation schedule for every scarce shared resource (test hardware, staging database, CI runner pool, GPU host) across all chains. | Multiple chains contend for the same physical or virtual machine |
+| [Lights-out production](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)) | Runs automated production during unattended hours without floor operators. | Schedule long-running, no-human-in-the-loop chains (dependency updates, test sweeps, audits, Docs) overnight or off-peak. | Local hardware or flat-rate quotas sit idle outside working hours |
+| [Personnel qualification](https://en.wikipedia.org/wiki/ANSI/ISA-95) | ISA-95 qualification tests verify which personnel classes may execute each process segment. | Match model tiers and human roles to step complexity: fast/cheap models for bounded Observe and Search, frontier models for Ponder, Prove, and complex Revise, and qualified humans for ratification. | Multiple model tiers or human roles share a chain |
 
-**Authority** sets who may do what.
+**Authority** defines decision rights, independence, and access boundaries.
 
-| Pattern | In a factory | In a software factory | Fits when |
+| Pattern | In operations | In a software factory | Applies when |
 |---|---|---|---|
-| [Delegation of authority](https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/) | Sets who may commit the company to what, and up to what amount. | Set which Decides an agent makes, and which go to whom. | Agents Decide anything, or more than one person can |
-| [Segregation of duties](https://wikipedia.com/wiki/Separation_of_duties) | Nobody both does a thing and approves it. | Whoever makes a change doesn’t Prove it, and can’t loosen the checks it has to pass. | A mistake would be costly, or an obligation asks for it |
-| [Compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/) | Stand in where duties can’t be separated. | A fresh run does the checking, and you spot-check that. | There’s only one of you |
-| [Least privilege](https://csrc.nist.gov/glossary/term/least_privilege) | Gives each person only the access the job needs. | A run gets only the files, secrets and machines its work needs. | Anything it could reach is private, or can’t be undone |
+| [Delegation of authority (DoA)](https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/) | Specifies who may commit the organization, within what scope, and up to what financial limit. | Define which Decide scopes agents may execute autonomously and which escalate to named area owners or approvers. | Agents execute Decide steps, or multiple humans share governance |
+| [Segregation of duties (SoD)](https://en.wikipedia.org/wiki/Separation_of_duties) | Splits execution, approval, and control changes across distinct actors to prevent unilateral error or abuse. | The actor that mutates an artifact cannot Review (Prove) it, approve its release, or weaken the Tests or Playbook rules governing it. | Mistakes carry high impact or compliance obligations mandate independent review |
+| [Compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/) | Alternative controls that mitigate risk when team size prevents full segregation of duties. | For a solo developer, run an independent Review agent in a clean context, enforce automated provenance audits, and perform periodic human spot-checks. | A single operator owns both execution and approval |
+| [Least privilege](https://csrc.nist.gov/glossary/term/least_privilege) | Grants each actor only the minimum permissions required to perform its task. | Scope each run’s filesystem paths, repository write access, secrets, network egress, and equipment access to its active process segments. | Runs operate near sensitive data, credentials, or irreversible actions |
 
-**Quality** sets how work is checked, and what happens when it fails.
+**Quality** sets verification depth, inspection timing, and fault response.
 
-| Pattern | In a factory | In a software factory | Fits when |
+| Pattern | In operations | In a software factory | Applies when |
 |---|---|---|---|
-| [Failure mode and effects analysis (FMEA)](https://asq.org/quality-resources/fmea) | Ranks what could go wrong by how bad, how likely and how hard to notice. | Check by what a failure would do, not by how big the change is. | You can’t check everything equally |
-| [Poka-yoke](https://en.wikipedia.org/wiki/Poka-yoke) | Makes a mistake impossible, or obvious at once. | Use a permission, a type or a hook in place of an instruction. | The same mistake keeps happening |
-| [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection) | Inspects away from the line, so the line keeps moving. | Give tests and Reviews their own chain, run often enough to stay close behind. | Checking is slower than the work, and a defect can still be patched |
-| [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/) | Work can’t pass until it’s released. | Stop for a person or another chain. | It can’t be undone, or an obligation asks for it |
-| [Receiving inspection](https://safetyculture.com/topics/incoming-inspection) | Checks what suppliers send before it reaches the line. | Hold a new package or version apart until it passes. | The work takes in outside code or data |
-| [Switching rules](https://www.iso.org/standard/2859-1) | Tighten inspection when quality slips, and reduce it after a steady record. | Check a chain more closely after failures. A new model or a changed chain starts over. | A chain does similar work many times |
-| [Andon](https://mag.toyota.co.uk/jidoka-toyota-production-system/) | Anyone can stop the line and call for help. | A failed check stops its cell, and says who’s told and what happens next. | A chain runs unattended |
-| [Lot traceability](https://www.siemens.com/en-us/technology/lot-traceability/) | Follows every part back to the lot it came from. | Record which run, model and intent each change came from. | You’d have to find everything one bad run touched |
+| [Failure mode and effects analysis (FMEA)](https://asq.org/quality-resources/fmea) | Ranks potential failure modes by severity, occurrence likelihood, and detection difficulty to prioritize controls. | Scale Tests, Review depth, and hold points to the blast radius and detectability of a failure—not the size of the diff. | Verification budgets cannot give every change equal scrutiny |
+| [Poka-yoke](https://www.lean.org/lexicon-terms/error-proofing/) | Mistake-proofing that makes a defect structurally impossible or flags it at the moment of creation. | Replace recurring prompt instructions with hard constraints: static types, schemas, linters, file permissions, and pre-commit hooks. | The same defect class recurs across runs |
+| [Off-line inspection](https://en.wikipedia.org/wiki/Inspection_in_manufacturing) | Moves slow verification off the primary line so production keeps flowing while checks run asynchronously. | Run heavy Tests and Reviews in a dedicated chain frequent enough to stay near real time, rather than stalling fast frontline runs. | Checking is slower than execution and defects remain cheap to patch |
+| [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/) | A mandatory stop where work cannot proceed until explicitly inspected and released. | Block advancement on an explicit release—human Ratify, security sign-off, or incoming-dependency pass—before merging or shipping. | An action is irreversible, ingests untrusted external code/data, or carries a compliance gate |
+| [Switching rules (ISO 2859-1)](https://www.iso.org/standard/77582.html) | Shifts lot inspection between normal, tightened, reduced, and discontinuation based on consecutive pass/fail history. | Tighten Review and Tests after failures, relax them after a sustained clean streak, and halt automated acceptance if tightened checks keep failing. Reset to normal or tightened after any model or chain change. | A chain repeatedly executes comparable work over time |
+| [Andon](https://en.wikipedia.org/wiki/Andon_(manufacturing)) | Alert and line-stop system that pauses production on systemic faults and summons the responsible owner. | On systemic failure—broken main branch, switching-rule discontinuation, or runaway spend—pause affected unattended chains, alert the area owner, and invoke the reaction plan. | Chains execute unattended or across shared branches |
+| [Lot traceability](https://www.siemens.com/en-us/technology/lot-traceability/) | Links every finished unit back to its production batch, materials, and machine settings. | Log the run ID, model version, chain revision, and governing intent alongside Toroid provenance so every artifact touched by a faulty run can be audited or Reverted. | Audits or incident response require tracing the blast radius of a bad run or model |
 
-## What comes out
+## Factory outputs
 
-Your Playbook gets what every chain shares. Each chain gets a route sheet, for how its work moves, and a control plan, for how its work is checked.
+Factory-wide settings live in the Playbook. Each active chain gets two sheets: a route sheet defining execution and resources, and a control plan defining verification and fault response.
 
 **Playbook**
 
-- **Cells:** Which files belong together, and which are split or generated first
-- **Authority:** Who Decides what, who may spend how much, and who ratifies
-- **Access:** What each class of agent and machine may touch, and where data may go
-- **Machines:** Which are shared, and how they’re booked
-- **Queue order:** What goes first, and what may jump it
+- **Cells & monuments:** File-ownership cells, monuments to Split or generate at merge, and lock order for multi-cell changes
+- **Authority & ratification:** Owners for all 13 areas, Delegation of Authority for Decide scopes, spend limits, and ratification rules (who may Ratify, how, and what it locks)
+- **Provenance & access:** Provenance granularity (default: whole-file), least-privilege file/secret/network scopes per class, and data-residency boundaries
+- **Resources & budgets:** Finite-capacity schedules for shared machines, qualified model and human classes, and base-load vs. metered spend caps
+- **Queue & dispatch:** Dispatching rules, WIP caps, and incident preemption criteria
 
 **Route sheet**
 
-- **Start:** What triggers a run, and how many items it takes
-- **Cell:** Which files it holds while it works
-- **Segments:** For each process, the class of personnel, equipment and material it needs. The term is ISA-95’s
-- **Kit:** What’s ready before it starts
-- **Schedule:** What hours it runs, and how fast work is let in
+- **Trigger & batching:** Start event or schedule, Queue dispatching rule, and batch size per run
+- **Cell & locking:** Assigned cell—or dynamic per-item cell lock—and multi-cell conflict rule
+- **Process segments:** ISA-95 resource requirements per process: personnel class (human or model tier), equipment class, and material scope
+- **Kit & setup (SMED):** Pre-assembled context kit, pre-warmed environment, and minimal toolset loaded at run start
+- **Schedule & handoff:** Operating window (active vs. lights-out), release rate, and downstream Queue or chain triggered on completion
 
 **Control plan**
 
-- **Checks:** What’s checked, by whom and how closely
-- **Hold points:** What stops until it’s released, and who releases it
-- **Reaction plan:** What stops when a check fails, who’s told and what happens next
-- **Provenance:** How each process labels what it makes or changes
-- **Records:** What’s kept, and for how long
+- **Inspection & timing:** Checks required, independent reviewer (SoD or compensating control), in-line vs. off-line chain, and ISO 2859-1 switching state
+- **Hold points:** Mandatory release gates (irreversible actions, external inputs, compliance checks) and release authority
+- **Reaction plan (Andon):** Fault conditions that pause runs or chains, escalation target, and rollback procedure
+- **Provenance & lot logs:** How each process tags provenance and records run ID, model version, chain revision, and governing intent
+- **Records & retention:** Audit evidence retained and retention window required by Obligations
 
-## From a chain to a run
+## ISA-88 recipe binding
 
-[ISA-88](https://www.hallam-ics.com/hubfs/Gated_Content/Guide-Introduction_to_Batch_Processing_With_S88-Hallam-ICS.pdf), the standard for batch production, keeps a recipe apart from the equipment that runs it, so one recipe can run in many plants. A process chain goes through the same four levels.
+[ISA-88](https://en.wikipedia.org/wiki/ISA-88) separates process logic from plant equipment across four recipe levels so one logical chain can be bound cleanly to different teams, cells, and hardware.
 
-1. **General recipe:** A chain as it’s written above: processes, areas and order. It names no one’s people or machines
-2. **Site recipe:** The chain under your Playbook: your cells, authority and obligations
-3. **Master recipe:** The chain with its route sheet and control plan: the classes of people, models and machines it needs
-4. **Control recipe:** One run: this item, this commit, this machine
+1. **General recipe:** A Layer 1 process chain: processes, areas, and ordering, independent of any organization or hardware
+2. **Site recipe:** The chain adapted to your Playbook: authority, obligations, provenance granularity, and ratification rules (still cell-independent)
+3. **Master recipe:** The chain bound to a cell with its route sheet and control plan: qualified personnel/model classes, equipment classes, and checks
+4. **Control recipe:** One concrete execution: this Queue item, this commit, this model version, and this assigned machine
 
-## Four kinds of operations
+## ISA-95 operations coverage
 
-ISA-95 sorts a plant’s work into four kinds. A factory that only covers the first lets the rest pile up.
+ISA-95 Part 3 divides plant operations into four categories. A factory that only plans Production accumulates uninspected defects, stale dependencies, and Queue rot.
 
-| Kind | What it does | For example |
+| Category | Role | Example |
 |---|---|---|
-| Production | Changes the product | Features, fixes, intent |
-| Quality | Checks what is against what should be | Tests, Reviews, audits |
-| Maintenance | Keeps what the work depends on in good order | Dependencies, builds, tools, cleanup |
-| Inventory | Tracks what’s waiting and what’s stored | Triage, closing finished items, Docs |
+| Production | Delivers changes to product intent and implementation | Features, Fixes, Specs, Decisions |
+| Quality | Verifies what is true against what should be true | Tests, off-line Reviews, Audit checks |
+| Maintenance | Keeps infrastructure, tooling, and dependencies healthy | Dependencies upgrades, Builds and releases, Tools/scripts |
+| Inventory | Manages queued work, kitting, and recorded knowledge | Queue Triage, kitting, closing completed items, Docs |
 
-## The chains that build the factory
+## Factory planning and optimization chains
 
-Fitting patterns to a business takes judgment, so agents do it, in chains like any other. One plans the factory. The other keeps improving it.
+Fitting operations patterns to a real business requires judgment rather than static formulas, so agents run it as standard Toroid chains: one plans the factory, and the other resolves its active constraint.
 
 ### Process planning agent
 
-In a factory, process planning turns a design into a route through the shop.
+Turns a general Layer 1 chain and your factory inputs into Playbook settings, a route sheet, and a control plan.
 
-**Trigger:** a new chain, a change to anything you bring, or a guess that’s been measured
+**Trigger:** new chain, change to factory inputs, or measured assumption
 
 | Process | Areas | Config |
 |---|---|---|
-| Search | Decisions, Playbook | The chain being planned, and everything you bring. Lists what isn’t recorded |
-| Decide | Decisions, Playbook | Human: fills in what isn’t recorded |
-| Observe | Queue, Audit, Functional code | What has arrived, which files change together, what past runs took, and what’s available |
-| Ponder, Predict | Playbook | Which patterns fit. Walks a real item through, and a week’s work against capacity |
-| Decide | Playbook | Human: anything that spends past an agreement, moves authority, loosens a check or can’t be undone. Agent: the rest |
-| Add, Revise | Playbook | The shared settings and the chain’s two sheets |
-| Add | Queue | Work the plan needs first, such as splitting a monument, and the predictions to check |
-| Observe | Playbook | The sheets as written |
-| Review | Playbook, Decisions | Every field filled, no bound broken, and all four kinds of operations covered |
+| Search | Decisions, Playbook | Load the general chain, existing Playbook, and recorded factory inputs |
+| Add | Queue | List any missing inputs requiring a human Decide. Ends the chain |
+| Observe | Queue, Audit, Functional code | Measure arrival rates, commit co-change clusters (cells and monuments), run history, and available capacity |
+| Ponder, Predict | Playbook | Match operations patterns, walk a sample item through the chain, and run rough-cut capacity planning (RCCP) |
+| Decide | Playbook | Human: spend past agreements, authority shifts, looser checks, ratified rules, or irreversible changes. Agent: remaining settings (mark unmeasured values as assumptions) |
+| Add, Revise | Playbook | Write shared Playbook settings, route sheet, and control plan, citing the input and pattern behind each |
+| Add | Queue | Prerequisite work (e.g., splitting a monument) and testable predictions to verify assumptions |
+| Observe | Playbook | Read the written Playbook, route sheet, and control plan |
+| Review | Playbook, Decisions | Confirm all fields are complete, no Layer 1 bound or hard rule is broken, and flag any uncovered ISA-95 operation kind |
 
 ### Constraint agent
 
-Follows the five focusing steps of the theory of constraints: identify, exploit, subordinate, elevate, repeat.
+Executes the Theory of Constraints five focusing steps across runs: identify, exploit, subordinate, elevate, and repeat.
 
-**Trigger:** schedule, or a goal being missed
+**Trigger:** schedule, missed goal, or trial checkpoint
 
 | Process | Areas | Config |
 |---|---|---|
-| Search | Decisions, Playbook | The goal, and the settings meant to reach it |
-| Observe | Queue, Audit | The value stream: how long each step takes, and how long work waits before it. Identifies the constraint, where it waits most |
-| Prove | Queue, Playbook | Is the goal missed, and is the constraint why? |
-| Ponder, Predict | Playbook | First exploit it: waste none of its time. Then subordinate the rest to its pace. Elevate it, by adding capacity, only after that |
-| Decide | Playbook | One change. Human: anything that spends past an agreement |
-| Revise | Playbook | Keeps what it replaced |
-| Observe | Queue, Audit | The same measures, after enough runs to tell |
-| Review | Queue, Playbook | Is the goal closer, with nothing else worse? |
-| Revert | Playbook | Only if it isn’t. Either way the chain starts again, since the constraint may have moved |
-
-## Where software isn’t a factory
-
-- **Rework is cheap.** A bad part is scrapped. Bad code is patched, so until it’s released or touches real data, finding a defect a little later often costs little more.
-- **Labor isn’t scarce.** Agents can be added in seconds. People, attention, machines, money and turns on a file can’t.
-- **Material copies.** Any number of runs can learn from one original at once. Only changing it takes turns.
-- **Runs don’t get better.** Workers improve with practice. Here only the Playbook and the chains do, so what a run learned has to be written into them.
+| Search | Decisions, Playbook, Queue | Load priority goals, active Playbook settings, and any open optimization trial |
+| Observe | Queue, Audit | Measure value-stream cycle times, queue waits, and defect rates; identify the active constraint |
+| Review | Decisions, Playbook, Queue, Audit | Verify any open trial against its prediction and check whether priority goals are met |
+| Revert, Revise | Playbook, Queue | Revert a failed trial or close the item if goals are met. Ends the chain |
+| Ponder, Predict | Playbook | Propose one change in TOC order: exploit the constraint, subordinate other chains to it, or elevate capacity last |
+| Decide | Playbook | Human: spend past agreements, authority shifts, looser checks, ratified rules, or irreversible changes. Agent: one bounded change |
+| Revise | Playbook | Apply the single change, retaining the prior version for rollback |
+| Add | Queue | Record the testable prediction and sample size to check on a later run |

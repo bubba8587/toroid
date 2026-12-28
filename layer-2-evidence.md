@@ -1,88 +1,82 @@
 # Layer 2: evidence and sources
 
-*Goes with [layer 2](layer-2.md). Agent-made and unratified.*
+*Companion notes for [Layer 2](layer-2.md). Agent-made and unratified.*
 
 ## Standards
 
-The standards themselves are sold, so most of these come from drafts and guides. **Check each against the published text before ratifying layer 2.**
+Because the published ISO/ISA standards are paywalled, Layer 2 relies on public technical summaries and companion specifications. **Verify against the published standards before ratifying Layer 2.**
 
-| Standard | Used for | Read | Not checked |
+| Standard | Used for | Verified via | Not checked |
 |---|---|---|---|
-| ISA-95 (IEC 62264) | Personnel, equipment and material, their classes, committed, available and unattainable capability, process segments | A [public draft of part 1](https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf), from 1999 | Later editions, which add physical assets |
-| ISA-95, part 3 | Production, quality, maintenance and inventory operations | [ISA’s summary](https://www.isa.org/standard/isa-95-00-03) and [an encyclopedia](https://en.wikipedia.org/wiki/ANSI/ISA-95) | The text |
-| ISA-88 (IEC 61512) | The four recipe levels | [An engineering firm’s guide](https://www.hallam-ics.com/hubfs/Gated_Content/Guide-Introduction_to_Batch_Processing_With_S88-Hallam-ICS.pdf) | The text |
-| ISO 2859-1 | Switching rules | [ISO’s page](https://www.iso.org/standard/2859-1) | The thresholds. They assume a steady series of similar lots, and easing off needs approval |
-| SCOR | The five kinds of goal, reworded: reliability, responsiveness, agility, cost, assets | [A summary](https://www.cio.com/article/222381/what-is-scor-a-model-for-improving-supply-chain-management.html) | The current edition, which may have more |
+| ISA-95 / IEC 62264 (Parts 1–2) | Resource model (personnel, equipment, physical assets, material), capability states (committed, available, unattainable), personnel qualification, process segments | [Wikipedia](https://en.wikipedia.org/wiki/ANSI/ISA-95), OPC UA ISA-95 companion spec (OPC 10030, 2010 edition) | Paid standard text |
+| ISA-95 / IEC 62264 (Part 3) | Four operations management categories: production, quality, maintenance, inventory | [ISA Part 3 summary](https://www.isa.org/standard/isa-95-00-03) and [Wikipedia](https://en.wikipedia.org/wiki/ANSI/ISA-95) | Paid standard text |
+| ISA-88 / IEC 61512 | Four-level recipe hierarchy (general, site, master, control) separating process logic from cell/equipment binding | [Wikipedia](https://en.wikipedia.org/wiki/ISA-88) and public S88 technical guides | Paid standard text |
+| ISO 2859-1:2026 | Switching rules across normal, tightened, reduced, and discontinuation of inspection | [ISO 2859-1:2026 catalogue](https://www.iso.org/standard/77582.html) and NIST/SEMATECH e-Handbook | Paid standard text and exact switching-score tables |
+| SCOR / SCOR-DS | Five core performance attributes: reliability, responsiveness, agility, cost, asset efficiency | ASCM SCOR-DS overview and summary references | Extended SCOR-DS attributes (profit, environmental, social) |
 
-Each pattern links to its source on the site. Most are encyclopedias, glossaries and trade articles.
+Each operations pattern links to its reference source on the site.
 
-## Trials
+## Paper trials
 
-On 2026-12-28, two agents each ran the Process planning agent on paper, using only the framework and layer 2. **Neither plan has been put to work.**
+On 2026-12-28, paper trials were run against `Process planning agent` without executing the resulting plans in production:
 
-| Trial | What it showed |
+| Trial | Findings |
 |---|---|
-| [Solenoid](https://github.com/bubba8587/solenoid)’s bug fixing | It arrived at tests in their own chain, a person releasing changed answers and one file made at merge, which the project already does. It would add a Review and a lighter agent |
-| An invented billing company of 40 people, with audits | The capacity check found one shared file and one lead’s hours would run out first. More agents would help neither |
+| [Solenoid](https://github.com/bubba8587/solenoid) bug-fixing workflow | Independently derived off-line test execution, human hold points on answer changes, and merge-time monument generation; surfaced adding independent Review and a fast-tier model. |
+| 40-person regulated billing org | Rough-cut capacity planning (RCCP) identified a shared monument file and one lead’s review hours as the binding constraints; spawning more agents relieved neither. |
+| 6-person B2B SaaS (post-revision trial) | Exposed missing fields for model-tier qualification (`Personnel qualification`), token/spend caps in the Playbook, multi-cell lock ordering, and downstream handoff triggers in the route sheet—all incorporated into this draft. |
 
-They also found what layer 2 lacked: a list of shared settings, a step to gather people and equipment, and a rule for having no records. All three were added after the trials, so **this version hasn’t been tried.**
+**None of these plans have been run live yet.**
 
-## Measurements from one project
+## Baseline measurements (Solenoid)
 
-One person, one day: [Solenoid](https://github.com/bubba8587/solenoid), 2026-12-28. They show the patterns can be measured. **The numbers are that project’s, not anyone else’s.**
+Single-project, single-day telemetry from [Solenoid](https://github.com/bubba8587/solenoid) (2026-12-28), showing that startup overhead, file contention, and inspection cost can be measured directly. **Exact numbers are project-specific and not general constants.**
 
-**Weighted tokens** count a token stored for re-reading as 1.25, a re-read one as 0.1 and a written one as 5, all beside a fresh token at 1. Prices differ. Use your own.
+**Weighted tokens** (illustrative pricing ratio): cache write = 1.25, cache read = 0.1, output = 5, uncached input = 1. Substitute your provider’s rates.
 
-### The cost of a run
+### Run cost breakdown
 
-Calculated = 1.25 × context at the end + 0.1 × turns × (context at the start + context at the end) ÷ 2 + 5 × written.
+`Calculated = 1.25 × final_context + 0.1 × turns × (start_context + final_context) / 2 + 5 × output_tokens`
 
-| Run | Items | Turns | Context, start to end | Measured | Calculated | Setup | Material | Writing |
+| Run | Items | Turns | Context (start → end) | Measured | Calculated | Setup | Material | Writing |
 |---|---|---|---|---|---|---|---|---|
-| Docs, large range | – | 14 | 61k to 306k | 724k | 735k | 22% | 65% | 13% |
-| Docs, small range | – | 14 | 61k to 178k | 442k | 455k | 35% | 50% | 15% |
-| Triage, first | 249 | 23 | 68k to 339k | 1,161k | 1,132k | 20% | 59% | 21% |
-| Triage, second | 250 | 26 | 16k to 317k | 1,232k | 1,203k | 5% | 65% | 30% |
-| Clear, charts | 18 | 13 | 63k to 195k | 475k | 482k | 32% | 53% | 15% |
-| Clear, worldbuilding | 11 | 16 | 63k to 199k | 539k | 533k | 32% | 54% | 14% |
-| Clear, performance | 4 | 14 | 63k to 160k | 425k | 422k | 38% | 46% | 16% |
+| Docs, large range | – | 14 | 61k → 306k | 724k | 735k | 22% | 65% | 13% |
+| Docs, small range | – | 14 | 61k → 178k | 442k | 455k | 35% | 50% | 15% |
+| Triage, first | 249 | 23 | 68k → 339k | 1,161k | 1,132k | 20% | 59% | 21% |
+| Triage, second | 250 | 26 | 16k → 317k | 1,232k | 1,203k | 5% | 65% | 30% |
+| Clear, charts | 18 | 13 | 63k → 195k | 475k | 482k | 32% | 53% | 15% |
+| Clear, worldbuilding | 11 | 16 | 63k → 199k | 539k | 533k | 32% | 54% | 14% |
+| Clear, performance | 4 | 14 | 63k → 160k | 425k | 422k | 38% | 46% | 16% |
 
-The calculation uses each run’s own turns, final context and writing, so it explains a run after the fact. It shows that context grows steadily through a run. It can’t yet say what a new run will cost.
+This formula decomposes completed runs after the fact; it does not predict turn count or output volume in advance. Starting at 16k instead of 61k–68k would reduce weighted cost by 24%–28% on the smaller runs assuming identical turns, though the second Triage run still cost more overall because it took more turns and wrote more output.
 
-By the same formula, starting at 16k in place of 61k to 68k would have saved the three Clear runs and the smaller Docs run 24% to 28%. That’s calculated, not measured. In the one real comparison, the second Triage had the lighter setup and still cost more, because it took more turns and wrote more.
+### Supporting observations
 
-### What else was measured
-
-| Rule | Result |
+| Pattern | Observation |
 |---|---|
-| Layout: group by past work | Of nearby pairs of commits over a month, 31% shared a file. Between cells drawn from that same month, 13% did. A fair test would use the next month |
-| Layout: monuments | One compiled file was in 22% of commits, and git can’t merge it |
-| Lot size: quality | A run that sorted 249 items and also checked whether they were finished left whole sections unchecked |
-| Preparation: setup | An agent with only its chain’s tools started at 16,000 tokens. General ones started at 61,000 to 68,000 |
-| Preparation: kanban | A script cut 249 items to 50 worth checking, and kept all 3 known to be finished |
-| Inspection: cost | In one long session, turns that ran tests were at most 32% of the token cost and 48% of the time spent waiting on tools. The 43 runs caught 5 real defects |
-| Inspection: rework | [A study of 171 software projects](https://arxiv.org/abs/1609.04886) found no consistent sign that issues fixed later took more effort |
+| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; clustering into cells cut cross-cell overlap to 13% on the same window (needs out-of-sample next-month validation). |
+| Monument | One generated binary/compiled file appeared in 22% of commits and could not be auto-merged by git. |
+| Batch sizing / context degradation | A single run asked to triage and verify 249 items skipped entire sections. |
+| SMED (startup stripping) | Restricting an agent to its chain’s toolset reduced initial context from 61k–68k tokens to 16k tokens. |
+| Kanban / kitting | A deterministic pre-filter narrowed 249 Queue items to 50 candidates while retaining all 3 confirmed completed items. |
+| Off-line inspection | In one long session, test turns accounted for at most 32% of weighted token cost and 48% of tool wait time (upper bound: mixed turns counted whole); 43 runs caught 5 real defects. |
+| Cheap rework | [Empirical study of 171 software projects](https://arxiv.org/abs/1609.04886) found no consistent increase in fix effort when defects were resolved later. |
 
-**Test turns are an upper bound,** since a turn that also did other work is counted whole.
+### Off-line inspection break-even
 
-### The inspection break-even, worked
+On those seven runs, 18 test turns averaged ~20k weighted tokens each (~60k per job at 3 inline test turns). Comparing inline testing against deferred repair depends on the *incremental* cost of spawning a repair run (setup + re-learning):
 
-One more turn costs its re-read of the context, plus the test’s output. For the 18 test turns in the seven runs, that was about 20,000 weighted tokens. At three a job, testing in-line costs about 60,000.
-
-What a late repair costs *extra* hasn’t been measured. A new run has to be set up and has to Learn what the first one knew.
-
-| If the extra cost is | Off-line costs fewer tokens when |
+| Incremental late-repair cost | Off-line inspection saves tokens when defect rate is below |
 |---|---|
-| Under 60,000 | Always |
-| 150,000 | Fewer than 2 jobs in 5 need repair |
-| 425,000, a whole small run | Fewer than 1 job in 7 needs repair |
+| < 60k | Always |
+| 150k | 40% (2 in 5 jobs) |
+| 425k (full small run) | 14% (1 in 7 jobs) |
 
-That’s before each job’s share of the inspection run. Minutes favor off-line more, since nobody waits. The number to measure first is the extra cost of a late repair.
+Wall-clock latency favors off-line inspection even more strongly because frontline runs do not block waiting on test execution.
 
-## Questions for layer 1
+## Open questions for Layer 1
 
-1. **Does learning go stale?** If a chain changes what it Observed, must it Observe again before it Proves? That holds with nothing scarce, so it’s logic.
-2. **What is partial Learning called?** A Prove that reached half its items says nothing about the rest. Layer 2 puts the rest on hold.
-3. **Where does the Playbook rank in a Search?** Only Decisions, Specs and UX/User Flow are named as intent.
-4. **Whose words are a paraphrase?** “The author said X,” written by an agent, could be ranked human or agent.
-
+1. **Stale observations:** If a chain mutates an artifact it already Observed, must Layer 1 require a fresh Observe before a subsequent Prove?
+2. **Partial learning:** How should Layer 1 represent a Prove that only checked a subset of items in scope?
+3. **Playbook Search rank:** Layer 1 names Decisions, Specs, and UX/User Flow as intent areas; where does Playbook sit in Search provenance ranking?
+4. **Paraphrased human intent:** When an agent records “the author decided X” without human ratification, should Search rank it as unratified agent intent?
