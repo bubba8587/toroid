@@ -2,7 +2,7 @@
 // Run: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { areaIcon, artLegend, blankChain, resourceIcon, processArt } from "./site/art.mjs";
+import { areaIcon, artLegend, blankChain, processArt, resourceIcon, themeIcon } from "./site/art.mjs";
 import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
 
 const SITE = "https://bubba8587.github.io/toroid/";
@@ -113,6 +113,10 @@ ${chains.chains.map((c) => chain(c, 4)).join("\n")}</section>`;
 const setKind = (n) => (n === 1 ? " one" : n === 6 ? " six" : n > 4 ? " many" : "");
 const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="#own">$&</a>');
 const markRule = (s) => esc(s).replace(/provenance labels|ratification rules/, "<mark>$&</mark>");
+const SECTIONS = [["areas", "Areas"], ["processes", "Processes"], ["forms", "Child forms"], ["chains", "Chains"], ["factory", "Layer 2"]];
+const sectionLinks = () => SECTIONS.map(([id, name]) => `<a href="#${id}">${name}</a>`).join("");
+// Clear over the top of the page, orange with the wordmark once it scrolls (site/page.js).
+const bar = () => `<div class="bar"><div><a class="home" href="#top">${wordmark()}</a><nav aria-label="Page">${sectionLinks()}</nav><a href="${REPO}">GitHub</a><button type="button" class="theme" hidden>${themeIcon()}</button></div></div>`;
 function page() {
   return `<!doctype html>
 <html lang="en">
@@ -128,11 +132,13 @@ function page() {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon(SMALL))}">
+<script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
 ${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComponent(coilTile())}`)}</style>
 </head>
 <body id="top">
 ${ringDefs()}
+${bar()}
 <header class="top"><h1>${wordmark({ tail: 60000 })}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
 <main>
 <section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${refs(html(F.intro))}</p></header>
@@ -152,7 +158,7 @@ ${F.chains.chains.map((c) => chain(c)).join("\n")}
 </section>
 ${layer2()}
 </main>
-<footer class="band"><nav aria-label="Sections"><a href="#top">Top</a><a href="#areas">Areas</a><a href="#processes">Processes</a><a href="#forms">Child forms</a><a href="#chains">Chains</a><a href="#factory">Layer 2</a></nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
+<footer class="band"><nav aria-label="Sections"><a href="#top">Top</a>${sectionLinks()}</nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
 <script type="module">
 const LEADS = ${JSON.stringify(LEADS)};
 ${read("site/page.js")}</script>

@@ -56,3 +56,24 @@ function draw(graph) {
 }
 const graphs = [...document.querySelectorAll(".graph")], all = () => graphs.forEach(draw);
 new ResizeObserver(all).observe(document.body); still.addEventListener("change", all); document.fonts.ready.then(all); all();
+
+// The bar turns orange once the page scrolls.
+const bar = document.querySelector(".bar"), scrolled = () => bar.classList.toggle("on", scrollY > 8);
+addEventListener("scroll", scrolled, { passive: true }); scrolled();
+
+// Light or dark: the system's choice until someone picks the other, which is kept for their next visit.
+const theme = document.querySelector(".theme"), system = matchMedia("(prefers-color-scheme: dark)"), root = document.documentElement;
+const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
+function showTheme() {
+  const dark = isDark();
+  theme.classList.toggle("dark", dark);
+  theme.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+  theme.title = theme.getAttribute("aria-label");
+}
+theme.addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark", same = (next === "dark") === system.matches;
+  if (same) delete root.dataset.theme; else root.dataset.theme = next;
+  try { if (same) localStorage.removeItem("theme"); else localStorage.setItem("theme", next); } catch {}
+  showTheme();
+});
+system.addEventListener("change", showTheme); theme.hidden = false; showTheme();

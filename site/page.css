@@ -1,8 +1,10 @@
 @font-face { font-family: Atkinson; src: url(fonts/atkinson.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: Atkinson Mono; src: url(fonts/atkinson-mono.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-:root { color-scheme: light dark; --paper: light-dark(#fafafa, #121212); --dot: light-dark(#d6d6d6, #303030); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #f5590a; }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+:root:not([data-theme]) { color-scheme: light dark; }
+:root { --paper: light-dark(#fafafa, #121212); --dot: light-dark(#d6d6d6, #303030); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #f5590a; }
 * { box-sizing: border-box; }
-html { font-size: 93.75%; scroll-behavior: smooth; overflow-x: clip; background: var(--paper) radial-gradient(circle, var(--dot) 1.2px, #0000 1.7px) 0 0 / 32px 32px; }
+html { font-size: 93.75%; scroll-padding-top: 2.6rem; scroll-behavior: smooth; overflow-x: clip; background: var(--paper) radial-gradient(circle, var(--dot) 1.2px, #0000 1.7px) 0 0 / 32px 32px; }
 body { margin: 0 auto; max-width: 1240px; padding: 0 clamp(1.25rem, 4.5vw, 3.1rem); display: grid; gap: clamp(4.03rem, 9.92vh, 6.51rem); color: var(--ink); font: 400 1.0625rem/1.5 Atkinson, system-ui, sans-serif; }
 h1, h2, h3, h4, h5, p, ul, ol, figure { margin: 0; } ul, ol { padding-left: 1.1em; } p { max-width: 60ch; } p, li { text-wrap: pretty; } em { font-weight: 750; }
 h1, h2 { font-weight: 800; letter-spacing: -.04em; line-height: 1; text-wrap: balance; } h2 { font-size: clamp(1.744rem, 2.76vw, 2.526rem); }
@@ -10,6 +12,12 @@ a { color: inherit; text-decoration: underline var(--amber) .16em; text-underlin
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 1.92rem; } footer nav, footer .links { display: flex; flex-wrap: wrap; gap: .6rem 1.44rem; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 5px; border-radius: 3px; }
 section { display: grid; gap: 1.28rem; min-width: 0; scroll-margin-top: 3rem; } .lead { font-size: clamp(1.169rem, .96vw, 1.284rem); line-height: 1.42; }
+
+/* the bar: clear at the top of the page, orange with the wordmark once it scrolls */
+.bar { position: fixed; z-index: 5; inset: 0 0 auto; border-bottom: 2px solid #0000; transition: background-color .18s, border-color .18s; } .bar > div { max-width: 1240px; min-height: 3.2rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4.5vw, 3.1rem); display: flex; align-items: center; gap: 1.5rem; } .bar nav { display: flex; gap: 1.5rem; margin-left: auto; } .bar a { white-space: nowrap; }
+.bar a { text-decoration-color: #0000; } .bar a:hover { text-decoration-color: currentColor; } .bar .home { line-height: 0; visibility: hidden; opacity: 0; transition: opacity .18s, visibility .18s; } .bar .wordmark { width: 6.2rem; margin: 0; overflow: hidden; }
+.theme { font: inherit; color: inherit; background: none; border: 0; padding: .45rem; margin-right: -.45rem; line-height: 0; cursor: pointer; } .theme .icon { width: 21px; height: 21px; } .theme .sun, .theme.dark .moon { display: none; } .theme.dark .sun { display: block; }
+.bar.on { --ink: #121212; --core: #121212; color: #121212; background: var(--amber); border-color: #121212; } .bar.on .home { visibility: visible; opacity: 1; } .bar.on :focus-visible { outline-color: #121212; }
 
 main { display: contents; }
 .top { min-height: min(62vh, 34rem); display: grid; align-content: center; gap: clamp(1.3rem, 1.86vh, 1.6rem); padding: 2.48rem 0 0; }
@@ -39,7 +47,7 @@ h1 { line-height: 0; } .wordmark { width: clamp(10rem, 15vw, 13rem); margin-bott
 
 /* bands: orange from edge to edge, for the rules each layer is held to and the end of the page */
 .band { --ink: #121212; --soft: #121212; --faint: #1212126b; --paper: var(--amber); --dot: #0000; position: relative; color: #121212; border-image: linear-gradient(var(--amber) 0 0) fill 0 / 0 / 0 100vmax; clip-path: inset(0 -100vmax); padding: clamp(2.17rem, 7vw, 4.03rem) 0; } .band li::marker { color: #121212; } .band a, .band .ref { text-decoration-color: #121212; } .band :focus-visible { outline-color: #121212; }
-footer.band { padding: 1.92rem 0; }
+section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .hard { gap: 1.736rem; } .hard > * { position: relative; } .hard-rule { display: grid; gap: 1.1rem; max-width: 40rem; } .hard h2 { font-size: 1.238rem; letter-spacing: -.01em; } .hard .lead { max-width: 52ch; } .rule { font-size: clamp(1.468rem, 2.22vw, 2.158rem); font-weight: 800; line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; max-width: none; } mark { color: var(--amber); background: linear-gradient(#0000 11%, #121212 11% 92%, #0000 92%); padding: 0 .12em .04em; margin: 0 -.06em; white-space: nowrap; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
 /* chains: a line with a stop per step */
@@ -57,7 +65,7 @@ footer.band { padding: 1.92rem 0; }
 .chain > h4 { font-size: clamp(1.25rem, 1.3vw, 1.45rem); letter-spacing: -.03em; line-height: 1.08; margin-top: 0; }
 
 /* the plates: whatever labels, counts or sets something is in mono */
-.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .step > p, .ranks li::before, .closing figcaption, footer { font-family: Atkinson Mono, ui-monospace, monospace; }
+.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .step > p, .ranks li::before, .closing figcaption, footer, .bar { font-family: Atkinson Mono, ui-monospace, monospace; }
 .tagline { font-weight: 650; font-size: clamp(1.33rem, 2.34vw, 2.204rem); letter-spacing: -.06em; line-height: 1.12; text-wrap: balance; }
 .area h3 span { display: block; font-size: 1rem; font-weight: 500; margin-bottom: .3rem; } .area h3 span::before { content: attr(data-pad); }
 .example, .legend, .suggested, .config, .status, .places, .step > p, .closing figcaption { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
@@ -74,6 +82,7 @@ footer.band { padding: 1.92rem 0; }
 @media (prefers-reduced-motion: no-preference) { @keyframes turn { to { rotate: 1turn; } } .slab { animation: turn 120s linear infinite; } }
 
 @media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .bar nav { display: none; } .bar .home { margin-right: auto; } }
 @media (max-width: 700px) {
   .source { --size: 46px; rotate: 90deg; } .first { grid-column: span 2; } .hard { padding-bottom: 46vw; } .hard .slab { width: 62vw; right: -12vw; top: auto; bottom: -24vw; translate: none; }
   body { gap: 3.72rem; } .top { min-height: 62vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.736rem 1.4rem; } .area h3, .form h3 { font-size: 1.155rem; }
@@ -81,9 +90,9 @@ footer.band { padding: 1.92rem 0; }
   .layer { grid-template-columns: minmax(0, 1fr); }
   .graph { gap: 1.7rem; } .step { padding: 0 0 0 2.6rem; } .step .name { min-height: 18px; margin-top: -2px; } .step.dead { margin-left: 2.6rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar, .bar .home { transition: none; } }
 @media print {
   html { background: #fff; } body { gap: 2.17rem; padding: 0; color: #121212; } .top { min-height: auto; padding: 0 0 1.2rem; }
   .area, .process, .form, .chain { break-inside: avoid; } .band { padding: 1.6rem; border: 2px solid #121212; border-image: none; clip-path: none; }
-  .hard .slab, .bead, footer nav { display: none; } mark { background: none; color: inherit; text-decoration: underline var(--amber) .16em; }
+  .hard .slab, .bead, .bar, footer nav { display: none; } mark { background: none; color: inherit; text-decoration: underline var(--amber) .16em; }
 }
