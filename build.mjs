@@ -106,7 +106,7 @@ function layer2() {
   const part = (p, lead, art) => `<section id="${idOf(p.title)}" class="part"><h3>${p.title}</h3><p class="lead">${lead}</p><div class="set${setKind(p.items.length)}">\n${p.items.map((x) => processHtml(x, false, art, 4)).join("\n")}</div></section>`;
   return `<section id="factory" class="layer band"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${esc(L2.text).replace("six resources", '<a href="#resources">$&</a>').replace("five settings", '<a href="#settings">$&</a>')}</p></header><div class="laws">${rules.map((r) => `<div class="hard-rule"><p class="rule">${esc(r.rule)}</p><p>${esc(r.text)}</p></div>`).join("\n")}</div></section>
 ${part(resources, standard(resources), resourceIcon)}
-${part(settings, esc(settings.text), processArt)}
+${part(settings, refs(esc(settings.text)), processArt)}
 <section id="planning" class="chains part"><header><h3>${chains.title}</h3></header>
 ${chains.chains.map((c) => chain(c, 4)).join("\n")}</section>`;
 }

@@ -223,6 +223,6 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 
 ## Layer 2: the factory
 
-*Draft: agent-made, unratified.* Layer 1 sets what happens, and in what order. Layer 2 sets what that takes: six resources that are scarce, and five settings for how a chain uses them. The same chain can run in any factory. Its settings change, and it gains any step an obligation adds.
+*Draft: agent-made, unratified.* Layer 1 defines what a chain does logically. Layer 2 binds it to a real operation through six resources that constrain execution and five settings that govern how each chain uses them. Like an ISA-88 recipe, the logical chain stays portable while its settings and compliance gates adapt to your organization.
 
 [Read it here](layer-2.md)
