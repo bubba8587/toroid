@@ -6,7 +6,7 @@ Toroid is an effort to break down the nebulous concept of “software factories�
 
 [bubba8587.github.io/toroid](https://bubba8587.github.io/toroid/)
 
-A software project breaks into 13 areas, listed in order of importance. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true—such as Decisions, Specs and UX/User Flow); others hold function (what implements and checks it—such as Functional code and Tests).
+A software project breaks into 13 areas, listed in order of importance. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true—such as Decisions, the Playbook, Specs and UX/User Flow); others hold function (what implements and checks it—such as Functional code and Tests).
 
 | # | Area | Owns | For example |
 |---|---|---|---|
@@ -55,7 +55,7 @@ Establishes what *should* be true.
     4. Unratified agent intent
     5. Other unratified agent artifacts
     6. Unratified outside source
-- Within a rank, Docs and Queue come last.
+- Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
 
 *Suggested:* report conflicts, even when the ranking settles them.
 

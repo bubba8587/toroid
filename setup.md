@@ -98,7 +98,7 @@ Learn processes produce findings and change nothing, including provenance.
     4. Unratified agent intent
     5. Other unratified agent artifacts
     6. Unratified outside source
-  - Within a rank, Docs and Queue come last.
+  - Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
 - Prove: Establishes whether what is true matches what should be true, and why.
   - Needs both an Observe and a Search.
   - Anything changed since it was Observed must be Observed again first.
@@ -171,7 +171,7 @@ Learn processes produce findings and change nothing, including provenance.
     4. Unratified agent intent
     5. Other unratified agent artifacts
     6. Unratified outside source
-  - Within a rank, Docs and Queue come last.
+  - Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
 - Prove: Establishes whether what is true matches what should be true, and why.
   - Needs both an Observe and a Search.
   - Anything changed since it was Observed must be Observed again first.
@@ -247,7 +247,7 @@ Learn processes produce findings and change nothing, including provenance.
     4. Unratified agent intent
     5. Other unratified agent artifacts
     6. Unratified outside source
-  - Within a rank, Docs and Queue come last.
+  - Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
 - Prove: Establishes whether what is true matches what should be true, and why.
   - Needs both an Observe and a Search.
   - Anything changed since it was Observed must be Observed again first.
@@ -343,7 +343,7 @@ Learn processes produce findings and change nothing, including provenance.
     4. Unratified agent intent
     5. Other unratified agent artifacts
     6. Unratified outside source
-  - Within a rank, Docs and Queue come last.
+  - Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
 - Ponder: Establishes what could be true.
   - Needs no recorded intent.
   - Its findings are speculation until Observed or Decided.
@@ -424,7 +424,7 @@ Learn processes produce findings and change nothing, including provenance.
     4. Unratified agent intent
     5. Other unratified agent artifacts
     6. Unratified outside source
-  - Within a rank, Docs and Queue come last.
+  - Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
 - Prove: Establishes whether what is true matches what should be true, and why.
   - Needs both an Observe and a Search.
   - Anything changed since it was Observed must be Observed again first.
@@ -498,7 +498,7 @@ Learn processes produce findings and change nothing, including provenance.
     4. Unratified agent intent
     5. Other unratified agent artifacts
     6. Unratified outside source
-  - Within a rank, Docs and Queue come last.
+  - Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
 - Prove: Establishes whether what is true matches what should be true, and why.
   - Needs both an Observe and a Search.
   - Anything changed since it was Observed must be Observed again first.

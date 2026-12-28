@@ -72,5 +72,4 @@ Wall-clock latency favors off-line inspection even more strongly because frontli
 ## Open questions for the core framework
 
 1. **Partial learning:** How should a Prove represent checking only a subset of items in scope?
-2. **Playbook Search rank:** Decisions, Specs, and UX/User Flow are named as intent areas; where does Playbook sit in Search provenance ranking?
-3. **Paraphrased human intent:** When an agent records “the author decided X” without human ratification, should Search rank it as unratified agent intent?
+2. **Paraphrased human intent:** When an agent records “the author decided X” without human ratification, should Search rank it as unratified agent intent?
