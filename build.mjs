@@ -115,7 +115,7 @@ function layer2() {
   const { inputs, patterns, recipes, sheets, operations, chains, limits } = L2;
   const rule = (r) => typeof r === "string" ? `<li>${refs(esc(r))}</li>` : `<li>${esc(r.text)}<ol class="ranks">${r.ranks.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></li>`;
   const pattern = (p) => `<article class="pattern"><h4><a href="${p.source}">${esc(p.name)}</a></h4>${[p.is, p.here, p.when].map((t, i) => `<p data-is="${patterns.columns[i]}">${i ? refs(esc(t)) : esc(t)}</p>`).join("")}</article>`;
-  return `<section id="factory" class="layer"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${refs(esc(L2.text))}</p></header><ul class="bounds">${L2.rules.map(rule).join("")}</ul></section>
+  return `<section id="factory" class="layer band"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${refs(esc(L2.text))}</p></header><ul class="bounds">${L2.rules.map(rule).join("")}</ul></section>
 ${part("limits", limits, limits.text ? esc(limits.text) : "", cards(limits.items))}
 ${part("inputs", inputs, standard(inputs), cards(inputs.items, inputIcon))}
 ${part("patterns", patterns, esc(patterns.text), `<div class="groups">${patterns.groups.map((g) => `<div class="group">${coil(g.patterns.length)}<header><p><b>${g.name}</b> <span>${esc(g.text)}</span></p></header><div class="columns" aria-hidden="true"><i></i>${patterns.columns.map((c) => `<span>${c}</span>`).join("")}</div>${g.patterns.map(pattern).join("\n")}</div>`).join("\n")}</div>`)}
@@ -148,7 +148,7 @@ ${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComp
 </head>
 <body id="top">
 ${ringDefs()}
-<header class="top"><h1>${wordmark()}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
+<header class="top"><h1>${wordmark({ tail: 60000 })}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
 <main>
 <section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${refs(html(F.intro))}</p></header>
 ${F.areas.map((a, i) => `<article class="area${a.link ? " first" : ""}" id="${idOf(a.name)}">${areaIcon(a.name)}<h3><span${i < 9 ? ' data-pad="0"' : ""}>${i + 1}</span>${esc(a.name)}</h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p>${a.link ? `<p class="link">${linked(a.link, (t) => `<a href="${a.link.url}">${t}</a>`)}</p>` : ""}</article>`).join("\n")}
@@ -160,14 +160,14 @@ ${F.processes.domains.map((d) => `<div class="domain" id="${idOf(d.name)}">${coi
 </div></section>
 <section id="forms"><h2>${F.childForms.title}</h2><p class="lead">${esc(F.childForms.text)}</p>
 <div class="forms">${F.childForms.forms.map((f) => `<article class="form" id="${idOf(f.name)}">${processArt(f.name)}<h3>${f.name}</h3><p>${refs(esc(f.text), f.name)}</p></article>`).join("\n")}</div></section>
-<section id="rule" class="hard"><h2>${F.rules.title}</h2>${F.rules.rules.map((r) => `<div class="hard-rule"><p class="rule">${markRule(r.rule)}</p><p class="lead">${esc(r.text)}</p></div>`).join("\n")}${ring("slab")}</section>
+<section id="rule" class="hard band"><h2>${F.rules.title}</h2>${F.rules.rules.map((r) => `<div class="hard-rule"><p class="rule">${markRule(r.rule)}</p><p class="lead">${esc(r.text)}</p></div>`).join("\n")}${ring("slab")}</section>
 <section id="chains" class="chains"><header><h2>${F.chains.title}</h2><p class="lead">${esc(F.chains.text)}</p></header>
-${F.chains.chains.map(chain).join("\n")}
+${F.chains.chains.map((c) => chain(c)).join("\n")}
 <figure id="own" class="closing">${blankChain()}<figcaption>For your own creations</figcaption></figure>
 </section>
 ${layer2()}
 </main>
-<footer><nav aria-label="Sections"><a href="#top">Top</a><a href="#areas">Areas</a><a href="#processes">Processes</a><a href="#forms">Child forms</a><a href="#chains">Chains</a><a href="#factory">Layer 2</a></nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
+<footer class="band"><nav aria-label="Sections"><a href="#top">Top</a><a href="#areas">Areas</a><a href="#processes">Processes</a><a href="#forms">Child forms</a><a href="#chains">Chains</a><a href="#factory">Layer 2</a></nav><div class="links"><a href="${REPO}">GitHub</a><a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a></div></footer>
 <script type="module">
 const LEADS = ${JSON.stringify(LEADS)};
 ${read("site/page.js")}</script>

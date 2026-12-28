@@ -70,6 +70,11 @@ test("every pattern in layer 2 is named once, filled in and sourced", () => {
     assert.match(p.source, /^https:/, p.name);
   }
 });
+test("the page has one h1, and no heading skips a level", () => {
+  const levels = [...outputs()["index.html"].matchAll(/<h(\d)[ >]/g)].map((m) => +m[1]);
+  assert.equal(levels.filter((l) => l === 1).length, 1);
+  levels.forEach((l, i) => assert.ok(l >= 1 && l <= 6 && (!i || l <= levels[i - 1] + 1), `heading ${i + 1}: h${levels[i - 1]} to h${l}`));
+});
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);
 });
