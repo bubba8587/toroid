@@ -171,7 +171,7 @@ A process chain is a trigger and a sequence of processes, each with its areas an
 
 | Process | Areas | Config |
 |---|---|---|
-| Observe | Dependencies, Functional code |  |
+| Observe | Dependencies, Functional code, Tests |  |
 | Search | Decisions, Specs, Queue |  |
 | Ponder, Predict | Dependencies | Compare alternatives, predict what breaks |
 | Decide | Dependencies | Agent: minor versions, unused packages |

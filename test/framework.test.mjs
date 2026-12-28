@@ -42,6 +42,17 @@ test("every Decide comes after a Search, every Prove after an Observe and a Sear
     }
   });
 });
+test("every Prove, a Review included, covers only areas already Observed or Searched", () => {
+  const parent = Object.fromEntries(F.childForms.forms.map((f) => [f.name, f.parent]));
+  for (const c of F.chains.chains) {
+    const learned = new Set();
+    c.steps.forEach(([p, a, cfg], i) => {
+      const names = p.split(", ").map((n) => parent[n] ?? n), over = a.split(", ").map((n) => n.replace(/ \(.*\)$/, ""));
+      if (names.includes("Prove")) for (const area of over) assert.ok(learned.has(area), `${c.name}, step ${i + 1}: ${area}`);
+      if (!/\bends the chain\b/i.test(cfg) && (names.includes("Observe") || names.includes("Search"))) over.forEach((area) => learned.add(area));
+    });
+  }
+});
 test("internal links resolve and areas and domains are cross-linked", () => {
   const html = outputs()["index.html"];
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
