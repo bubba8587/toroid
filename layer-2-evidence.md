@@ -1,12 +1,48 @@
 # Layer 2: evidence and sources
 
-*Goes with [draft 5 of layer 2](layer-2.md). Agent-made and unratified.*
+*Goes with [draft 6 of layer 2](layer-2.md). Agent-made and unratified.*
 
-One project, one person, one day: [Solenoid](https://github.com/bubba8587/solenoid), 2026-12-28. The terms are established. Whether they hold for agents anywhere else is untested.
+## Standards
+
+These are descriptions of the standards, not their text, which is sold. **Each needs checking against the standard itself before layer 2 is ratified.**
+
+| Standard | Checked | Not checked |
+|---|---|---|
+| [ISA-95 / IEC 62264](https://www.siemens.com/en-us/technology/isa-95-framework-layers/) | Its [part 5 contents](https://www.isa.org/documents/d/isa-public/isa-95-00-05-toc) list operations capability, definition, schedule and performance | How it defines each |
+| [ISA-88 / IEC 61512](https://en.wikipedia.org/wiki/ISA-88) | The four recipe types, and that recipe and equipment are kept apart | The exact boundary between site and master recipes |
+| [SCOR](https://www.cio.com/article/222381/what-is-scor-a-model-for-improving-supply-chain-management.html) | The five performance attributes | The current edition’s wording |
+| [COSO](https://www.wikipedia.org/wiki/Committee_of_Sponsoring_Organizations_of_the_Treadway_Commission) | Control activities include authorizations and segregation of duties | Its 17 principles |
+| [ISO 9001](https://info.advisera.com/hubfs/9001Academy/9001Academy_FreeDownloads/Clause_by_clause_explanation_of_ISO_9001_2015_EN.pdf) | Clauses 5.3 (roles), 8.5.2 (traceability) and 8.7 (nonconforming outputs) exist | What each requires |
+| [ISO 2859-1](https://www.iso.org/standard/2859-1) | The 2026 edition’s normal, tightened, reduced and skip-lot inspection, with rules for switching | The thresholds, which assume a steady series of similar lots |
+| [ISO 22400](https://www.iso.org/standard/54497.html) | It defines indicators for manufacturing operations | Whether it includes the ones used here |
+| [ISO 22468](https://www.isotc154.org/standards/iso-22468-2020/) | Value stream management, and that it covers data processes | Its method |
+| [ISO 13053](https://www.iso.org/standard/52901.html) | It sets out the DMAIC phases | Its detail |
+
+## Sources
+
+Mostly encyclopedias, glossaries and trade articles. Check the original texts before ratifying.
+
+- **Resources:** [renewable and nonrenewable resources](https://link.springer.com/chapter/10.1007/978-3-662-00074-8_7), [job-shop scheduling](https://www.wikipedia.com/wiki/Job-shop_problem), [inventory carrying cost](https://en.wikipedia.org/wiki/Economic_order_quantity), [lead time](https://leanconstruction.org/blog/key-definitions-cycle-time-lead-time-takt-time/), [make or buy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/make-or-buy-decisions)
+- **Price:** [cost of delay](https://en.wikipedia.org/wiki/Cost_of_delay), [shadow price](https://pubsonline.informs.org/doi/fpi/10.1287/inte.12.2.61)
+- **Layout:** [production flow analysis](https://www.brainkart.com/article/Production-Flow-Analysis_6419/), [monument](https://www.lean.org/lexicon-terms/monument/), [final assembly and feeder lines](https://www.wikipedia.org/wiki/Feeder_line_(manufacturing)), [5S](https://asq.org/quality-resources/lean/five-s-tutorial)
+- **Lot size:** [economic production quantity](https://en.wikipedia.org/wiki/Economic_production_quantity), [lot size and quality (Porteus, 1986)](https://pubsonline.informs.org/doi/fpi/10.1287/opre.34.1.137), [SMED](https://leanproduction.com/smed), [lot splitting](https://www.eng.buffalo.edu/~nagi/papers/IJPE-SGD.pdf)
+- **Preparation:** [kanban](https://www.wikipedia.org/wiki/Kanban), [kitting](https://www.ease.io/blog/kitting-in-manufacturing/)
+- **Flow:** [theory of constraints](https://leanproduction.com/theory-of-constraints), [drum-buffer-rope](https://www.bdc.ca/en/articles-tools/operations/operational-efficiency/production-planning-drum-buffer-rope), [Kingman’s formula](https://en.wikipedia.org/wiki/Kingman%27s_formula)
+- **Inspection:** [unpaced lines and buffers](https://www.allaboutlean.com/mixed-model-sequencing-5/), [off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [self-checks and successive checks](https://www.championx.com/resource-library/improving-quality-successive-checks/), [poka-yoke](https://mag.toyota.co.uk/poka-yoke/), [economic inspection interval](https://cris.iucc.ac.il/en/publications/economic-design-of-offline-inspections-for-a-batch-production-pro/), [material on hold](https://tulip.co/blog/material-review-board/), [hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [the 171 projects](https://arxiv.org/abs/1609.04886), [Deming’s third point](https://curiouscat.com/management/deming/ceasedependanceonmassinspection)
+- **Sheets and method:** [routing and route sheets](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2345383.html), [control plan and reaction plan](https://aiag.org/quality/quality-core-tools/control-plan), [methods engineering](https://www.wikipedia.com/wiki/Methods_engineering), [activity-based costing](https://www.shopify.com/blog/activity-based-costing), [first-pass yield](https://en.wikipedia.org/wiki/First-pass_yield)
+
+Used from general knowledge, with no source yet: finite capacity, standard cost, the six method study steps in that order.
+- **Goals and demand:** [product-process matrix](https://en.wikipedia.org/wiki/Hayes-Wheelwright_matrix), [make-to-stock and make-to-order](https://www.wikipedia.org/wiki/Order_fulfilment), [fast tracking](https://www.pmi.org/learning/library/fast-tracking-projects-save-time-3847)
+- **People and authority:** [RACI](https://en.wikipedia.org/wiki/Responsibility_assignment_matrix), [delegation of authority](https://umbrex.com/resources/frameworks/organization-frameworks/delegation-of-authority-doa-framework/), [segregation of duties](https://wikipedia.com/wiki/Separation_of_duties), [compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/)
+- **Equipment and agreements:** [finite capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/), [lights-out production](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)), [level and chase strategies](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/aggregate-planning), [take-or-pay](https://ideas.repec.org/h/spr/oprchp/978-3-319-00795-3_59.html), [rough-cut capacity planning](https://docs.oracle.com/en/applications/jd-edwards/supply-chain-manufacturing/9.2/eoarp/understanding-capacity-planning.html), [lot traceability](https://www.siemens.com/en-us/technology/lot-traceability/)
+
+## Measurements from one project
+
+One person, one day: [Solenoid](https://github.com/bubba8587/solenoid), 2026-12-28. They show the patterns can be measured. **The numbers are that project’s, not anyone else’s.**
 
 **Weighted tokens** count a token stored for re-reading as 1.25, a re-read one as 0.1 and a written one as 5, all beside a fresh token at 1. Prices differ. Use your own.
 
-## The cost of a run
+### The cost of a run
 
 Calculated = 1.25 × context at the end + 0.1 × turns × (context at the start + context at the end) ÷ 2 + 5 × written.
 
@@ -24,7 +60,7 @@ The calculation uses each run’s own turns, final context and writing, so it ex
 
 By the same formula, starting at 16k in place of 61k to 68k would have saved the three Clear runs and the smaller Docs run 24% to 28%. That’s calculated, not measured. In the one real comparison, the second Triage had the lighter setup and still cost more, because it took more turns and wrote more.
 
-## What else was measured
+### What else was measured
 
 | Rule | Result |
 |---|---|
@@ -38,7 +74,7 @@ By the same formula, starting at 16k in place of 61k to 68k would have saved the
 
 **Test turns are an upper bound,** since a turn that also did other work is counted whole.
 
-## The inspection break-even, worked
+### The inspection break-even, worked
 
 One more turn costs its re-read of the context, plus the test’s output. For the 18 test turns in the seven runs, that was about 20,000 weighted tokens. At three a job, testing in-line costs about 60,000.
 
@@ -59,17 +95,3 @@ That’s before each job’s share of the inspection run. Minutes favor off-line
 3. **Where does the Playbook rank in a Search?** Only Decisions, Specs and UX/User Flow are named as intent.
 4. **Whose words are a paraphrase?** “The author said X,” written by an agent, could be ranked human or agent.
 
-## Sources
-
-Mostly encyclopedias, glossaries and trade articles. Check the original texts before ratifying.
-
-- **Resources:** [renewable and nonrenewable resources](https://link.springer.com/chapter/10.1007/978-3-662-00074-8_7), [job-shop scheduling](https://www.wikipedia.com/wiki/Job-shop_problem), [inventory carrying cost](https://en.wikipedia.org/wiki/Economic_order_quantity), [lead time](https://leanconstruction.org/blog/key-definitions-cycle-time-lead-time-takt-time/), [make or buy](https://encyclopedia.com/management/encyclopedias-almanacs-transcripts-and-maps/make-or-buy-decisions)
-- **Price:** [cost of delay](https://en.wikipedia.org/wiki/Cost_of_delay), [shadow price](https://pubsonline.informs.org/doi/fpi/10.1287/inte.12.2.61)
-- **Layout:** [production flow analysis](https://www.brainkart.com/article/Production-Flow-Analysis_6419/), [monument](https://www.lean.org/lexicon-terms/monument/), [final assembly and feeder lines](https://www.wikipedia.org/wiki/Feeder_line_(manufacturing)), [5S](https://asq.org/quality-resources/lean/five-s-tutorial)
-- **Lot size:** [economic production quantity](https://en.wikipedia.org/wiki/Economic_production_quantity), [lot size and quality (Porteus, 1986)](https://pubsonline.informs.org/doi/fpi/10.1287/opre.34.1.137), [SMED](https://leanproduction.com/smed), [lot splitting](https://www.eng.buffalo.edu/~nagi/papers/IJPE-SGD.pdf)
-- **Preparation:** [kanban](https://www.wikipedia.org/wiki/Kanban), [kitting](https://www.ease.io/blog/kitting-in-manufacturing/)
-- **Flow:** [theory of constraints](https://leanproduction.com/theory-of-constraints), [drum-buffer-rope](https://www.bdc.ca/en/articles-tools/operations/operational-efficiency/production-planning-drum-buffer-rope), [Kingman’s formula](https://en.wikipedia.org/wiki/Kingman%27s_formula)
-- **Inspection:** [unpaced lines and buffers](https://www.allaboutlean.com/mixed-model-sequencing-5/), [off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [self-checks and successive checks](https://www.championx.com/resource-library/improving-quality-successive-checks/), [poka-yoke](https://mag.toyota.co.uk/poka-yoke/), [economic inspection interval](https://cris.iucc.ac.il/en/publications/economic-design-of-offline-inspections-for-a-batch-production-pro/), [material on hold](https://tulip.co/blog/material-review-board/), [hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [the 171 projects](https://arxiv.org/abs/1609.04886), [Deming’s third point](https://curiouscat.com/management/deming/ceasedependanceonmassinspection)
-- **Sheets and method:** [routing and route sheets](https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2345383.html), [control plan and reaction plan](https://aiag.org/quality/quality-core-tools/control-plan), [methods engineering](https://www.wikipedia.com/wiki/Methods_engineering), [activity-based costing](https://www.shopify.com/blog/activity-based-costing), [first-pass yield](https://en.wikipedia.org/wiki/First-pass_yield)
-
-Used from general knowledge, with no source yet: finite capacity, standard cost, the six method study steps in that order.

@@ -1,198 +1,229 @@
 # Layer 2: production
 
-*Draft 5, 2026-12-28. Agent-made and unratified. `framework.json` and the site are unchanged. Measurements and sources: [layer-2-evidence.md](layer-2-evidence.md).*
+*Draft 6, 2026-12-28. Agent-made and unratified. `framework.json` and the site are unchanged. Sources and measurements: [layer-2-evidence.md](layer-2-evidence.md).*
 
-Layer 1 gives a chain its processes, their order and their areas. It doesn’t say what the work costs, what gets in its way or how long it waits.
+Layer 1 is the logic: the areas, the processes and the rules for chaining them. Everyone gets the same one.
 
-Layer 2 does. It takes that sequence and makes it producible, by adding **a route sheet, a control plan and a price**.
+Layer 2 turns that logic into *your* factory. You bring what you have and what you want. Established operations patterns say what follows from it. Out come your Playbook and your chains, set up on purpose instead of ad hoc.
 
-| | True | Example |
+> **What you have and want + Layer 1’s logic + proven patterns → your Playbook and chains**
+
+## What it stands on
+
+Factories solved this problem long ago and wrote the answers down. Layer 2 borrows from the standards instead of inventing.
+
+| Standard | What it’s for | What Layer 2 takes from it |
 |---|---|---|
-| **Layer 1** | Always | Learn processes change nothing |
-| **Layer 2** | Wherever something is scarce | A file takes one change at a time |
-| **Your Playbook** | For your people, tools and budget | 25 items to a lot |
+| **ISA-95** (IEC 62264) | Connecting a business to its factory floor | The four parts below |
+| **ISA-88** (IEC 61512) | Batch production | Keeping the recipe apart from the equipment, in four levels |
+| **SCOR** | Supply chain performance | How to state a goal |
+| **COSO** | Internal control | Who may approve what |
+| **ISO 9001** | Quality management | What to record, and what to do with work that fails |
+| **ISO 2859-1** | Inspection by sampling | How often to inspect |
+| **ISO 22400, ISO 22468** | Performance indicators, value streams | How to measure a factory and see where work waits |
+| **ISO 13053** (Six Sigma) | Process improvement | The improvement cycle |
 
-In the rules, a bold term is an established one from manufacturing or operations. *(untried)* means no one has tested it with agents here yet.
+Borrowing from a standard isn’t the same as conforming to it. Nothing here certifies anyone.
 
-## Resources
+## The four parts
 
-| Resource | In production terms | What limits it |
+From ISA-95’s split of operations into capability, definition, schedule and performance:
+
+| Part | Question | What you do |
 |---|---|---|
-| **Files** | A machine that does one job at a time | **Renewable:** free again when the change is merged |
-| **Computers** | **Finite capacity** work centers | **Renewable:** a build or test run occupies one |
-| **Attention** | Skilled labor | **Renewable:** a day’s worth a day. It can’t be copied, only added to |
-| **Context** | **Inventory** at the worker’s station | A limit in each run, and a **carrying cost** on every turn |
-| **Money** | Budget | **Nonrenewable:** spent once, on tokens, dependencies or people |
-| **Time** | **Lead time** | Work plus waiting, and usually more waiting |
+| **1. Capability** | What do we have, and what do we want? | Write it down |
+| **2. Definition** | How should our work be done? | Derive it from the patterns |
+| **3. Schedule** | Does it fit? | Check the load against capacity |
+| **4. Performance** | How did it go? | Measure, find the constraint, improve |
 
-**Agents aren’t on the list.** They’re labor that can be added in seconds, for the price of their tokens.
+**Two rules hold it together:**
 
-## What a run costs
+- **Every setting names the input and the pattern it came from.** One that can’t is ad hoc.
+- **When an input changes, derive again whatever named it.** A new hire, a new contract or a faster machine changes the factory.
 
-> **Reading + carrying + writing**
->
-> context at the end × price of reading  
-> \+ turns × average context × price of re-reading  
-> \+ tokens written × price of writing
+In the patterns, a bold term is an established one from manufacturing, operations or internal control. *Area* always means one of Toroid’s 13, not ISA-95’s use of the word.
 
-This accounts for seven measured runs to within 3%. So there are five ways to make a run cheaper:
+## 1. Capability: what you bring
 
-1. Load less before it starts. Setup is carried through every turn.
-2. Bring in less material. Read the part, not the whole file.
-3. Take fewer turns, and do more in each.
-4. Write less. It costs the most per token.
-5. Split it, when that saves more than another setup costs.
+| Input | Write down |
+|---|---|
+| **Goals** | Which of SCOR’s five comes first: **reliability** (done right), **responsiveness** (done fast), **agility** (copes with change), **cost** or **assets** (what you own is well used). How good is good enough for the rest. Deadlines |
+| **Demand** | The kinds of work, how often each comes, and how alike they are |
+| **People** | Who, for how many hours, and what each is good at |
+| **Authority** | Who is accountable for each area, who may decide what, and up to what amount |
+| **Equipment** | Local and rented computers, what each can run, and who shares it |
+| **Agreements** | How you pay for tokens, computers, services and contractors: flat, metered or committed, with their limits |
+| **Material** | The repositories and files, and the record of past work on them |
+| **Obligations** | Laws, contracts and standards you must be able to show you met |
 
-### One price for everything
+A solo developer can fill this in on one page. A company already has most of it, in its org chart, its contracts and its budget.
 
-Tokens, minutes and attention can’t be compared until each has a price. Your Playbook sets three:
+## 2. Definition: what follows from it
 
-- **Tokens:** what you pay for them.
-- **Time:** the **cost of delay**, what a day later is worth to you. *(untried)*
-- **Attention:** its **shadow price**, what one more hour of it would let you finish. It’s high only while people are the constraint. *(untried)*
+ISA-88 keeps a recipe apart from the equipment that runs it, so one recipe can run in many plants. A chain goes through the same four levels:
 
-A change to a chain is worth making when the total goes down, even if one of the three goes up.
-
-## What each process takes and leaves
-
-| Process | Takes | Leaves behind |
+| ISA-88 | Here | What it knows |
 |---|---|---|
-| **Observe, Search** | Context, and sometimes a computer | Nothing changed, so any number can share a file |
-| **Ponder** | Writing | The same |
-| **Prove** | Context, for both sides at once | The same |
-| **Decide** | Attention, if it’s human | A wait, if it’s human |
-| **Add** | The file, unless it’s a new one | More to read |
-| **Prune** | The file | Less to read |
-| **Deduplicate** | Every file it merges | Less to read, but **one file where there were several** |
-| **Split** | The file | **Several files where there was one** |
-| **Replace, Revise** | The file | Whatever others Learned from it, now out of date |
+| **General recipe** | A chain in Layer 1’s terms | The processes, areas and order. Nothing about you |
+| **Site recipe** | That chain, under your Playbook | Your areas, your people and who may Decide |
+| **Master recipe** | That chain, with its route sheet and control plan | Your equipment, agreements and limits |
+| **Control recipe** | One run | This bug, this commit, today |
 
-So Balance processes also rearrange the plant. Split adds capacity. Prune makes every later run cheaper. Deduplicate does too, at the price of a longer line for the file that’s left.
+So Layer 1 is the general recipe, and Layer 2 is how you get to a master recipe. Buy a new machine and only the master recipe changes. Change who’s in charge and only the site recipe does, and what’s built on it.
 
-## Rules
+To derive them, find the rows below that describe you. Each names a pattern and what it sets.
 
-### Layout
+### Goals and demand
 
-**Group files by the work that touches them.**
+| If | Use | Which sets |
+|---|---|---|
+| Work is varied and rarely repeats | **Job shop** | A few general chains, each started by a person |
+| The same work keeps coming | **Batch** or **line** production | A chain for each kind, with its own trigger |
+| Requests must be met fast, and are predictable | **Make-to-stock** | Work Triaged and prepared before anyone asks |
+| Requests are one of a kind | **Make-to-order** | Nothing prepared ahead. The request is the trigger |
+| Responsiveness comes first | **Fast tracking** | Start the next job before the last is inspected, where rework is cheap |
+| Cost comes first | **Economic lot sizing** | Lots big enough to be worth their setup |
+| Reliability comes first | **Hold points** | Work stops until it’s inspected |
+| Agility comes first | **SMED** | Light setup and small lots, so a chain can change direction cheaply |
 
-- **Production flow analysis:** find out from past work which files change together. Each group is a **cell**, with its own queue.
-- Cells cut across areas. An area still owns its rules, wherever its files sit.
-- Two chains get in each other’s way only where one changes a file the other changes or Learned from.
-- A file nearly every job changes is a **monument**. Split it, or take it out of the sequence.
-- What’s generated from everyone’s work belongs to **final assembly**. Make it once, at merge.
+### People and authority
 
-*Suggested:* **5S** what agents read most, since every run pays for it. *(untried)*
+| If | Use | Which sets |
+|---|---|---|
+| Anyone might ask “who owns this?” | **RACI** | One accountable owner for each area |
+| Decisions differ in size or risk | **Delegation of authority** | Which Decides an agent makes, which a person makes, and who |
+| No one should approve their own work | **Segregation of duties** | The chain that changes something isn’t the chain that Proves it |
+| There’s only one of you | **Compensating controls** | A separate agent Reviews, and you spot-check |
+| Work piles up waiting for a person | **Drum-buffer-rope** | A short queue for them, and new work held back while it’s full |
+| A skill is needed now and then | **Subcontracting** | A paid reviewer or designer, at named steps |
 
-### Lot size
+### Equipment and agreements
 
-**A lot is as many items as one run finishes well.**
+| If | Use | Which sets |
+|---|---|---|
+| Several chains share one computer | **Finite-capacity scheduling** | One queue for it, and an order |
+| It sits idle at night | **Lights-out production** | Long unattended chains, such as full test runs, go there |
+| You pay a flat rate with a limit | **Level strategy** | Steady use, with a queue of low-priority work to fill the gaps |
+| You pay by use | **Chase strategy** | Spending follows the work, up to a set authority |
+| You’ve committed to a minimum | **Take-or-pay** | Steady work goes there first. Only peaks go elsewhere |
+| You could build it, buy it or hire it | **Make or buy** | A recorded Decide for each dependency and service |
 
-- **Economic production quantity:** too small wastes setup, too large pays to carry material.
-- Quality usually sets a lower limit than cost does. A run with too much to do skips some of it.
-- Cheaper setup makes smaller lots worthwhile (**SMED**).
+### Material
 
-*Suggested:* **split the lot** across parallel runs when time is worth more than another setup. *(untried)*
-
-### Preparation
-
-**Whatever can be done before the run is done before the run.**
-
-- **Kanban:** no work starts without a signal that it’s needed. The trigger says when to look. The signal says whether there’s work, and how much. If a script can send it, a “no” costs nothing.
-- **Kitting:** hand over the files and rulings the job needs, so the run doesn’t spend context finding them.
-- Give each chain only its own tools and instructions.
-
-### Flow
-
-**Everything else follows the constraint.**
-
-- **Theory of constraints:** find what limits the whole, get the most from it, and expect it to move. For one person with many agents, it’s usually attention.
-- **Drum-buffer-rope:** keep a short queue ready for the constraint, and hold new work back while that queue is full. *(untried)*
-- **Kingman’s formula:** waiting grows with how uneven the work is, how busy the station is and how long each job takes. For a person, that means questions in one format, fewer of them, each quick to answer. *(untried)*
+| If | Use | Which sets |
+|---|---|---|
+| Agents get in each other’s way | **Production flow analysis**, then **cells** | Files grouped by which ones past work changed together, each with its own queue |
+| Nearly every job changes one file | Break up the **monument** | A Split, or that file made once at merge |
+| Agents spend their effort finding things | **Kitting** and **5S** | What each chain is handed, and a chain that Prunes and Deduplicates |
+| A chain often finds nothing to do | **Kanban** | A cheap signal that says whether there’s work, and how much |
 
 ### Inspection
 
-**Separate fast work from slow inspection, and let price say how far apart.**
-
-Inspection here is a Prove, and Review is one done by someone else.
-
-- Agents work at the speed of thought, tests at the speed of a computer, review at the speed of a person. On an **unpaced line** each keeps its own speed, with a **buffer** of uninspected work between them.
-- **Off-line inspection** gets its own chain. The frontline does a **self-check** and moves on.
-- Make bypassing it impossible, not forbidden (**poka-yoke**).
-- What couldn’t be Proven is **on hold** until it is, or until someone Decides. Tag it, and never pass it as fine.
-- How often to inspect has one cheapest answer, the **economic inspection interval**. Often enough, off-line is nearly as good as in-process. *(untried)*
-
-**Rework is cheap in software.** Bad code is patched, not scrapped. You’d pay for the patch either way, so only the *extra* cost of doing it later counts. There are three exceptions. Each is a **hold point**, where work stops until it’s inspected:
-
-1. Other work is about to be stacked on it.
-2. A human would have to look twice.
-3. It can’t be undone: a release, a payment, a deletion.
-
-**Inspect off-line when**
-
-> what each job pays to test in-line  
-> **is more than**  
-> share of jobs needing repair × the extra cost of repairing later  
-> \+ the job’s share of the inspection run
-
-Work it out in tokens and in minutes, then use your prices.
-
-### Staffing
-
-**Where layer 1 lets a person or an agent do a step, who does it is staffing.** The sequence stays the same. Steps that layer 1 gives to a human stay human.
-
-- Every step a person does is a queue. Put people where their judgment changes the result.
-- Attention can be bought: a paid reviewer or designer is **subcontracted** capacity. *(untried)*
-
-## The two sheets
-
-| Route sheet | Question it answers |
-|---|---|
-| Cell | Which files does it hold? |
-| Lot size | How many items in one run? |
-| Signal | What says there’s work, and how much? |
-| Kit | What is it handed before it starts? |
-| Setup | How much is loaded before it does anything? |
-| Staffing | Which steps does a person do? |
-| Standard cost | What should one item cost? |
-
-| Control plan | Question it answers |
-|---|---|
-| Self-check | What does the run check itself? |
-| Inspection | What is checked, by which chain, and how often? |
-| Hold points | What must be inspected before going on? |
-| Reaction plan | What happens when it fails, and who does it? |
-
-*A real one, before and after it was measured:* a chain that removes finished items from a backlog.
-
-| Field | First version | Changed to |
+| If | Use | Which sets |
 |---|---|---|
-| Lot size | A section, 4 to 18 items | Up to 25 items the signal lists |
-| Signal | None | A script that finds items whose code has changed |
-| Kit | The whole backlog | Those items, and what changed |
-| Setup | 63,000 tokens | Only its own tools, expected near 16,000 |
-| Standard cost | None. Items came to 26,000 to 106,000 | Set after its next run |
-| Hold point | A Review of each removal | The same |
+| Testing or review is slower than the work | **Off-line inspection** | Its own chain, with a buffer of uninspected work before it |
+| A chain keeps passing, or starts failing | **Switching rules** (ISO 2859-1) | Normal inspection to start. Less often after a run of passes, more often after failures |
+| The frontline can check something in seconds | **Self-check** | It’s part of the working chain |
+| A mistake can be made impossible | **Poka-yoke** | A permission or a hook, not an instruction |
+| You must show how something came to be | **Lot traceability** | Provenance recorded per item, not per file |
+| Something can’t be undone | **Hold point** | A person or a separate chain releases it |
+| A check fails | **Reaction plan** | What stops, who’s told and which chain fixes it |
 
-## Engineering a chain
+**In software, rework is usually cheap.** Bad code is patched, not scrapped, so inspecting later is often right. Keep a hold point where it isn’t: when other work will be stacked on it, when a person would have to look twice, and when it can’t be undone.
 
-Improving a chain is **method study**, and that’s a chain too.
+**When two patterns pull apart, the goals decide.** Fast tracking and hold points disagree. Whichever goal comes first settles it, and the choice is a Decide with its reason.
 
-| Step | Processes | Do |
+## 3. Schedule: does it fit?
+
+**Rough-cut capacity planning** checks a plan against the resources most likely to run out, before anyone builds it.
+
+1. Give each chain a **bill of resources**: what one run takes.
+2. Multiply by how often it runs.
+3. Compare with what you have.
+
+Layer 1’s processes already say what a chain will take:
+
+| Processes | Mostly take | And |
 |---|---|---|
-| **Select** | Observe, Search, Decide | Pick the chain that costs most, or that the constraint waits on |
-| **Record** | Observe | Run it as it is. Charge its cost to each process (**activity-based costing**) |
-| **Examine** | Search, Prove | Compare it with its standard cost. Is it setup, material or writing? |
-| **Develop** | Ponder, Decide | Choose one field of its sheets to change |
-| **Install** | Revise | Change it, in the chain and the Playbook |
-| **Maintain** | Observe | Measure again, including **first-pass yield**: the share of runs that needed no repair |
+| **Learn** | Tokens | Change nothing, so any number can run at once |
+| **Choose** | A person, if a human Decides | Make everything after them wait |
+| **Balance, Refine** | The files they change | Take turns. Split makes more files to work on, and Deduplicate fewer |
 
-`node tools/run-cost.mjs <transcript>` records a run’s cost by cause, and by process if the run marks its steps.
+Agents themselves are rarely what runs out. They’re labor you can add in seconds, for the price of their tokens. It’s usually people, files or a shared computer.
 
-**Measurement is the arbiter.** A rule here is where to start. When a measured run disagrees with it, the run wins.
+If it doesn’t fit, in this order: **need less** (a signal, a kit, a smaller lot), **move it** (off hours, a different machine), **add more** (rent, subcontract), or **plan for less**.
+
+## What comes out
+
+**Your Playbook** holds what every chain shares: area owners, who may Decide what, ratification rules, cells, spending rules and reaction plans.
+
+**Each chain** keeps Layer 1’s trigger, processes, areas and config, and gains two sheets:
+
+| Route sheet | Comes from |
+|---|---|
+| **Cell:** the files it holds | Material |
+| **Lot size:** how much one run takes on | Goals, agreements |
+| **Signal:** what says there’s work | Demand |
+| **Kit:** what it’s handed | Material |
+| **Work center:** where it runs, and when | Equipment, agreements |
+| **Staffing:** which steps a person does | People, authority |
+
+| Control plan | Comes from |
+|---|---|
+| **Self-check:** what it checks itself | Equipment |
+| **Inspection:** what’s checked, by whom and how often | Goals, equipment |
+| **Hold points:** what must be released | Authority, obligations |
+| **Reaction plan:** what happens on a failure | People, authority |
+| **Records:** what must be kept, for how long | Obligations |
+
+## 4. Performance: how did it go?
+
+Improvement is a chain too. It follows Six Sigma’s **DMAIC** cycle, and it’s made of Layer 1 processes.
+
+| Phase | Processes | Do |
+|---|---|---|
+| **Define** | Search, Decide | Pick the goal that’s being missed |
+| **Measure** | Observe | Draw the **value stream**: each step, how long it takes and how long work waits before it |
+| **Analyze** | Observe, Search, Prove | Find the **constraint**, the step everything else waits on, and why |
+| **Improve** | Ponder, Decide, Revise | Change one setting. Name the pattern it came from |
+| **Control** | Observe, Prove | Did it help? Keep it or Revert it. Then start again, because the constraint moves |
+
+Pick a few indicators, each tied to a goal:
+
+| Goal | Watch |
+|---|---|
+| Reliability | **First-pass yield:** the share of work that needed no repair |
+| Responsiveness | **Lead time,** split into working and waiting |
+| Agility | How long it takes to switch to something urgent |
+| Cost | Spend for each finished item |
+| Assets | How much of what you already pay for goes unused |
+
+**When a measured result disagrees with a pattern, the result wins,** and the setting records why.
+
+## Two factories, one chain
+
+Both start from Layer 1’s *Fix agent*: a bug comes in, and it’s Searched, Observed, Proven, Decided, Fixed and Reviewed. The sequence is the same. The factories aren’t.
+
+| | A solo developer | A 40-person company |
+|---|---|---|
+| **Goals** | Responsiveness first | Reliability first, with proof |
+| **People** | One, two hours a day | Six teams, a security lead |
+| **Equipment** | A laptop | A shared pool of rented computers |
+| **Agreement** | A flat subscription with a limit | A yearly commitment, then metered |
+| **Obligations** | None | Yearly audits |
+| | | |
+| **Cell** | Whole project, two or three cells | One per team |
+| **Work center** | The laptop. Full tests run overnight (**lights-out**) | The committed pool first, metered at peaks (**take-or-pay**) |
+| **Staffing** | Agents Decide fixes. The developer Decides only what changes the product (**delegation of authority**) | Agents Decide small fixes. The team’s owner Decides the rest (**RACI**) |
+| **Inspection** | A separate agent, after the next job has started (**compensating controls, fast tracking**) | A chain the author’s team doesn’t control, before merge (**segregation of duties**) |
+| **How often** | Eases off while fixes keep passing (**switching rules**) | The same, but never below what the audit needs |
+| **Hold points** | Release | Merge, and anything touching customer data |
+| **Records** | The commit log | Provenance for every change (**lot traceability**) |
+| **Likely constraint** | The developer’s two hours | Review, at every merge |
 
 ## Where the analogy breaks
 
 - **Material copies for free.** Any number of runs can Learn from one original.
 - **There’s almost no scrap,** so “cease dependence on inspection” carries over badly.
-- **There’s no learning curve.** Runs forget. Only the sheets and the Playbook improve.
-- **Inventory costs the worker, not the warehouse.** The same material gets dearer the longer one run holds it.
+- **Runs don’t learn from practice.** Only the Playbook and the chains get better.
+- **Holding material costs the worker.** The more a run has read, the more every later step costs it.
