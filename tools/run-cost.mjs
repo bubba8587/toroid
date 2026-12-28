@@ -7,6 +7,7 @@
 // By process: an agent that writes the step it is starting on a line of its own, "[Observe]", has every turn from there
 // charged to that step. Without marks the run is one total. --match charges the turns whose commands match a pattern, such
 // as "vitest|cargo test", which is an upper bound: a turn that also did other work is counted whole.
+// Waiting adds up every tool call, so calls made side by side can come to more than the run took.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
