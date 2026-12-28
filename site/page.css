@@ -32,7 +32,7 @@ h1 { line-height: 0; } .wordmark { width: clamp(10rem, 15vw, 13rem); margin-bott
 .domain > header { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1.28rem, 3.4vw, 2.108rem); align-items: baseline; padding-top: 1.36rem; margin-bottom: 1.984rem; } .domain > header p { max-width: none; display: contents; font-size: 1.201rem; line-height: 1.4; } .domain b { font-size: clamp(1.468rem, 1.62vw, 1.744rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; } .domain > header span { grid-column: 2 / -1; font-size: 1.201rem; line-height: 1.4; max-width: 62ch; }
 .set { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.48rem clamp(1.28rem, 3.4vw, 2.108rem); }
 .process { display: grid; align-content: start; gap: .85rem; } .process h3 { font-size: 1.399rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-top: .9rem; } .process .text { font-size: 1.164rem; line-height: 1.32; font-weight: 600; } .process ul { display: grid; gap: .4rem; } .suggested { color: var(--soft); } .suggested em { font-weight: 400; } .suggested ul { margin-top: .35rem; }
-.set.one .process { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; } .set.one .words { grid-column: 2 / -1; display: grid; gap: .85rem; } .set.one h3 { margin-top: 0; } .set.many { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.set.one .process { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: inherit; } .set.one .words { grid-column: 2 / -1; display: grid; gap: .85rem; } .set.one h3 { margin-top: 0; } .set.many { grid-template-columns: repeat(5, minmax(0, 1fr)); } .set.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ranks { list-style: none; counter-reset: rank; margin: .7rem 0 .4rem; padding: 0; display: grid; gap: .32rem; line-height: 1.14; } .ranks li { counter-increment: rank; display: grid; grid-template-columns: 1.15em 1fr; } .ranks li::before { content: counter(rank); color: var(--soft); font-weight: 400; }
 .ranks li:nth-child(1) { font-size: 1.238rem; font-weight: 800; letter-spacing: -.015em; } .ranks li:nth-child(2) { font-size: 1.169rem; font-weight: 700; } .ranks li:nth-child(3) { font-size: 1.118rem; font-weight: 600; } .ranks li:nth-child(4) { font-size: 1.06rem; font-weight: 500; } .ranks li:nth-child(5) { font-size: 1rem; font-weight: 420; } .ranks li:nth-child(6) { font-size: .94rem; color: var(--soft); }
 .forms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.356rem clamp(1.28rem, 3.4vw, 2.108rem); margin-top: 1.86rem; } .form { display: grid; align-content: start; gap: .4rem; } .form .art { max-width: 146px; } .form h3 { font-size: 1.247rem; font-weight: 800; letter-spacing: -.02em; margin-top: .7rem; line-height: 1.1; } .form p { line-height: 1.38; }
@@ -50,21 +50,17 @@ footer.band { padding: 1.92rem 0; }
 .closing { display: grid; gap: .6rem; padding-top: 1rem; scroll-margin-top: 3rem; } .closing figcaption { color: var(--soft); }
 .blank { display: block; width: 100%; height: 88px; } .gap { fill: var(--paper); stroke: var(--soft); stroke-width: 2.4; stroke-dasharray: .1 5.2; stroke-linecap: round; }
 
-/* layer 2: the same grid, with a row per pattern */
-.layer { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.28rem clamp(1.28rem, 3.4vw, 2.108rem); align-items: start; } .layer header { grid-column: span 2; display: grid; gap: 1.28rem; justify-items: start; align-self: start; } .bounds { grid-column: span 2; display: grid; gap: .8rem; align-self: start; } .bounds .ranks { margin-bottom: 0; }
+/* layer 2 */
+.layer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.6rem, 5vw, 5rem); align-items: start; } .layer header { display: grid; gap: 1.1rem; justify-items: start; } .laws { display: grid; gap: 1.7rem; } .laws .hard-rule { gap: .6rem; } .laws .rule { font-size: clamp(1.35rem, 1.9vw, 1.65rem); }
 .status { border: 2px dashed var(--ink); padding: .25em .7em; }
-.part { gap: 1.4rem; } .part > h3, .part > header > h3 { font-size: clamp(1.514rem, 1.98vw, 1.974rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; } .part h4 { margin: 0; }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.984rem clamp(1.28rem, 3.4vw, 2.108rem); margin-top: 1.44rem; } .card { display: grid; align-content: start; gap: .5rem; } .card h4 { font-size: 1.247rem; letter-spacing: -.02em; line-height: 1.1; } .card p { line-height: 1.4; } .card .icon { width: 34px; height: 34px; stroke-width: 1.3; margin: 0 0 .5rem -4px; }
-.groups { display: grid; gap: clamp(3.1rem, 6.82vh, 4.34rem); margin-top: 1.92rem; } .group > header p { max-width: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .9rem; font-size: 1.201rem; padding: 1.2rem 0 1.28rem; } .group b { font-size: clamp(1.468rem, 1.62vw, 1.744rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
-.columns, .pattern { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem clamp(1.28rem, 3.4vw, 2.108rem); } .columns { padding-bottom: .7rem; color: var(--soft); } .pattern { padding: 1.05rem 0; border-top: 1px solid var(--faint); align-items: baseline; } .pattern h4 { font-size: 1.146rem; line-height: 1.18; } .pattern h4 a { text-decoration: underline var(--faint) 1.5px; text-underline-offset: .22em; } .pattern h4 a:hover { text-decoration: underline var(--amber) .16em; } .pattern p { line-height: 1.4; } .pattern p:nth-of-type(1) { color: var(--soft); } .pattern p:nth-of-type(2) { font-weight: 600; }
-.sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.92rem clamp(1.28rem, 3.4vw, 2.108rem); margin-top: 1.44rem; } .sheet { background: var(--paper); border: 2px solid var(--ink); padding: 1.2rem 1.28rem .6rem; } .sheet dl { margin: 1.1rem 0 0; } .sheet dl div { display: grid; gap: .15rem; padding: .8rem 0; border-top: 1px solid var(--faint); align-items: baseline; } .sheet dd { margin: 0; line-height: 1.4; text-wrap: pretty; }
-.chains.part { gap: clamp(2.17rem, 4.96vh, 3.41rem); } .chain > h4 { font-size: clamp(1.238rem, 1.2vw, 1.422rem); letter-spacing: -.03em; line-height: 1.08; }
+.part { gap: 1rem; } .part > h3, .part > header > h3 { font-size: clamp(1.45rem, 2vw, 1.95rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; } .part > .set { margin-top: 1.4rem; } .part .process h4 { font-size: 1.4rem; letter-spacing: -.03em; line-height: 1; margin: .5rem 0 0; } .part .process .icon { width: 44px; height: 44px; stroke-width: 1.2; margin-left: -4px; }
+.chain > h4 { font-size: clamp(1.25rem, 1.3vw, 1.45rem); letter-spacing: -.03em; line-height: 1.08; margin-top: 0; }
 
 /* the plates: whatever labels, counts or sets something is in mono */
-.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .columns, .sheet dt, .step > p, .ranks li::before, .closing figcaption, footer { font-family: Atkinson Mono, ui-monospace, monospace; }
+.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .step > p, .ranks li::before, .closing figcaption, footer { font-family: Atkinson Mono, ui-monospace, monospace; }
 .tagline { font-weight: 650; font-size: clamp(1.33rem, 2.34vw, 2.204rem); letter-spacing: -.06em; line-height: 1.12; text-wrap: balance; }
 .area h3 span { display: block; font-size: 1rem; font-weight: 500; margin-bottom: .3rem; } .area h3 span::before { content: attr(data-pad); }
-.example, .legend, .suggested, .config, .status, .columns, .sheet dt, .places, .step > p, .closing figcaption { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places, .sheet dt { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
+.example, .legend, .suggested, .config, .status, .places, .step > p, .closing figcaption { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
 
 /* copper: rods wound once per process, and the ring at every size but the tab's */
 ::selection { background: var(--amber); color: #121212; } li::marker { color: var(--amber); }
@@ -77,17 +73,17 @@ footer.band { padding: 1.92rem 0; }
 .hard .slab { --core: #121212; position: absolute; width: clamp(11rem, 21vw, 17rem); right: 0; top: 50%; translate: 0 -50%; } 
 @media (prefers-reduced-motion: no-preference) { @keyframes turn { to { rotate: 1turn; } } .slab { animation: turn 120s linear infinite; } }
 
-@media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sheets { grid-template-columns: minmax(0, 1fr); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set.one .process { grid-template-columns: 1fr 2fr; } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
   .source { --size: 46px; rotate: 90deg; } .first { grid-column: span 2; } .hard { padding-bottom: 46vw; } .hard .slab { width: 62vw; right: -12vw; top: auto; bottom: -24vw; translate: none; }
   body { gap: 3.72rem; } .top { min-height: 62vh; } .areas, .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.736rem 1.4rem; } .area h3, .form h3 { font-size: 1.155rem; }
-  .ops, .domain > header, .set, .set.many, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .ops .lead, .set.one .words, .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 1.92rem; } .set { gap: 2.108rem; } .domains { margin-top: 1.86rem; }
-  .layer, .cards, .sheets, .pattern { grid-template-columns: minmax(0, 1fr); } .layer header, .bounds { grid-column: 1; } .cards { gap: 1.92rem; } .columns { display: none; } .pattern { gap: .7rem; padding: 1.4rem 0; } .pattern p::before { content: attr(data-is); display: block; font: 400 .85rem/1.4 Atkinson Mono, ui-monospace, monospace; letter-spacing: -.02em; color: var(--soft); }
+  .ops, .domain > header, .set, .set.many, .set.six, .set.one .process, .graph { grid-template-columns: minmax(0, 1fr); } .ops .lead, .set.one .words, .domain > header span { grid-column: 1; } .domain > header { gap: .7rem; margin-bottom: 1.92rem; } .set { gap: 2.108rem; } .domains { margin-top: 1.86rem; }
+  .layer { grid-template-columns: minmax(0, 1fr); }
   .graph { gap: 1.7rem; } .step { padding: 0 0 0 2.6rem; } .step .name { min-height: 18px; margin-top: -2px; } .step.dead { margin-left: 2.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   html { background: #fff; } body { gap: 2.17rem; padding: 0; color: #121212; } .top { min-height: auto; padding: 0 0 1.2rem; }
-  .area, .process, .form, .chain, .card, .pattern, .sheet { break-inside: avoid; } .band { padding: 1.6rem; border: 2px solid #121212; border-image: none; clip-path: none; }
+  .area, .process, .form, .chain { break-inside: avoid; } .band { padding: 1.6rem; border: 2px solid #121212; border-image: none; clip-path: none; }
   .hard .slab, .bead, footer nav { display: none; } mark { background: none; color: inherit; text-decoration: underline var(--amber) .16em; }
 }

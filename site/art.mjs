@@ -17,18 +17,16 @@ const AREA = {
 };
 export const areaIcon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${AREA[name]}</svg>`;
 
-// What a business brings to its factory.
-const INPUT = {
-  Goals: '<path d="M6 21V4M6 4.5h12l-3 4 3 4H6"/>',
-  Demand: '<path d="M4 13l3-8h10l3 8v6H4zM4 13h5a3 3 0 0 0 6 0h5"/>',
-  Obligations: '<path d="M12 3l7.5 3v5.500c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V6zM8.500 11.500l2.500 2.500 4.500-4.500"/>',
-  Authority: '<circle cx="8" cy="15.500" r="4.500"/><path d="M11.200 12.300L20 3.500M16 7.500l3 3"/>',
-  Personnel: '<circle cx="8.500" cy="8" r="3.200"/><path d="M3 20c0-4 2.200-6 5.500-6s5.500 2 5.500 6"/><rect x="15" y="5.500" width="6" height="5" rx="1.200"/><path d="M18 5.500V3.500M16.500 14.200c2.800 0 4.500 2 4.500 5.800"/>',
-  Equipment: '<rect x="4" y="4.500" width="16" height="11" rx="1.500"/><path d="M2 19.500h20"/>',
-  Material: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
-  Agreements: '<path d="M5 3h14v18l-3.500-2-3.500 2-3.500-2L5 21zM9 8h6M9 12h6"/>',
+// What's scarce.
+const RESOURCE = {
+  Files: '<path d="M8 3h7l4 4v10H8zM15 3v4h4M8 7H5v14h10v-4"/>',
+  Machines: '<rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/>',
+  Attention: '<path d="M2.5 12C5 7.500 8.300 5.500 12 5.500s7 2 9.500 6.500c-2.500 4.500-5.800 6.500-9.500 6.500S5 16.500 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
+  Context: '<path d="M7 3H4v18h3M17 3h3v18h-3M8.500 8h7M8.500 12h7M8.500 16h4"/>',
+  Money: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
+  Time: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.500 2.500"/>',
 };
-export const inputIcon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${INPUT[name].replace(/(\.\d)00/g, "$1")}</svg>`;
+export const resourceIcon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${RESOURCE[name].replace(/(\.\d)00/g, "$1")}</svg>`;
 
 // Solid is what is, dashed what should be, dotted what could be. Gray was already there; amber is new content.
 const box = (cls, x, y, w = 34, h = w, r = 5) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
@@ -63,6 +61,11 @@ const ART = {
   Fix: box("should", 34, 16, 48, 48, 9) + box("was", 25, 34) + wire(90, 40, 119, 40) + nest(135, "new"),
   Reorganize: tiles([[30, 8], [58, 20], [36, 44], [62, 54]]) + wire(86, 40, 120, 40) + tiles([[130, 24], [148, 24], [130, 42], [148, 42]]),
   Move: box("place", 26, 12, 56, 56, 8) + box("could", 37, 23) + wire(86, 40, 112, 40) + box("place", 118, 12, 56, 56, 8) + box("was", 129, 23),
+  Assignment: '<circle class="who" cx="50" cy="20" r="10"/><path class="place" d="M39 48h22v16H39zM35 69h30"/>' + wire(68, 20, 118, 40) + wire(72, 58, 118, 40) + box("was", R, Y),
+  Layout: box("place", 40, 12, 56, 56, 8) + box("place", 106, 12, 56, 56, 8) + tiles([[50, 22], [68, 22], [50, 44], [116, 22], [134, 44]]),
+  Release: tiles([[86, 32], [63, 32], [40, 32]]) + '<path class="should" d="M112 12v56"/>' + wire(118, 40, 138, 40) + box("is", 146, 32, 16, 16, 3),
+  "Lot size": box("should", 40, 12, 56, 56, 8) + tiles([[50, 22], [70, 22], [50, 42], [70, 42]]) + wire(104, 40, 128, 40) + box("was", 135, Y),
+  Inspection: box("was", L, 2) + wire(80, 19, 119, 19) + box("was", R, 2) + wire(57, 42, 119, 62) + box("is", R, 45) + tick(R + 11, 62, "tick on"),
 };
 // Where each drawing starts, so it lines up with the words under it.
 const LEFT = { Observe: 69, Search: 69, Prove: 27, Decide: 43, Add: 65, Triage: 35, Fix: 24, Reorganize: 29, Move: 25 };

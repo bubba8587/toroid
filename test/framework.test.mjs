@@ -62,13 +62,11 @@ test("internal links resolve and areas and domains are cross-linked", () => {
     assert.ok(html.includes(`href="#${id}"`), `missing link to #${id}`);
   }
 });
-test("every pattern in layer 2 is named once, filled in and sourced", () => {
-  const patterns = L2.patterns.groups.flatMap((g) => g.patterns);
-  assert.equal(new Set(patterns.map((p) => p.name)).size, patterns.length);
-  for (const p of patterns) {
-    for (const k of ["is", "here", "when"]) assert.ok(p[k], `${p.name}: ${k}`);
-    assert.match(p.source, /^https:/, p.name);
-  }
+test("layer 2's counts match its lists, and its names are its own", () => {
+  const { resources, settings } = L2, words = ["", "one", "two", "three", "four", "five", "six"];
+  assert.ok(L2.text.includes(`${words[resources.items.length]} resources`) && L2.text.includes(`${words[settings.items.length]} settings`));
+  const names = [...resources.items, ...settings.items].map((x) => x.name);
+  assert.equal(new Set([...names, ...areas, ...Object.keys(domainOf)]).size, names.length + areas.length + Object.keys(domainOf).length);
 });
 test("the page has one h1, and no heading skips a level", () => {
   const levels = [...outputs()["index.html"].matchAll(/<h(\d)[ >]/g)].map((m) => +m[1]);

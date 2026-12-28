@@ -2,7 +2,7 @@
 // Run: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { areaIcon, artLegend, blankChain, inputIcon, processArt } from "./site/art.mjs";
+import { areaIcon, artLegend, blankChain, resourceIcon, processArt } from "./site/art.mjs";
 import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
 
 const SITE = "https://bubba8587.github.io/toroid/";
@@ -64,18 +64,10 @@ function chainMd(c) {
   return out;
 }
 function layer2Md() {
-  const { inputs, patterns, recipes, sheets, operations, chains, limits } = L2, link = (s) => linkedMd(s);
-  const out = [`# ${L2.title}`, "", `*${L2.status}. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text, ""];
-  for (const r of L2.rules) if (typeof r === "string") out.push(`- ${r}`); else out.push(`- ${r.text}`, ...r.ranks.map((x, i) => `    ${i + 1}. ${x}`));
-  out.push("", `## ${limits.title}`, ...(limits.text ? ["", limits.text] : []), "", ...limits.items.map((x) => `- **${x.name}.** ${x.text}`));
-  out.push("", `## ${inputs.title}`, "", link(inputs), "", "| Input | Scope | Example |", "|---|---|---|", ...inputs.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
-  out.push("", `## ${patterns.title}`, "", patterns.text);
-  for (const g of patterns.groups) out.push("", `**${g.name}** ${g.text}`, "", `| Pattern | ${patterns.columns.join(" | ")} |`, "|---|---|---|---|", ...g.patterns.map((p) => `| [${p.name}](${p.source}) | ${p.is} | ${p.here} | ${p.when} |`));
-  out.push("", `## ${sheets.title}`, "", sheets.text);
-  for (const s of sheets.items) out.push("", `**${s.name}**`, "", ...s.fields.map(([k, v]) => `- **${k}:** ${v}`));
-  out.push("", `## ${recipes.title}`, "", link(recipes), "", ...recipes.items.map((x, i) => `${i + 1}. **${x.name}:** ${x.text}`));
-  out.push("", `## ${operations.title}`, "", operations.text, "", "| Category | Role | Example |", "|---|---|---|", ...operations.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
-  out.push("", `## ${chains.title}`, "", chains.text, ...chains.chains.flatMap(chainMd));
+  const { rules, resources, settings, chains } = L2;
+  const out = [`# ${L2.title}`, "", `*${L2.status}. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text, ...rules.flatMap((r) => ["", `**${r.rule}**`, "", r.text])];
+  for (const part of [resources, settings]) out.push("", `## ${part.title}`, "", part.link ? linkedMd(part) : part.text, ...part.items.flatMap((x) => ["", processMd(x)]));
+  out.push("", `## ${chains.title}`, ...chains.chains.flatMap(chainMd));
   return out.join("\n") + "\n";
 }
 const linkedMd = ({ text, link }) => text.replace(link.name, `[${link.name}](${link.url})`);
@@ -83,10 +75,10 @@ const linkedMd = ({ text, link }) => text.replace(link.name, `[${link.name}](${l
 const suggested = (p) => listed(p)
   ? `<div class="suggested"><em>Suggested:</em><ul>${p.suggested.map((s) => `<li>${html(s)}</li>`).join("")}</ul></div>`
   : p.suggested.map((s) => `<p class="suggested"><em>Suggested:</em> ${html(s)}</p>`).join("");
-const processWords = (p) => `<h3>${p.name}</h3><p class="text">${html(p.text)}</p>${p.bounds.length ? `<ul>${p.bounds.map((b) => typeof b === "string" ? `<li>${html(b)}</li>` : `<li>${html(b.text)}<ol class="ranks">${b.ranks.map((r) => `<li>${html(r)}</li>`).join("")}</ol></li>`).join("")}</ul>` : ""}${suggested(p)}`;
-function processHtml(p, alone) {
-  const words = processWords(p).replace(/<(ul|p class="suggested"|div class="suggested")>[^]*$/, (rest) => refs(rest, p.name));
-  return `<article class="process" id="${idOf(p.name)}">${processArt(p.name)}${alone ? `<div class="words">${words}</div>` : words}</article>`;
+const processWords = (p, level = 3) => `<h${level}>${p.name}</h${level}><p class="text">${html(p.text)}</p>${p.bounds.length ? `<ul>${p.bounds.map((b) => typeof b === "string" ? `<li>${html(b)}</li>` : `<li>${html(b.text)}<ol class="ranks">${b.ranks.map((r) => `<li>${html(r)}</li>`).join("")}</ol></li>`).join("")}</ul>` : ""}${suggested(p)}`;
+function processHtml(p, alone, art = processArt, level = 3) {
+  const words = processWords(p, level).replace(/<(ul|p class="suggested"|div class="suggested")>[^]*$/, (rest) => refs(rest, p.name));
+  return `<article class="process" id="${idOf(p.name)}">${art(p.name)}${alone ? `<div class="words">${words}</div>` : words}</article>`;
 }
 const places = (text) => `<div class="places">${text.split(", ").map((t) => { const area = t.replace(/ \(.*\)$/, ""); return `<a class="ref" href="#${idOf(area)}">${areaIcon(area)}${esc(t)}</a>`; }).join("")}</div>`;
 // A small coil with a loop per process.
@@ -108,24 +100,17 @@ function chain(c, level = 3) {
   const branch = b ? `<h4>${b.name}</h4>${graph(b.steps.map(([k, v], i) => stop(`${k}:`, `<p>${refs(esc(v))}</p>`, i ? Math.min(i, acts) - 1 : "", i < acts ? "" : `ending end-stop${i < b.steps.length - 1 ? " dead" : ""}`, "h5")), " fork")}` : "";
   return `<article class="chain"><h${level}>${esc(c.name)}</h${level}>${c.text ? `<p>${esc(c.text)}</p>` : ""}${graph([start, ...steps])}${branch}</article>`;
 }
-const cards = (items, art = () => "") => `<div class="cards">${items.map((x) => `<article class="card">${art(x.name)}<h4>${esc(x.name)}</h4><p>${refs(esc(x.text))}</p>${x.example ? `<p class="example">${esc(x.example)}</p>` : ""}</article>`).join("\n")}</div>`;
-const standard = ({ text, link }) => esc(text).replace(link.name, `<a href="${link.url}">${link.name}</a>`);
-const part = (id, { title }, lead, body) => `<section id="${id}" class="part"><h3>${title}</h3>${lead ? `<p class="lead">${lead}</p>` : ""}${body}</section>`;
+const standard = ({ text, link }) => domainRefs(esc(text)).replace(link.name, `<a href="${link.url}">${link.name}</a>`);
 function layer2() {
-  const { inputs, patterns, recipes, sheets, operations, chains, limits } = L2;
-  const rule = (r) => typeof r === "string" ? `<li>${refs(esc(r))}</li>` : `<li>${esc(r.text)}<ol class="ranks">${r.ranks.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></li>`;
-  const pattern = (p) => `<article class="pattern"><h4><a href="${p.source}">${esc(p.name)}</a></h4>${[p.is, p.here, p.when].map((t, i) => `<p data-is="${patterns.columns[i]}">${i ? refs(esc(t)) : esc(t)}</p>`).join("")}</article>`;
-  return `<section id="factory" class="layer band"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${refs(esc(L2.text))}</p></header><ul class="bounds">${L2.rules.map(rule).join("")}</ul></section>
-${part("limits", limits, limits.text ? esc(limits.text) : "", cards(limits.items))}
-${part("inputs", inputs, standard(inputs), cards(inputs.items, inputIcon))}
-${part("patterns", patterns, esc(patterns.text), `<div class="groups">${patterns.groups.map((g) => `<div class="group">${coil(g.patterns.length)}<header><p><b>${g.name}</b> <span>${esc(g.text)}</span></p></header><div class="columns" aria-hidden="true"><i></i>${patterns.columns.map((c) => `<span>${c}</span>`).join("")}</div>${g.patterns.map(pattern).join("\n")}</div>`).join("\n")}</div>`)}
-${part("sheets", sheets, refs(esc(sheets.text)), `<div class="sheets">${sheets.items.map((s) => `<article class="sheet"><h4>${s.name}</h4><dl>${s.fields.map(([k, v]) => `<div><dt>${k}</dt><dd>${refs(esc(v))}</dd></div>`).join("")}</dl></article>`).join("\n")}</div>`)}
-${part("recipes", recipes, standard(recipes), cards(recipes.items))}
-${part("kinds", operations, refs(esc(operations.text)), cards(operations.items))}
-<section id="planning" class="chains part"><header><h3>${chains.title}</h3><p class="lead">${esc(chains.text)}</p></header>
+  const { rules, resources, settings, chains } = L2;
+  const part = (p, lead, art) => `<section id="${idOf(p.title)}" class="part"><h3>${p.title}</h3><p class="lead">${lead}</p><div class="set${setKind(p.items.length)}">\n${p.items.map((x) => processHtml(x, false, art, 4)).join("\n")}</div></section>`;
+  return `<section id="factory" class="layer band"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${esc(L2.text).replace("six resources", '<a href="#resources">$&</a>').replace("five settings", '<a href="#settings">$&</a>')}</p></header><div class="laws">${rules.map((r) => `<div class="hard-rule"><p class="rule">${esc(r.rule)}</p><p>${esc(r.text)}</p></div>`).join("\n")}</div></section>
+${part(resources, standard(resources), resourceIcon)}
+${part(settings, esc(settings.text), processArt)}
+<section id="planning" class="chains part"><header><h3>${chains.title}</h3></header>
 ${chains.chains.map((c) => chain(c, 4)).join("\n")}</section>`;
 }
-const setKind = (n) => (n === 1 ? " one" : n > 4 ? " many" : "");
+const setKind = (n) => (n === 1 ? " one" : n === 6 ? " six" : n > 4 ? " many" : "");
 const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="#own">$&</a>');
 const markRule = (s) => esc(s).replace(/provenance labels|ratification rules/, "<mark>$&</mark>");
 function page() {

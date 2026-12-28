@@ -2,31 +2,26 @@
 
 *Companion notes for [Layer 2](layer-2.md). Agent-made and unratified.*
 
-## Standards
+## Sources
 
-Because the published ISO/ISA standards are paywalled, Layer 2 relies on public technical summaries and companion specifications. **Verify against the published standards before ratifying Layer 2.**
+The standards are paywalled, so these are public drafts and summaries. **Check them before ratifying.**
 
-| Standard | Used for | Verified via | Not checked |
-|---|---|---|---|
-| ISA-95 / IEC 62264 (Parts 1–2) | Resource model (personnel, equipment, physical assets, material), capability states (committed, available, unattainable), personnel qualification, process segments | [1999 public draft of Part 1](https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf) for all but physical assets, which come from the [OPC UA ISA-95 companion spec](https://reference.opcfoundation.org/specs/OPC-10030/7) (OPC 10030) | Paid standard text |
-| ISA-95 / IEC 62264 (Part 3) | Four operations management categories: production, quality, maintenance, inventory | [ISA Part 3 summary](https://www.isa.org/standard/isa-95-00-03) and [Wikipedia](https://en.wikipedia.org/wiki/ANSI/ISA-95) | Paid standard text |
-| ISA-88 / IEC 61512 | Four-level recipe hierarchy (general, site, master, control) separating process logic from cell/equipment binding | [Hallam-ICS S88 guide](https://www.hallam-ics.com/hubfs/Gated_Content/Guide-Introduction_to_Batch_Processing_With_S88-Hallam-ICS.pdf) | Paid standard text |
-| ISO 2859-1:2026 | Switching rules across normal, tightened, reduced, and discontinuation of inspection | [ISO 2859-1:2026 catalogue](https://www.iso.org/standard/2859-1) and NIST/SEMATECH e-Handbook | Paid standard text and exact switching-score tables |
-| SCOR / SCOR-DS | Five core performance attributes: reliability, responsiveness, agility, cost, asset efficiency | ASCM SCOR-DS overview and summary references | Extended SCOR-DS attributes (profit, environmental, social) |
-
-Each operations pattern links to its reference source on the site.
-
-## Paper trials
-
-On 2026-12-28, paper trials were run against `Process planning agent` without executing the resulting plans in production:
-
-| Trial | Findings |
+| Used for | Source |
 |---|---|
-| [Solenoid](https://github.com/bubba8587/solenoid) bug-fixing workflow | Arrived at off-line test execution, human hold points on answer changes, and merge-time monument generation, all of which Solenoid already does. The agent had read Solenoid’s docs, so this isn’t independent confirmation. Surfaced adding an independent Review and a lighter agent. |
-| 40-person regulated billing org | Rough-cut capacity planning (RCCP) identified a shared monument file and one lead’s review hours as the binding constraints; spawning more agents relieved neither. |
-| 6-person B2B SaaS (post-revision trial; reported by the agent that ran it, with no record kept here) | Exposed missing fields for model-tier qualification (`Personnel qualification`), token/spend caps in the Playbook, multi-cell lock ordering, and downstream handoff triggers in the route sheet—all incorporated into this draft. |
+| What’s scarce: files, machines, attention, context, money, time | The author |
+| Sorting them into personnel, equipment and material | [ISA-95 Part 1, 1999 public draft](https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf) |
+| A chain apart from its settings | [ISA-88 guide](https://www.hallam-ics.com/hubfs/Gated_Content/Guide-Introduction_to_Batch_Processing_With_S88-Hallam-ICS.pdf), which keeps a recipe apart from its equipment |
+| The constraint, buffers, and adding to it last | [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints) |
+| Cells | [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing) |
+| Lot size | [Economic production quantity](https://en.wikipedia.org/wiki/Economic_production_quantity) |
+| Narrow access | [Least privilege](https://csrc.nist.gov/glossary/term/least_privilege) |
+| No one approves their own change | [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties) |
+| Hold points | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/) |
+| Checking away from the line | [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection) |
 
-**None of these plans have been run live yet.**
+## Trial
+
+On 2026-12-28, an agent used a draft of this version to set layer 1’s Fix agent for two invented factories, on paper. A solo developer’s and an audited clinic-billing company’s came out differently, each from its own inputs. Its corrections and the author’s six resources came afterward, so **this exact text hasn’t been tried, and nothing has run live.** Three trials of earlier, longer versions are in git.
 
 ## Baseline measurements (Solenoid)
 
