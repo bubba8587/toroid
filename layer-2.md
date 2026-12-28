@@ -2,129 +2,129 @@
 
 *Draft: agent-made, unratified. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*
 
-Layer 1 sets what happens, and in what order. Layer 2 sets what that takes: six resources that are scarce, and five settings for how a chain uses them. The same chain can run in any factory. Its settings change, and it gains any step an obligation adds.
+Layer 1 defines what a chain does logically. Layer 2 binds it to a real operation through six resources that constrain execution and five settings that govern how each chain uses them. Like an ISA-88 recipe, the logical chain stays portable while its settings and compliance gates adapt to your organization.
 
-**Every setting must name the input it came from.**
+**Every setting must cite the input that justifies it.**
 
-An input is something you have, owe or want: a resource, an obligation or a goal. When it changes, so does the setting. With no input recorded, a setting is a guess until it’s measured.
+Inputs are your available resources, external obligations, authority rules, and priority goals. When an input changes, the dependent setting is revised. Without baseline measurements, take the conservative setting and flag it as an assumption until measured.
 
-**Meet your obligations first, then serve the constraint.**
+**Satisfy obligations and authority first, then optimize the constraint.**
 
-The constraint is whatever your work waits for most: one person, one machine, one file, one budget. Speeding up anything else gains nothing until the constraint moves.
+In Theory of Constraints terms, the constraint is the single bottleneck limiting throughput—a reviewer, shared machine, contested file, or budget ceiling. Improving non-bottleneck steps adds no throughput until the constraint shifts.
 
 ## Resources
 
-Agents aren’t scarce. What they run on is. [ISA-95](https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf) sorts a factory’s resources into personnel, equipment and material: here, attention and context, machines, and files. Money and time are what using them costs. Learn only reads files. Choose also waits for whoever has the authority. Balance and Refine also hold their files until they finish.
+Agent instances can be spawned on demand; the resources they consume cannot. [ISA-95](https://en.wikipedia.org/wiki/ANSI/ISA-95) models factory resources as personnel, equipment (including physical assets), and material—here mapped to attention and context, machines, and files—while money and time measure consumption. Learn reads concurrently; Choose waits on decision authority; Balance and Refine serialize writes on the files they hold.
 
 ### Files
 
-What processes work on.
+The repository artifacts and data processes operate on (ISA-95 material).
 
-- Any number of processes can read or copy a file at once. Changes to it land one at a time.
-- Money can’t buy more turns.
+- Reads and copies run concurrently; mutations serialize per file.
+- Contested files cannot be scaled with extra spend or agents.
 
-*Suggested:* when they’re the constraint, Split the file everything waits for.
+*Suggested:* when files are the constraint, Split monuments (files touched by unrelated jobs) or generate them at merge.
 
 ### Machines
 
-What processes run on, owned or rented.
+Local hardware and cloud compute that execute processes (ISA-95 equipment and physical assets).
 
-- Limited by hours. Idle ones can’t be saved for later.
+- Finite capacity per time window; unused machine-hours expire.
 
-*Suggested:* when they’re the constraint, fill idle hours, then move work to another machine, then rent one.
+*Suggested:* when machines are the constraint, schedule lights-out runs in off-peak hours, rebalance across available hosts, and lease elastic capacity last.
 
 ### Attention
 
-What humans give.
+Human review capacity, judgment, and organizational authority (ISA-95 personnel).
 
-- Includes authority: what only they may Decide, spend on or Ratify.
+- Governs anything only a named human role may Decide, spend on, or Ratify.
 
-*Suggested:* when it’s the constraint, let agents Decide whatever can be undone, and Review work before a human sees it.
+*Suggested:* when attention is the constraint, delegate reversible Decides to agents and run an independent agent Review before human escalation.
 
 ### Context
 
-What one agent can hold at once.
+The working memory available to a single agent run.
 
-- Everything a run reads stays in it, and makes each later step cost more.
+- Every file and tool output accumulated in context increases token cost and degrades accuracy on subsequent turns.
 
-*Suggested:* when it’s the constraint, hand a run only the files it needs, or divide the work between runs.
+*Suggested:* when context is the constraint, apply kitting (pre-select governing intent and files), strip startup tools (SMED), or divide work across smaller runs.
 
 ### Money
 
-What buys tokens, machines, dependencies and human help.
+Operating budget across token agreements, compute, dependencies, and human labor.
 
-- What’s paid for costs nothing more, up to its cap. What’s metered does.
+- Committed flat-rate capacity has zero marginal cost up to its quota; metered usage incurs direct cost up to its cap.
 
-*Suggested:* when it’s the constraint, use what’s paid for first, and the cheapest agent that can do each process.
+*Suggested:* when money is the constraint, fill flat-rate base load before metered peak capacity and assign the smallest qualified model class per process.
 
 ### Time
 
-What passes while work runs or waits.
+Wall-clock lead time across execution, queuing, and approval waits.
 
-- Can’t be saved or bought back.
+- Non-renewable; queue wait time usually dominates execution time.
 
-*Suggested:* when it’s the constraint, run whatever doesn’t depend on each other side by side, and keep fast work from waiting on slow checks.
+*Suggested:* when time is the constraint, parallelize independent cells and decouple slow verification from fast frontline runs.
 
 ## Settings
 
-Each chain has all five. A process inside it can have its own.
+Every active chain specifies all five settings in the Playbook; individual process segments may override them.
 
 ### Assignment
 
-Sets who does each process, and on what.
+Maps each process segment to a qualified personnel class (human role or model tier) and equipment class.
 
-- Gives only the access the process needs.
+- Enforces least privilege: grant only the files, credentials, and machines the segment requires.
 
-*Suggested:* segregate duties: no one approves their own change, or loosens what checks it.
+*Suggested:* apply segregation of duties so no actor Reviews its own mutation or weakens the checks governing it (use compensating controls for a solo operator).
 
 ### Layout
 
-Sets which files a chain holds.
+Defines file-ownership boundaries and write-lock scopes across concurrent chains.
 
-- Chains that hold the same file take turns.
+- Mutating runs that touch overlapping files must serialize.
 
-*Suggested:* group files that change together into cells, each with its own line in the Queue and one run at a time.
+*Suggested:* apply cellular manufacturing: cluster co-changing files into cells, each with its own Queue lane and one mutating run at a time.
 
 ### Release
 
-Sets which run starts next, and when.
+Governs dispatching rules, operating windows, and the rate at which runs enter the factory.
 
-- On average, no faster than the constraint takes the work.
+- Average release rate cannot exceed the throughput of the active constraint.
 
-*Suggested:* keep a short buffer of ready work in front of the constraint, and none anywhere else.
+*Suggested:* use drum-buffer-rope: hold a small Kanban buffer ahead of the constraint to prevent starvation, and throttle release everywhere else.
 
 ### Lot size
 
-Sets how much one run takes on.
+Determines how many Queue items or files a single run batches together.
 
-- Must fit the attention or context of whoever does it.
+- Bounded by the operator’s attention span or the agent’s effective context window.
 
-*Suggested:* go larger when starting a run is costly, and smaller when others wait for its files.
+*Suggested:* batch larger when startup overhead dominates, and smaller when downstream chains wait on the cell’s files.
 
 ### Inspection
 
-Sets when work is checked, how closely, what a failure stops and what’s recorded.
+Specifies verification depth, timing, fault response (Andon), and audit retention.
 
-- What can’t be undone, or needs approval, is a hold point: checked before it goes ahead.
+- Irreversible actions, external inputs, and compliance gates are mandatory hold points: verified and released before proceeding.
 
-*Suggested:* check the rest off-line, in a chain of its own, so the work doesn’t wait. Most defects in code are cheap to patch.
+*Suggested:* move slower Tests and Reviews to an off-line inspection chain—software rework is cheap—and tighten or halt checks under ISO 2859-1 switching rules if defect rates climb.
 
-## The chain that sets it
+## Factory planning chain
 
 ### Factory agent
 
-Sets every chain’s settings the first time, and one setting at a time after that.
+Initializes all five settings for a new chain, then adjusts one setting at a time using Theory of Constraints focusing steps.
 
-**Trigger:** schedule, or a changed input
+**Trigger:** schedule, changed input, or trial checkpoint
 
 | Process | Areas | Config |
 |---|---|---|
-| Search | Decisions, Playbook, Queue | Goals, obligations, current settings and the last prediction |
-| Observe | Playbook, Queue, Audit | Resources, and where work waits most. That’s the constraint |
-| Prove | Playbook, Queue | Whether the goals are met, and the last change did what it predicted |
-| Ponder, Predict | Playbook | What would get more from the constraint. Adding to it comes last |
-| Decide | Playbook | Agent: what’s within its authority and can be undone |
-| Add, Revise | Queue | Anything needing a human Decide. Ends the chain for that item |
-| Add, Revise, Revert | Playbook | The settings, each with its input. A change that didn’t help is Reverted before another is tried |
-| Review | Playbook, Decisions | All five settings, before they take effect |
-| Add, Revise | Queue | Adds the new prediction, closes the last one |
+| Search | Decisions, Playbook, Queue | Load priority goals, obligations, current settings, and any open prediction |
+| Observe | Playbook, Queue, Audit | Measure resource capacity, cycle times, and queue waits; identify the active constraint |
+| Prove | Decisions, Playbook, Queue, Audit | Check whether priority goals are met and whether the prior change matched its prediction |
+| Ponder, Predict | Playbook | Propose one change in TOC order: exploit the constraint, subordinate other chains, and elevate capacity last |
+| Decide | Playbook | Agent: changes within delegated authority that are reversible and do not weaken checks |
+| Add, Revise | Queue | Escalate changes needing a human Decide (spend caps, authority, ratified rules, looser checks, or irreversible actions). Ends the chain for that item |
+| Add, Revise, Revert | Playbook | Record each setting with its justifying input; Revert any failed trial before applying a new change |
+| Review | Playbook, Decisions | Verify all five settings against obligations, goals, and Layer 1 bounds before activation |
+| Add, Revise | Queue | Log the new testable prediction and close the completed one |

@@ -4,24 +4,23 @@
 
 ## Sources
 
-The standards are paywalled, so these are public drafts and summaries. **Check them before ratifying.**
+Because the published ISO/ISA standards are paywalled, Layer 2 relies on public technical summaries and reference specifications. **Verify against the published standards before ratifying.**
 
-| Used for | Source |
+| Concept | Source |
 |---|---|
-| What’s scarce: files, machines, attention, context, money, time | The author |
-| Sorting them into personnel, equipment and material | [ISA-95 Part 1, 1999 public draft](https://xml.coverpages.org/ISA95Part1-Draft14-NIST.pdf) |
-| A chain apart from its settings | [ISA-88 guide](https://www.hallam-ics.com/hubfs/Gated_Content/Guide-Introduction_to_Batch_Processing_With_S88-Hallam-ICS.pdf), which keeps a recipe apart from its equipment |
-| The constraint, buffers, and adding to it last | [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints) |
-| Cells | [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing) |
-| Lot size | [Economic production quantity](https://en.wikipedia.org/wiki/Economic_production_quantity) |
-| Narrow access | [Least privilege](https://csrc.nist.gov/glossary/term/least_privilege) |
-| No one approves their own change | [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties) |
-| Hold points | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/) |
-| Checking away from the line | [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection) |
+| Six scarce resources (files, machines, attention, context, money, time) | Project author |
+| Resource classification (personnel, equipment, physical assets, material) and process segments | [ISA-95 / IEC 62264](https://en.wikipedia.org/wiki/ANSI/ISA-95) |
+| Separating logical recipes from site/equipment bindings | [ISA-88 / IEC 61512](https://en.wikipedia.org/wiki/ISA-88) |
+| Constraint identification, drum-buffer-rope, and five focusing steps | [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints) |
+| Monuments and startup-overhead reduction (SMED) | [Monument](https://www.lean.org/lexicon-terms/monument/), [SMED](https://www.lean.org/lexicon-terms/single-minute-exchange-of-die/) |
+| File-ownership cells and pull buffers | [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing), [Kanban](https://en.wikipedia.org/wiki/Kanban) |
+| Base-load vs. peak-load capacity allocation | [Base load](https://en.wikipedia.org/wiki/Base_load) |
+| Access scoping and independent approval | [Least privilege](https://csrc.nist.gov/glossary/term/least_privilege), [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties) |
+| Mandatory release gates, off-line verification, and adaptive inspection | [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Inspection in manufacturing](https://en.wikipedia.org/wiki/Inspection_in_manufacturing), [ISO 2859-1:2026](https://www.iso.org/standard/77582.html) |
 
-## Trial
+## Paper trials
 
-On 2026-12-28, an agent used a draft of this version to set layer 1’s Fix agent for two invented factories, on paper. A solo developer’s and an audited clinic-billing company’s came out differently, each from its own inputs. Its corrections and the author’s six resources came afterward, so **this exact text hasn’t been tried, and nothing has run live.** Three trials of earlier, longer versions are in git.
+On 2026-12-28, an earlier draft of this compact six-resource / five-setting structure was run on paper against Layer 1’s `Fix agent` for two contrasting organizations (a solo developer and an audited medical-billing company), producing distinct, input-driven configurations. Subsequent revisions integrated the six resources and tightened the prose, so **this exact text has not yet been re-tested on paper, and no generated configuration has run live.** Earlier trials of prior drafts remain in git history.
 
 ## Baseline measurements (Solenoid)
 
@@ -49,7 +48,7 @@ This formula decomposes completed runs after the fact; it does not predict turn 
 
 | Pattern | Observation |
 |---|---|
-| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; between cells drawn from the same window, 13% did (needs out-of-sample next-month validation). |
+| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; clustering into cells cut cross-cell overlap to 13% on the same window (needs out-of-sample next-month validation). |
 | Monument | One generated binary/compiled file appeared in 22% of commits and could not be auto-merged by git. |
 | Batch sizing / context degradation | A single run asked to triage and verify 249 items skipped entire sections. |
 | SMED (startup stripping) | Restricting an agent to its chain’s toolset reduced initial context from 61k–68k tokens to 16k tokens. |
