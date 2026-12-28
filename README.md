@@ -6,7 +6,7 @@ Toroid is an effort to break down the nebulous concept of “software factories�
 
 [bubba8587.github.io/toroid](https://bubba8587.github.io/toroid/)
 
-A software project breaks into 13 areas, listed in order of importance. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true—such as Decisions, the Playbook, Specs and UX/User Flow); others hold function (what implements and checks it—such as Functional code and Tests).
+A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true—such as Decisions, the Playbook, Specs and UX/User Flow); others hold function (what implements and checks it—such as Functional code and Tests).
 
 | # | Area | Owns | For example |
 |---|---|---|---|
