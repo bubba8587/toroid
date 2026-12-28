@@ -26,13 +26,13 @@ Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical process chains
 
 - **Map your inputs into the Playbook.** Start from what you actually have and owe: people and approval authority, owned and cloud computers, token and compute spend agreements, compliance obligations, and business priorities. Those inputs determine your file cells, model and computer schedules, hold points, and Segregation of Duties.
 - **Cover all four operations from ISA-95 Part 3.** Balance chains across Production (features, fixes, specs), Quality (off-line Tests, independent Review, and Audit), Maintenance (Dependencies, builds, tools, and poka-yoke guardrails), and Inventory (Queue Triage, context kitting, and Docs).
-- **Make software observable for continuous improvement.** Ad-hoc AI coding is a black box—you can’t apply Lean, Theory of Constraints, or DMAIC to work you can’t measure. Because every step in Toroid is a named process recorded in Queue and Audit, cycle time, wait time, rework, and spend become measurable across any repository.
+- **Make software observable for continuous improvement.** Ad-hoc AI coding is a black box—you can’t apply Lean, Theory of Constraints, or DMAIC to work you can’t measure. Because every step in Toroid is a named process, logging run timings, rework, and spend gives Audit real data to inspect and feeds concrete improvement items and testable predictions into the Queue.
 
 Walk through the [Setup guide](setup.md) to inventory your inputs, map your repository into file cells, and draft your Playbook.
 
-## Why it pays off
+## What this enables
 
-- **Higher output without merge collisions.** Partitioning work into file cells lets parallel agents ship cleanly instead of piling up merge conflicts and unreviewed backlogs.
-- **Lower cost per shipped change.** Saturating owned hardware and flat-rate plans before metered APIs, sizing models to the step, and trimming startup context via SMED and kitting cut variable spend directly.
-- **Faster delivery with real guardrails.** Off-line checks keep frontline work moving while inline hold points protect releases, live data, and compliance gates.
-- **Improvements that compound.** Encoding recurring root causes into tests, hooks, and the Playbook through Kaizen and poka-yoke permanently lowers rework and human review load—turning token spend into an improving operational asset.
+- **Parallel output with fewer merge conflicts.** Partitioning work into file cells lets concurrent agents work on separate areas without constantly colliding on the same files.
+- **Better use of fixed capacity.** Saturating owned computers and flat-rate plans before metered APIs, sizing models to step difficulty, and keeping startup context small via SMED and kitting reduce unnecessary metered spend.
+- **Faster feedback without skipping safeguards.** Off-line checks keep frontline work from waiting on slow test suites while inline hold points guard releases, live data, and compliance checks.
+- **Reusable operational improvements.** Encoding root-cause fixes into tests, hooks, and the Playbook (Kaizen and poka-yoke) lets future runs benefit from past lessons instead of repeating the same mistakes.

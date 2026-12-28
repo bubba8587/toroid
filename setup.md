@@ -19,17 +19,17 @@ Record what you actually have, owe, and care about before configuring any chain.
 
 ## 2. Map your repository
 
-Before running multiple agents concurrently, inspect 30 to 90 days of commit history so file ownership reflects how your codebase actually changes.
+Before running multiple agents concurrently, inspect 30 to 90 days of non-merge commit history—skipping generated or lock files and bulk formatting or rename commits touching more than 20 files—so file ownership reflects real day-to-day changes.
 
-- **Find and remove monuments.** Look for shared files touched across unrelated commits—lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file.
-- **Draw file cells.** Group files that historically change together into cells (cellular manufacturing). Give each cell its own Queue lane and allow only one mutating run per cell at a time. Define a fixed lock order for work that spans two cells.
+- **Find and remove monuments.** Flag files touched in more than ~15% of commits or across three or more otherwise unrelated areas—such as lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file.
+- **Draw file cells.** Cluster directories or files by co-change frequency—for example, grouping paths that change together in at least 30% of their commits, aiming for 3 to 8 cells with low cross-cell overlap (cellular manufacturing). Give each cell its own Queue lane with one mutating run at a time, and set a fixed lock order for multi-cell work.
 - **Separate intent from function.** Establish where Decisions, Specs, UX/User Flow, and Playbook live versus Functional code and Tests. Consider Decision Tree Engineering (DTE) for hierarchical decisions, and keep each Revise scoped to one side at a time.
 
 ## 3. Draft your Playbook
 
-Capture your shared operating rules in one place before turning on automated chains.
+Capture your shared operating rules in one place before turning on automated chains. If an agent drafts the Playbook, mark it unratified agent-made until a human Ratifies it.
 
-- **Provenance & ratification:** Satisfy both hard rules: set provenance granularity (default: whole-file), define who may Ratify, how ratification is recorded, and what ratification locks to agents.
+- **Provenance & ratification:** Satisfy both hard rules: set provenance granularity (default: whole-file), define how every process handles provenance, and specify who may Ratify, how ratification is recorded, and what ratification locks to agents.
 - **Area owners & decision scope:** Assign an owner to each of the 13 areas. State which reversible, bounded Decides an agent may make and which must escalate to a human Queue item.
 - **Cells & least privilege:** Record cell file boundaries, multi-cell lock rules, and least-privilege access—each run gets only the paths, secrets, computers, and network access its processes need.
 - **Computers, models & budgets:** Put shared hardware on one finite-capacity schedule, saturate owned computers and flat-rate plans (base load) before metered APIs (peak load), route unattended work to overnight lights-out windows, and assign model tiers to match process difficulty.
@@ -350,16 +350,16 @@ Your Playbook must define your ratification rules.
 
 </details>
 
-## 5. Same chain, two factories
+## 5. Same base chain, two factories
 
-Here is how the exact same Fix agent chain binds to two different businesses through the Playbook alone—without altering its logical steps.
+Here is how the same base Fix agent chain adapts to two different businesses through the Playbook—keeping its core sequence while adding any approval or compliance stops each organization requires.
 
 ### Solo developer
 
 *1 laptop · flat-rate subscription · no compliance audits · speed and low spend first*
 
 - **Cells & monuments:** 3 module cells; package lockfile regenerated at merge
-- **Authority & ratification:** Agent Decides fixes within Specs; human Ratifies Decisions, Specs, and releases
+- **Authority & ratification:** Agent Decides fixes within Specs; human approves releases and Ratifies agent-drafted Decisions and Specs
 - **Computers & budget:** Local laptop + flat-rate plan for daytime fixes; overnight lights-out runs for Dependencies and Docs; $0 metered API spend
 - **Quality & controls:** Clean-context agent Review plus weekly human spot-checks (compensating control); fast unit tests inline, full suite off-line every 30 minutes; hold point on release
 
@@ -368,13 +368,13 @@ Here is how the exact same Fix agent chain binds to two different businesses thr
 *4 engineers, 1 CTO · SOC 2 Type II · 2 CI runners, 1 staging DB · flat-rate fast model + $1,500/mo metered frontier cap · reliability first*
 
 - **Cells & monuments:** 5 service cells; shared OpenAPI schema split per service; fixed lock order for cross-service bugs
-- **Authority & ratification:** Engineers own areas; CTO Ratifies security and schema changes; Segregation of Duties enforced by repo permissions (no actor approves its own change or edits test gates)
+- **Authority & ratification:** Engineers own areas; CTO approves security and schema changes and Ratifies agent-drafted Decisions and Specs; Segregation of Duties enforced by repo permissions (an agent may Add new tests, but cannot Review its own change or weaken, skip, or delete existing Tests or CI checks)
 - **Computers & budget:** Shared CI runners and staging DB on one finite-capacity schedule; flat-rate fast model runs Observe, Search, and kitting; metered frontier model runs Prove and Fix up to the monthly cap
 - **Quality & controls:** Mandatory inline hold points on auth, billing, and migrations (FMEA); off-line full suite and independent Review on low-risk cells; ISO 2859-1 switching tightens review after 2 failures in 5 runs and pauses auto-merge on continued failures; run ID, model version, and intent logged for SOC 2 traceability
 
-## 6. Instrument for continuous improvement
+## 6. Measure and improve
 
-Log four lightweight facts in Queue and Audit on every run so Lean, Theory of Constraints, and DMAIC work on real measurements from your repository:
+Record four lightweight facts in your run logs on every execution—then review them on a regular cadence: find the constraint where work waits or fails most, change one Playbook setting at a time, log a testable prediction in the Queue, and verify after enough runs to tell (reverting if it didn’t help or made something else worse). Audit checks turn recurring log patterns into findings and actionable Queue items.
 
 - Timestamps per run and per process step (queued, started, waiting, completed)
 - Files touched and any merge conflicts or cell-lock waits
@@ -386,8 +386,8 @@ Log four lightweight facts in Queue and Audit on every run so Lean, Theory of Co
 Hand this starter prompt to an agent inside your repository to bootstrap your first Playbook:
 
 ```text
-Read Toroid’s framework.json, layer-2.json, and setup.json.
-1. Inspect the last 60 days of git log in this repository to spot monuments (files touched across unrelated commits) and co-change clusters (candidate cells).
-2. Interview me for the six Step 1 business inputs: people & authority, computers, spend agreements, obligations, work cadence, and business priorities. Do not guess missing inputs.
-3. Draft PLAYBOOK.md covering provenance and ratification rules, area owners, file cells, computer/model schedules, hold points, and off-line inspection—plus initial chain configurations across Production, Quality, Maintenance, and Inventory.
+Read Toroid’s framework and setup guide from https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json, and setup.json in https://github.com/bubba8587/toroid), then set up this repository:
+1. Inspect the last 60 days of non-merge git log—excluding generated/lock files and bulk commits touching >20 files—to flag monuments (files in >15% of commits or 3+ unrelated areas) and cluster candidate file cells (paths co-changing in >=30% of their commits, aiming for 3–8 cells).
+2. Interview me for the six Step 1 inputs: people & authority, computers, spend agreements, obligations, work cadence, and business priorities. Do not guess missing inputs.
+3. Draft PLAYBOOK.md—marked unratified agent-made until a human Ratifies it—defining provenance granularity, how every process handles provenance, ratification rules, area owners for all 13 areas, file cells, computer/model schedules, hold points, off-line inspection, initial chains across Production, Quality, Maintenance, and Inventory, and a run-log + regular improvement loop (find the constraint, change one setting at a time, check the prediction, and revert if worse).
 ```

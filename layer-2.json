@@ -73,28 +73,28 @@
       },
       {
         "name": "Make software observable for continuous improvement",
-        "text": "Ad-hoc AI coding is a black box—you can’t apply Lean, Theory of Constraints, or DMAIC to work you can’t measure. Because every step in Toroid is a named process recorded in Queue and Audit, cycle time, wait time, rework, and spend become measurable across any repository."
+        "text": "Ad-hoc AI coding is a black box—you can’t apply Lean, Theory of Constraints, or DMAIC to work you can’t measure. Because every step in Toroid is a named process, logging run timings, rework, and spend gives Audit real data to inspect and feeds concrete improvement items and testable predictions into the Queue."
       }
     ]
   },
   "outcomes": {
-    "title": "Why it pays off",
+    "title": "What this enables",
     "items": [
       {
-        "name": "Higher output without merge collisions",
-        "text": "Partitioning work into file cells lets parallel agents ship cleanly instead of piling up merge conflicts and unreviewed backlogs."
+        "name": "Parallel output with fewer merge conflicts",
+        "text": "Partitioning work into file cells lets concurrent agents work on separate areas without constantly colliding on the same files."
       },
       {
-        "name": "Lower cost per shipped change",
-        "text": "Saturating owned hardware and flat-rate plans before metered APIs, sizing models to the step, and trimming startup context via SMED and kitting cut variable spend directly."
+        "name": "Better use of fixed capacity",
+        "text": "Saturating owned computers and flat-rate plans before metered APIs, sizing models to step difficulty, and keeping startup context small via SMED and kitting reduce unnecessary metered spend."
       },
       {
-        "name": "Faster delivery with real guardrails",
-        "text": "Off-line checks keep frontline work moving while inline hold points protect releases, live data, and compliance gates."
+        "name": "Faster feedback without skipping safeguards",
+        "text": "Off-line checks keep frontline work from waiting on slow test suites while inline hold points guard releases, live data, and compliance checks."
       },
       {
-        "name": "Improvements that compound",
-        "text": "Encoding recurring root causes into tests, hooks, and the Playbook through Kaizen and poka-yoke permanently lowers rework and human review load—turning token spend into an improving operational asset."
+        "name": "Reusable operational improvements",
+        "text": "Encoding root-cause fixes into tests, hooks, and the Playbook (Kaizen and poka-yoke) lets future runs benefit from past lessons instead of repeating the same mistakes."
       }
     ]
   }

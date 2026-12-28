@@ -40,15 +40,15 @@
   },
   "repo": {
     "title": "2. Map your repository",
-    "text": "Before running multiple agents concurrently, inspect 30 to 90 days of commit history so file ownership reflects how your codebase actually changes.",
+    "text": "Before running multiple agents concurrently, inspect 30 to 90 days of non-merge commit history—skipping generated or lock files and bulk formatting or rename commits touching more than 20 files—so file ownership reflects real day-to-day changes.",
     "items": [
       {
         "name": "Find and remove monuments",
-        "text": "Look for shared files touched across unrelated commits—lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file."
+        "text": "Flag files touched in more than ~15% of commits or across three or more otherwise unrelated areas—such as lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file."
       },
       {
         "name": "Draw file cells",
-        "text": "Group files that historically change together into cells (cellular manufacturing). Give each cell its own Queue lane and allow only one mutating run per cell at a time. Define a fixed lock order for work that spans two cells."
+        "text": "Cluster directories or files by co-change frequency—for example, grouping paths that change together in at least 30% of their commits, aiming for 3 to 8 cells with low cross-cell overlap (cellular manufacturing). Give each cell its own Queue lane with one mutating run at a time, and set a fixed lock order for multi-cell work."
       },
       {
         "name": "Separate intent from function",
@@ -58,11 +58,11 @@
   },
   "playbook": {
     "title": "3. Draft your Playbook",
-    "text": "Capture your shared operating rules in one place before turning on automated chains.",
+    "text": "Capture your shared operating rules in one place before turning on automated chains. If an agent drafts the Playbook, mark it unratified agent-made until a human Ratifies it.",
     "items": [
       [
         "Provenance & ratification",
-        "Satisfy both hard rules: set provenance granularity (default: whole-file), define who may Ratify, how ratification is recorded, and what ratification locks to agents."
+        "Satisfy both hard rules: set provenance granularity (default: whole-file), define how every process handles provenance, and specify who may Ratify, how ratification is recorded, and what ratification locks to agents."
       ],
       [
         "Area owners & decision scope",
@@ -280,8 +280,8 @@
     }
   },
   "examples": {
-    "title": "5. Same chain, two factories",
-    "text": "Here is how the exact same Fix agent chain binds to two different businesses through the Playbook alone—without altering its logical steps.",
+    "title": "5. Same base chain, two factories",
+    "text": "Here is how the same base Fix agent chain adapts to two different businesses through the Playbook—keeping its core sequence while adding any approval or compliance stops each organization requires.",
     "items": [
       {
         "name": "Solo developer",
@@ -293,7 +293,7 @@
           ],
           [
             "Authority & ratification",
-            "Agent Decides fixes within Specs; human Ratifies Decisions, Specs, and releases"
+            "Agent Decides fixes within Specs; human approves releases and Ratifies agent-drafted Decisions and Specs"
           ],
           [
             "Computers & budget",
@@ -315,7 +315,7 @@
           ],
           [
             "Authority & ratification",
-            "Engineers own areas; CTO Ratifies security and schema changes; Segregation of Duties enforced by repo permissions (no actor approves its own change or edits test gates)"
+            "Engineers own areas; CTO approves security and schema changes and Ratifies agent-drafted Decisions and Specs; Segregation of Duties enforced by repo permissions (an agent may Add new tests, but cannot Review its own change or weaken, skip, or delete existing Tests or CI checks)"
           ],
           [
             "Computers & budget",
@@ -330,8 +330,8 @@
     ]
   },
   "measure": {
-    "title": "6. Instrument for continuous improvement",
-    "text": "Log four lightweight facts in Queue and Audit on every run so Lean, Theory of Constraints, and DMAIC work on real measurements from your repository:",
+    "title": "6. Measure and improve",
+    "text": "Record four lightweight facts in your run logs on every execution—then review them on a regular cadence: find the constraint where work waits or fails most, change one Playbook setting at a time, log a testable prediction in the Queue, and verify after enough runs to tell (reverting if it didn’t help or made something else worse). Audit checks turn recurring log patterns into findings and actionable Queue items.",
     "items": [
       "Timestamps per run and per process step (queued, started, waiting, completed)",
       "Files touched and any merge conflicts or cell-lock waits",
@@ -341,7 +341,7 @@
     "prompt": {
       "title": "Run this with an agent",
       "text": "Hand this starter prompt to an agent inside your repository to bootstrap your first Playbook:",
-      "code": "Read Toroid’s framework.json, layer-2.json, and setup.json.\n1. Inspect the last 60 days of git log in this repository to spot monuments (files touched across unrelated commits) and co-change clusters (candidate cells).\n2. Interview me for the six Step 1 business inputs: people & authority, computers, spend agreements, obligations, work cadence, and business priorities. Do not guess missing inputs.\n3. Draft PLAYBOOK.md covering provenance and ratification rules, area owners, file cells, computer/model schedules, hold points, and off-line inspection—plus initial chain configurations across Production, Quality, Maintenance, and Inventory."
+      "code": "Read Toroid’s framework and setup guide from https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json, and setup.json in https://github.com/bubba8587/toroid), then set up this repository:\n1. Inspect the last 60 days of non-merge git log—excluding generated/lock files and bulk commits touching >20 files—to flag monuments (files in >15% of commits or 3+ unrelated areas) and cluster candidate file cells (paths co-changing in >=30% of their commits, aiming for 3–8 cells).\n2. Interview me for the six Step 1 inputs: people & authority, computers, spend agreements, obligations, work cadence, and business priorities. Do not guess missing inputs.\n3. Draft PLAYBOOK.md—marked unratified agent-made until a human Ratifies it—defining provenance granularity, how every process handles provenance, ratification rules, area owners for all 13 areas, file cells, computer/model schedules, hold points, off-line inspection, initial chains across Production, Quality, Maintenance, and Inventory, and a run-log + regular improvement loop (find the constraint, change one setting at a time, check the prediction, and revert if worse)."
     }
   }
 }
