@@ -120,53 +120,53 @@
           "facts": [
             [
               "Trigger",
-              "something is red"
+              "failing test run or CI check"
             ],
             [
               "Scope",
-              "the tests and what they say, never the code they judge"
+              "Tests only—never modifies Functional code"
             ]
           ],
           "steps": [
             [
               "Observe",
               "Tests",
-              "What is red, since when, which commits"
+              "Which tests failed, since when, and in which commits"
             ],
             [
               "Search",
               "Decisions, Specs, Queue",
-              "What each failing test holds the code to"
+              "The governing Decision or Spec behind each failing test"
             ],
             [
               "Observe",
               "Tests, Functional code",
-              "Each failing test run alone, then the commit that broke it"
+              "Run each failing test in isolation and identify the breaking commit"
             ],
             [
               "Prove",
               "Tests, Functional code, Specs",
-              "Which side is wrong: the code or the test"
+              "Determine whether the code or the test is wrong"
             ],
             [
               "Add",
               "Queue",
-              "The code is wrong: an item with the commit, the test and how to see it. Ends the chain for that item"
+              "If the code is wrong, file a bug citing the commit, failing test, and reproduction steps. Ends the chain for that item"
             ],
             [
               "Decide",
               "Tests",
-              "Agent: how a test that is wrong should read"
+              "Agent: how to update a test Proven wrong against Specs"
             ],
             [
               "Add, Revise, Prune",
               "Tests",
-              "The checks asked for; the tests Proven wrong"
+              "Add requested checks and update or Prune tests Proven wrong"
             ],
             [
               "Review",
               "Tests, Specs",
-              "No test holds the code to less than it did"
+              "Confirm no updated test weakens coverage or relaxes a Spec requirement"
             ]
           ]
         },
@@ -180,48 +180,48 @@
           "facts": [
             [
               "Trigger",
-              "a sort is asked for"
+              "schedule or uncategorized Queue batch"
             ],
             [
               "Scope",
-              "where each open item sits, never the work in it or whether it’s done"
+              "Routing and splitting open Queue items—never implementing them or judging completion"
             ]
           ],
           "steps": [
             [
               "Observe",
               "Queue",
-              "Every item in the batch, read whole"
+              "Read every open item in the batch completely"
             ],
             [
               "Search",
               "Playbook, Decisions, Specs",
-              "Whatever recorded intent answers an item. Report conflicts"
+              "Find recorded intent relevant to each item and report conflicts"
             ],
             [
               "Triage",
               "Queue",
-              "One place for each part of an item"
+              "Assign each item or distinct part to its target cell or Queue lane"
             ],
             [
               "Split",
               "Queue",
-              "An item whose parts got different places"
+              "Split any multi-part item whose parts belong to different lanes"
             ],
             [
               "Move",
               "Queue",
-              "To its place, whole"
+              "Move each item intact into its assigned Queue lane"
             ],
             [
               "Append",
               "Queue",
-              "Existing words locked. The question, for an item that needs a human"
+              "Append clarifying questions for items needing human input without altering existing text"
             ],
             [
               "Review",
               "Queue, Playbook",
-              "Every item is accounted for"
+              "Confirm every item in the batch is accounted for and routed correctly"
             ]
           ]
         },
@@ -235,44 +235,44 @@
             ],
             [
               "Scope",
-              "what the commits made untrue, and nothing else"
+              "Outdated statements affected by the commit range, and nothing else"
             ]
           ],
           "steps": [
             [
               "Observe",
               "Functional code, UX/User Flow, Tests",
-              "What a user or another module would now see differently"
+              "Behavior, APIs, or user flows changed by the commits"
             ],
             [
               "Search",
               "Decisions, Specs, Docs, Queue",
-              "Every place that describes what changed"
+              "Every recorded statement that describes what changed"
             ],
             [
               "Prove",
               "Specs, Docs, Queue",
-              "Which statements are now false, or finished, with the code line that shows it"
+              "Identify statements now outdated—or Queue items now completed—citing the exact code lines"
             ],
             [
               "Add",
               "Queue",
-              "What this chain can’t settle, as an item saying both sides. Ends the chain for that item"
+              "File ambiguous mismatches or conflicts with human-ratified Specs for a human Decide. Ends the chain for that item"
             ],
             [
               "Decide",
               "Specs, Docs, Queue",
-              "The smallest edit that makes each false statement true"
+              "Smallest edit to bring Docs, Queue, and unratified Specs in line with the code"
             ],
             [
               "Revise, Prune",
               "Specs, Docs, Queue",
-              "Correct the statement; delete an item the code has finished"
+              "Update outdated Docs and unratified Specs; Prune Queue items completed by the commits"
             ],
             [
               "Review",
               "Specs, Docs, Queue",
-              "Against the code"
+              "Verify every edit against the code and confirm no human-ratified Spec was altered"
             ]
           ]
         }

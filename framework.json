@@ -20,8 +20,8 @@
     { "name": "Queue", "owns": "Actionable content", "example": "Features, bugs, testable predictions" }
   ],
   "operations": {
-    "title": "Operations and usage",
-    "text": "This software factory framework is intended for building and maintaining software products. It does not cover those products’ deployment, service or other aspects of live operations. Your operations should send any relevant items to the factory’s Queue or Docs areas."
+    "title": "Live product operations",
+    "text": "Toroid covers building and maintaining software products—not deploying, hosting, or running them in production. Your live product operations should feed incidents, metrics, and customer feedback into the factory’s Queue or Docs areas."
   },
   "processes": {
     "title": "Processes",
@@ -127,7 +127,7 @@
     "rules": [
       {
         "rule": "Artifacts carry provenance labels, and every process must define how it handles provenance.",
-        "text": "An artifact is any item in an area. They carry provenance labels (agent, human, outside source - all 3 can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance."
+        "text": "An artifact is any item in an area. Each carries a provenance label (agent, human, or outside source—any of which can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance."
       },
       {
         "rule": "Your Playbook must define your ratification rules.",
@@ -143,14 +143,14 @@
         "name": "Dependencies agent",
         "facts": [["Trigger", "schedule"]],
         "steps": [
-          ["Observe", "Dependencies, Functional code, Tests", ""],
-          ["Search", "Decisions, Specs, Queue", ""],
+          ["Observe", "Dependencies, Functional code, Tests", "Check installed packages, usage, and current test results"],
+          ["Search", "Decisions, Specs, Queue", "Check version pins, upgrade policies, and open items"],
           ["Ponder, Predict", "Dependencies", "Compare alternatives, predict what breaks"],
           ["Decide", "Dependencies", "Agent: minor versions, unused packages"],
           ["Add, Revise", "Queue", "Anything needing a human Decide. Ends the chain for that item"],
           ["Add, Prune, Deduplicate, Replace", "Dependencies", "Only what the agent Decided"],
           ["Fix", "Functional code", "Limited to what the change broke"],
-          ["Review", "Tests, Specs", ""]
+          ["Review", "Functional code, Tests, Specs", "Confirm the update matches policies and all checks pass"]
         ],
         "branch": {
           "name": "Upgrade branch",
@@ -177,7 +177,7 @@
           ["Decide", "Functional code", "How to fix it, within the governing decision"],
           ["Add", "Tests", "The check that would have caught it"],
           ["Fix", "Functional code", "Cites the decision it serves"],
-          ["Review", "Tests, Specs", "Checks against the governing ring and its parent"],
+          ["Review", "Functional code, Tests, Specs", "Checks the fix and new test against the governing ring and its parent"],
           ["Revise", "Queue", "Close the item"]
         ]
       },

@@ -61,7 +61,7 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Decide | Functional code | How to fix it, within the governing decision |
 | Add | Tests | The check that would have caught it |
 | Fix | Functional code | Cites the decision it serves |
-| Review | Tests, Specs | Checks against the governing ring and its parent |
+| Review | Functional code, Tests, Specs | Checks the fix and new test against the governing ring and its parent |
 | Revise | Queue | Close the item |
 
 ```text
@@ -80,7 +80,7 @@ Ring: C
 5. Decide (Functional code): How to fix it, within the governing decision
 6. Add (Tests): The check that would have caught it
 7. Fix (Functional code): Cites the decision it serves
-8. Review (Tests, Specs): Checks against the governing ring and its parent
+8. Review (Functional code, Tests, Specs): Checks the fix and new test against the governing ring and its parent
 9. Revise (Queue): Close the item
 
 Processes
@@ -142,34 +142,34 @@ Your Playbook must define your ratification rules.
 
 <details><summary>Quality: <b>Tests agent</b></summary>
 
-**Trigger:** something is red. **Scope:** the tests and what they say, never the code they judge
+**Trigger:** failing test run or CI check. **Scope:** Tests only—never modifies Functional code
 
 | Process | Areas | Config |
 |---|---|---|
-| Observe | Tests | What is red, since when, which commits |
-| Search | Decisions, Specs, Queue | What each failing test holds the code to |
-| Observe | Tests, Functional code | Each failing test run alone, then the commit that broke it |
-| Prove | Tests, Functional code, Specs | Which side is wrong: the code or the test |
-| Add | Queue | The code is wrong: an item with the commit, the test and how to see it. Ends the chain for that item |
-| Decide | Tests | Agent: how a test that is wrong should read |
-| Add, Revise, Prune | Tests | The checks asked for; the tests Proven wrong |
-| Review | Tests, Specs | No test holds the code to less than it did |
+| Observe | Tests | Which tests failed, since when, and in which commits |
+| Search | Decisions, Specs, Queue | The governing Decision or Spec behind each failing test |
+| Observe | Tests, Functional code | Run each failing test in isolation and identify the breaking commit |
+| Prove | Tests, Functional code, Specs | Determine whether the code or the test is wrong |
+| Add | Queue | If the code is wrong, file a bug citing the commit, failing test, and reproduction steps. Ends the chain for that item |
+| Decide | Tests | Agent: how to update a test Proven wrong against Specs |
+| Add, Revise, Prune | Tests | Add requested checks and update or Prune tests Proven wrong |
+| Review | Tests, Specs | Confirm no updated test weakens coverage or relaxes a Spec requirement |
 
 ```text
 Run this process chain in order.
 
 Tests agent
-Trigger: something is red
-Scope: the tests and what they say, never the code they judge
+Trigger: failing test run or CI check
+Scope: Tests only—never modifies Functional code
 
-1. Observe (Tests): What is red, since when, which commits
-2. Search (Decisions, Specs, Queue): What each failing test holds the code to
-3. Observe (Tests, Functional code): Each failing test run alone, then the commit that broke it
-4. Prove (Tests, Functional code, Specs): Which side is wrong: the code or the test
-5. Add (Queue): The code is wrong: an item with the commit, the test and how to see it. Ends the chain for that item
-6. Decide (Tests): Agent: how a test that is wrong should read
-7. Add, Revise, Prune (Tests): The checks asked for; the tests Proven wrong
-8. Review (Tests, Specs): No test holds the code to less than it did
+1. Observe (Tests): Which tests failed, since when, and in which commits
+2. Search (Decisions, Specs, Queue): The governing Decision or Spec behind each failing test
+3. Observe (Tests, Functional code): Run each failing test in isolation and identify the breaking commit
+4. Prove (Tests, Functional code, Specs): Determine whether the code or the test is wrong
+5. Add (Queue): If the code is wrong, file a bug citing the commit, failing test, and reproduction steps. Ends the chain for that item
+6. Decide (Tests): Agent: how to update a test Proven wrong against Specs
+7. Add, Revise, Prune (Tests): Add requested checks and update or Prune tests Proven wrong
+8. Review (Tests, Specs): Confirm no updated test weakens coverage or relaxes a Spec requirement
 
 Processes
 - Observe: Establishes what is true.
@@ -193,14 +193,14 @@ Your Playbook must define your ratification rules.
 
 | Process | Areas | Config |
 |---|---|---|
-| Observe | Dependencies, Functional code, Tests |  |
-| Search | Decisions, Specs, Queue |  |
+| Observe | Dependencies, Functional code, Tests | Check installed packages, usage, and current test results |
+| Search | Decisions, Specs, Queue | Check version pins, upgrade policies, and open items |
 | Ponder, Predict | Dependencies | Compare alternatives, predict what breaks |
 | Decide | Dependencies | Agent: minor versions, unused packages |
 | Add, Revise | Queue | Anything needing a human Decide. Ends the chain for that item |
 | Add, Prune, Deduplicate, Replace | Dependencies | Only what the agent Decided |
 | Fix | Functional code | Limited to what the change broke |
-| Review | Tests, Specs |  |
+| Review | Functional code, Tests, Specs | Confirm the update matches policies and all checks pass |
 
 **Upgrade branch**
 
@@ -218,14 +218,14 @@ Run this process chain in order.
 Dependencies agent
 Trigger: schedule
 
-1. Observe (Dependencies, Functional code, Tests)
-2. Search (Decisions, Specs, Queue)
+1. Observe (Dependencies, Functional code, Tests): Check installed packages, usage, and current test results
+2. Search (Decisions, Specs, Queue): Check version pins, upgrade policies, and open items
 3. Ponder, Predict (Dependencies): Compare alternatives, predict what breaks
 4. Decide (Dependencies): Agent: minor versions, unused packages
 5. Add, Revise (Queue): Anything needing a human Decide. Ends the chain for that item
 6. Add, Prune, Deduplicate, Replace (Dependencies): Only what the agent Decided
 7. Fix (Functional code): Limited to what the change broke
-8. Review (Tests, Specs)
+8. Review (Functional code, Tests, Specs): Confirm the update matches policies and all checks pass
 
 Upgrade branch
 - Observe: a newer version exists
@@ -260,32 +260,32 @@ Your Playbook must define your ratification rules.
 
 <details><summary>Inventory: <b>Triage agent</b></summary>
 
-**Trigger:** a sort is asked for. **Scope:** where each open item sits, never the work in it or whether it’s done
+**Trigger:** schedule or uncategorized Queue batch. **Scope:** Routing and splitting open Queue items—never implementing them or judging completion
 
 | Process | Areas | Config |
 |---|---|---|
-| Observe | Queue | Every item in the batch, read whole |
-| Search | Playbook, Decisions, Specs | Whatever recorded intent answers an item. Report conflicts |
-| Triage | Queue | One place for each part of an item |
-| Split | Queue | An item whose parts got different places |
-| Move | Queue | To its place, whole |
-| Append | Queue | Existing words locked. The question, for an item that needs a human |
-| Review | Queue, Playbook | Every item is accounted for |
+| Observe | Queue | Read every open item in the batch completely |
+| Search | Playbook, Decisions, Specs | Find recorded intent relevant to each item and report conflicts |
+| Triage | Queue | Assign each item or distinct part to its target cell or Queue lane |
+| Split | Queue | Split any multi-part item whose parts belong to different lanes |
+| Move | Queue | Move each item intact into its assigned Queue lane |
+| Append | Queue | Append clarifying questions for items needing human input without altering existing text |
+| Review | Queue, Playbook | Confirm every item in the batch is accounted for and routed correctly |
 
 ```text
 Run this process chain in order.
 
 Triage agent
-Trigger: a sort is asked for
-Scope: where each open item sits, never the work in it or whether it’s done
+Trigger: schedule or uncategorized Queue batch
+Scope: Routing and splitting open Queue items—never implementing them or judging completion
 
-1. Observe (Queue): Every item in the batch, read whole
-2. Search (Playbook, Decisions, Specs): Whatever recorded intent answers an item. Report conflicts
-3. Triage (Queue): One place for each part of an item
-4. Split (Queue): An item whose parts got different places
-5. Move (Queue): To its place, whole
-6. Append (Queue): Existing words locked. The question, for an item that needs a human
-7. Review (Queue, Playbook): Every item is accounted for
+1. Observe (Queue): Read every open item in the batch completely
+2. Search (Playbook, Decisions, Specs): Find recorded intent relevant to each item and report conflicts
+3. Triage (Queue): Assign each item or distinct part to its target cell or Queue lane
+4. Split (Queue): Split any multi-part item whose parts belong to different lanes
+5. Move (Queue): Move each item intact into its assigned Queue lane
+6. Append (Queue): Append clarifying questions for items needing human input without altering existing text
+7. Review (Queue, Playbook): Confirm every item in the batch is accounted for and routed correctly
 
 Processes
 - Observe: Establishes what is true.
@@ -307,32 +307,32 @@ Your Playbook must define your ratification rules.
 
 <details><summary>Inventory: <b>Docs agent</b></summary>
 
-**Trigger:** a range of commits. **Scope:** what the commits made untrue, and nothing else
+**Trigger:** a range of commits. **Scope:** Outdated statements affected by the commit range, and nothing else
 
 | Process | Areas | Config |
 |---|---|---|
-| Observe | Functional code, UX/User Flow, Tests | What a user or another module would now see differently |
-| Search | Decisions, Specs, Docs, Queue | Every place that describes what changed |
-| Prove | Specs, Docs, Queue | Which statements are now false, or finished, with the code line that shows it |
-| Add | Queue | What this chain can’t settle, as an item saying both sides. Ends the chain for that item |
-| Decide | Specs, Docs, Queue | The smallest edit that makes each false statement true |
-| Revise, Prune | Specs, Docs, Queue | Correct the statement; delete an item the code has finished |
-| Review | Specs, Docs, Queue | Against the code |
+| Observe | Functional code, UX/User Flow, Tests | Behavior, APIs, or user flows changed by the commits |
+| Search | Decisions, Specs, Docs, Queue | Every recorded statement that describes what changed |
+| Prove | Specs, Docs, Queue | Identify statements now outdated—or Queue items now completed—citing the exact code lines |
+| Add | Queue | File ambiguous mismatches or conflicts with human-ratified Specs for a human Decide. Ends the chain for that item |
+| Decide | Specs, Docs, Queue | Smallest edit to bring Docs, Queue, and unratified Specs in line with the code |
+| Revise, Prune | Specs, Docs, Queue | Update outdated Docs and unratified Specs; Prune Queue items completed by the commits |
+| Review | Specs, Docs, Queue | Verify every edit against the code and confirm no human-ratified Spec was altered |
 
 ```text
 Run this process chain in order.
 
 Docs agent
 Trigger: a range of commits
-Scope: what the commits made untrue, and nothing else
+Scope: Outdated statements affected by the commit range, and nothing else
 
-1. Observe (Functional code, UX/User Flow, Tests): What a user or another module would now see differently
-2. Search (Decisions, Specs, Docs, Queue): Every place that describes what changed
-3. Prove (Specs, Docs, Queue): Which statements are now false, or finished, with the code line that shows it
-4. Add (Queue): What this chain can’t settle, as an item saying both sides. Ends the chain for that item
-5. Decide (Specs, Docs, Queue): The smallest edit that makes each false statement true
-6. Revise, Prune (Specs, Docs, Queue): Correct the statement; delete an item the code has finished
-7. Review (Specs, Docs, Queue): Against the code
+1. Observe (Functional code, UX/User Flow, Tests): Behavior, APIs, or user flows changed by the commits
+2. Search (Decisions, Specs, Docs, Queue): Every recorded statement that describes what changed
+3. Prove (Specs, Docs, Queue): Identify statements now outdated—or Queue items now completed—citing the exact code lines
+4. Add (Queue): File ambiguous mismatches or conflicts with human-ratified Specs for a human Decide. Ends the chain for that item
+5. Decide (Specs, Docs, Queue): Smallest edit to bring Docs, Queue, and unratified Specs in line with the code
+6. Revise, Prune (Specs, Docs, Queue): Update outdated Docs and unratified Specs; Prune Queue items completed by the commits
+7. Review (Specs, Docs, Queue): Verify every edit against the code and confirm no human-ratified Spec was altered
 
 Processes
 - Observe: Establishes what is true.

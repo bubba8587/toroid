@@ -26,9 +26,9 @@ A software project breaks into 13 areas, listed in order of importance. They’r
 
 Toroid recommends [Decision Tree Engineering (DTE)](https://github.com/bubba8587/decision-tree-engineering) to structure hierarchical decisions. It includes the Python tools you can vendor into your repo.
 
-## Operations and usage
+## Live product operations
 
-This software factory framework is intended for building and maintaining software products. It does not cover those products’ deployment, service or other aspects of live operations. Your operations should send any relevant items to the factory’s Queue or Docs areas.
+Toroid covers building and maintaining software products—not deploying, hosting, or running them in production. Your live product operations should feed incidents, metrics, and customer feedback into the factory’s Queue or Docs areas.
 
 ## Processes
 
@@ -155,7 +155,7 @@ A child form is a process with a preset configuration.
 
 **Artifacts carry provenance labels, and every process must define how it handles provenance.**
 
-An artifact is any item in an area. They carry provenance labels (agent, human, outside source - all 3 can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+An artifact is any item in an area. Each carries a provenance label (agent, human, or outside source—any of which can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
 
 **Your Playbook must define your ratification rules.**
 
@@ -171,14 +171,14 @@ A process chain is a trigger and a sequence of processes, each with its areas an
 
 | Process | Areas | Config |
 |---|---|---|
-| Observe | Dependencies, Functional code, Tests |  |
-| Search | Decisions, Specs, Queue |  |
+| Observe | Dependencies, Functional code, Tests | Check installed packages, usage, and current test results |
+| Search | Decisions, Specs, Queue | Check version pins, upgrade policies, and open items |
 | Ponder, Predict | Dependencies | Compare alternatives, predict what breaks |
 | Decide | Dependencies | Agent: minor versions, unused packages |
 | Add, Revise | Queue | Anything needing a human Decide. Ends the chain for that item |
 | Add, Prune, Deduplicate, Replace | Dependencies | Only what the agent Decided |
 | Fix | Functional code | Limited to what the change broke |
-| Review | Tests, Specs |  |
+| Review | Functional code, Tests, Specs | Confirm the update matches policies and all checks pass |
 
 **Upgrade branch**
 
@@ -205,7 +205,7 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Decide | Functional code | How to fix it, within the governing decision |
 | Add | Tests | The check that would have caught it |
 | Fix | Functional code | Cites the decision it serves |
-| Review | Tests, Specs | Checks against the governing ring and its parent |
+| Review | Functional code, Tests, Specs | Checks the fix and new test against the governing ring and its parent |
 | Revise | Queue | Close the item |
 
 ### Intent agent, using DTE
