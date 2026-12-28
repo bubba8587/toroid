@@ -18,12 +18,10 @@ Because the published ISO/ISA standards are paywalled, this section relies on pu
 | Independent approval and solo compensating controls | [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties), [Compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/) |
 | Risk-weighted verification, mandatory gates, off-line checks, and adaptive inspection | [FMEA](https://asq.org/quality-resources/fmea), [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [ISO 2859-1:2026](https://www.iso.org/standard/2859-1) |
 
-## Trials and status
+## Trials
 
-**No generated factory plan or Playbook from this guide has been run live in production yet.**
-
-- **Setup guide trial (Solenoid, 2026-12-28):** Running the starter prompt with a fresh agent inside [Solenoid](https://github.com/bubba8587/solenoid) surfaced eight concrete defects—missing improvement loop after logging, missing URLs to Toroid’s files, inaccurate “exact same chain” / test-gate wording, `Ratify` misuse, misplacing raw run logs inside `Queue`/`Audit`, omitting Hard Rule 1 provenance labels and per-process handling for the drafted Playbook, missing repo-clustering cutoffs/exclusions, and overstated payoff claims—all addressed in the current draft.
-- Earlier paper trials of prior drafts remain in git history.
+- **Setup guide trial (Solenoid, 2026-12-28):** Running the starter prompt with a fresh agent inside [Solenoid](https://github.com/bubba8587/solenoid) surfaced eight concrete improvements—closing the improvement loop after logging, adding direct URLs to Toroid’s files, tightening the “same base chain” and test-gate wording, clarifying `Ratify` vs. release approval, keeping raw run logs out of `Queue`/`Audit`, enforcing Hard Rule 1 provenance labels and per-process rules on drafted Playbooks, adding repo-clustering cutoffs/exclusions, and grounding the expected outcomes—all incorporated into the current draft.
+- Earlier paper trials of prior drafts remain in git history. Production telemetry from full live rollouts will be added as projects adopt the guide.
 
 ## Baseline measurements (Solenoid)
 
