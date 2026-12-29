@@ -26,7 +26,7 @@ Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay se
 
 - **Map your inputs into the Playbook.** Start from what you have and what you must meet: people and authority, owned and cloud computers, spend agreements, obligations, work cadence and business priorities. Those inputs set your file cells, computer and model schedules, hold points and Segregation of Duties.
 - **Cover all four operations from ISA-95 Part 3.** Balance chains across Production (features, fixes, Specs), Quality (off-line Tests, independent Review and Audit), Maintenance (Dependencies, Builds and releases, Tools/scripts and mistake-proofing), and Inventory (Queue Triage, context preparation and Docs).
-- **Make the work observable.** Ad-hoc AI coding is a black box, and you can’t improve work you can’t measure. Because every step in Toroid is a named process, logging timings, rework and spend gives Audit real data and feeds improvements and testable predictions into the Queue.
+- **Make the work observable.** Ad-hoc AI coding is hard to improve because there are no set steps to compare. Toroid doesn’t measure anything itself, but it gives each step a name. If you log timings, rework and spend against those names, your Audit can compare runs and add what it finds to the Queue.
 
 Use the [Setup guide](setup.md) to list your inputs, group your repository into file cells and draft your Playbook.
 

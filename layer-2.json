@@ -77,7 +77,7 @@
       },
       {
         "name": "Make the work observable",
-        "text": "Ad-hoc AI coding is a black box, and you can’t improve work you can’t measure. Because every step in Toroid is a named process, logging timings, rework and spend gives Audit real data and feeds improvements and testable predictions into the Queue."
+        "text": "Ad-hoc AI coding is hard to improve because there are no set steps to compare. Toroid doesn’t measure anything itself, but it gives each step a name. If you log timings, rework and spend against those names, your Audit can compare runs and add what it finds to the Queue."
       }
     ]
   },
