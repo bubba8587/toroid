@@ -52,7 +52,7 @@
 
 ## 5. Quality gates and fault response
 
-- **Inline hold points:** Releases (`Ratify` by `[@owner]`), live-data migrations, auth/billing changes, and compliance gates (`[e.g. SOC 2]`).
+- **Inline hold points:** Releases (a human `Decide` by `[@owner]`), live-data migrations, auth/billing changes, and compliance gates (`[e.g. SOC 2]`).
 - **Off-line checks:** Full test suite every `[30 min / merge batch]` and fresh-context `Review` on low-risk cells.
 - **Segregation of Duties:** An agent never `Review`s its own edits and may not weaken, skip, or delete existing `Tests` or CI checks. (Solo operator compensating control: fresh-context agent `Review` plus weekly human spot-checks.)
 - **Switching rules (ISO 2859-1):** After `[2 failures in 5 runs]` in a cell, require inline `Review` on every edit; on continued failures, pause auto-merge for that cell.

@@ -531,9 +531,9 @@ The hard rules
 | Add, Revise | Builds and releases | Prepare release notes, version bump and candidate build |
 | Observe | Builds and releases, Tests | Verify the candidate build installs and passes smoke checks |
 | Review | Builds and releases, Tests, Playbook | Confirm the candidate build and release notes match the checklist |
-| Ratify | Builds and releases | Inline human hold point: named owner approves the candidate before anything ships |
+| Decide | Builds and releases | Human, at the inline hold point: the named owner approves or rejects the candidate before anything ships |
 | Add | Queue | If the hold point is rejected, log the reason and next steps. Ends the chain |
-| Revise | Builds and releases, Queue | Publish the ratified release and close the release item |
+| Revise | Builds and releases, Queue | Publish the approved release and close the release item |
 
 ```text
 Run this process chain in order.
@@ -549,9 +549,9 @@ Scope: Builds and releases; inline human hold point before publishing
 5. Add, Revise (Builds and releases): Prepare release notes, version bump and candidate build
 6. Observe (Builds and releases, Tests): Verify the candidate build installs and passes smoke checks
 7. Review (Builds and releases, Tests, Playbook): Confirm the candidate build and release notes match the checklist
-8. Ratify (Builds and releases): Inline human hold point: named owner approves the candidate before anything ships
+8. Decide (Builds and releases): Human, at the inline hold point: the named owner approves or rejects the candidate before anything ships
 9. Add (Queue): If the hold point is rejected, log the reason and next steps. Ends the chain
-10. Revise (Builds and releases, Queue): Publish the ratified release and close the release item
+10. Revise (Builds and releases, Queue): Publish the approved release and close the release item
 
 Learn processes produce findings and change nothing, including provenance.
 - Observe: Establishes what is true.
@@ -585,7 +585,6 @@ Refine processes alter artifacts. New content carries the provenance of whoever 
 
 Child forms
 - Review: a Prove by someone other than whoever did the work
-- Ratify: a human Decide that changes nothing but provenance
 
 The hard rules
 - Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human or outside source; any can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.

@@ -97,7 +97,7 @@ const FLOOR_NODES = [
   { id: "in-ops", kind: "io", x: 10, y: 66, w: 136, h: 52, title: "Requests & bugs", sub: "from live ops" },
   { id: "in-intent", kind: "io", x: 10, y: 224, w: 136, h: 52, title: "Intent", sub: "Decisions & Specs", who: ["human"] },
   { id: "in-deps", kind: "io", x: 10, y: 334, w: 136, h: 52, title: "Upstream deps", sub: "packages & tools" },
-  { id: "out-ship", kind: "io out", x: 922, y: 90, w: 128, h: 56, title: "Shipped product", sub: "ratified release" },
+  { id: "out-ship", kind: "io out", x: 922, y: 90, w: 128, h: 56, title: "Shipped product", sub: "approved release" },
   // Internal shared stores
   { id: "queue", kind: "store", x: 196, y: 66, w: 132, h: 52, title: "Queue", sub: "work, bugs, inbox" },
   { id: "intent", kind: "store", x: 382, y: 224, w: 142, h: 52, title: "Decisions & Specs", sub: "Playbook, UX" },
@@ -119,7 +119,7 @@ const FLOOR_STATIONS = [
   { key: "Tests agent", id: "tests", x: 580, y: 184, w: 142, h: 46, title: "Tests", sub: "QUALITY", who: ["agent"] },
   { key: "Docs agent", id: "docs", x: 580, y: 259, w: 142, h: 46, title: "Docs", sub: "INVENTORY", who: ["agent"] },
   { key: "Audit agent", id: "audit", x: 580, y: 344, w: 142, h: 46, title: "Audit", sub: "QUALITY", who: ["agent"] },
-  { key: "Release agent", id: "release", x: 766, y: 90, w: 114, h: 56, title: "Release", sub: "HOLD · RATIFY", who: ["agent", "human"], hold: true },
+  { key: "Release agent", id: "release", x: 766, y: 90, w: 114, h: 56, title: "Release", sub: "HOLD · DECIDE", who: ["agent", "human"], hold: true },
 ];
 
 // Pipes, as [from, to, path, class]. Every one but the outer loop and the first input has a station at one end.

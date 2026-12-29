@@ -351,9 +351,9 @@
               "Confirm the candidate build and release notes match the checklist"
             ],
             [
-              "Ratify",
+              "Decide",
               "Builds and releases",
-              "Inline human hold point: named owner approves the candidate before anything ships"
+              "Human, at the inline hold point: the named owner approves or rejects the candidate before anything ships"
             ],
             [
               "Add",
@@ -363,7 +363,7 @@
             [
               "Revise",
               "Builds and releases, Queue",
-              "Publish the ratified release and close the release item"
+              "Publish the approved release and close the release item"
             ]
           ]
         },
