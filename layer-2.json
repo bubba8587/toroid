@@ -13,8 +13,8 @@
     "items": [
       {
         "name": "Everyone works their own way",
-        "problem": "Craftsmen fitted parts by hand, so no two products came out the same.",
-        "solution": "Interchangeable parts and standardized work gave every step one defined way to be done.",
+        "problem": "Before the 1800s armories, craftsmen filed parts to fit by hand, so a broken part meant custom repair.",
+        "solution": "Gauges, interchangeable parts and standardized work gave every step one defined spec to meet.",
         "toroid": "Every agent run fills the gaps with its own guesses, and the next run takes those guesses as fact. A longer prompt can’t tell them apart. Provenance can: your decisions outrank an agent’s guess, however many guesses pile up."
       },
       {
@@ -25,8 +25,8 @@
       },
       {
         "name": "Changeovers take too long",
-        "problem": "Switching a press to a new part took hours, so plants ran huge batches to make up for it.",
-        "solution": "Toyota cut changeovers from hours to minutes, which made small batches practical.",
+        "problem": "Switching a 1,000-ton stamping press at Toyota took four hours, so plants ran huge batches to make up for it.",
+        "solution": "Shigeo Shingo’s Single-Minute Exchange of Die cut that changeover to three minutes by moving setup work outside the run, making small batches practical.",
         "toroid": "An agent has to read its way into every job, and most projects leave it to guess what to read. It loads too much and loses focus, or misses the one decision that mattered. Toroid gives everything one home, so a job can go straight to what governs it."
       },
       {
@@ -37,8 +37,8 @@
       },
       {
         "name": "Defects turn up at the end",
-        "problem": "Final inspection found problems after they’d been built in, and the parts were scrapped.",
-        "solution": "Checks moved into each step, and any worker could call for the line to stop.",
+        "problem": "Early looms kept weaving after a thread broke, ruining whole bolts of cloth unless one worker watched every machine.",
+        "solution": "Sakichi Toyoda’s 1924 automatic loom stopped itself on a break (Jidoka), letting one operator supervise dozens of machines.",
         "toroid": "An agent that misread the job writes a test that agrees with it, so “all tests pass” proves little. Toroid keeps what is apart from what should be, and has someone else compare the two. Caught before release, the mistake costs a patch."
       },
       {
@@ -46,6 +46,46 @@
         "problem": "Fixing one bad part did nothing about the next one.",
         "solution": "Mistake-proofing changed the process so the error was hard to make again.",
         "toroid": "Correct an agent in chat, and the lesson is gone when the chat ends. Toroid gives it somewhere to live: a Test, a hook or a Playbook rule that later runs have to follow."
+      },
+      {
+        "name": "Speeding up the wrong step",
+        "problem": "Speeding up machines upstream of a plant’s bottleneck, like a shared heat-treat furnace, shipped zero extra product and buried the bottleneck in half-finished work.",
+        "solution": "The theory of constraints: find the one step that caps output, protect it, and pace everything else to it.",
+        "toroid": "Agents make writing code cheap, which moves the bottleneck straight to human Review, Decide or shared CI runners. Generating ten times as many changes doesn’t ship faster; it swamps the reviewer. Toroid separates what an agent may Decide alone from what needs a human, so you pace chains to your real constraint."
+      },
+      {
+        "name": "Nobody knows how a bad unit got made",
+        "problem": "When a plane part or drug batch failed in the field without lot records, plants had to recall everything because nobody knew which spec revision or sign-off produced it.",
+        "solution": "Lot traceability and signed batch records tied every finished unit to its spec, material and approval.",
+        "toroid": "When agents edit a codebase overnight, git blame only shows who merged the commit, not which spec governed it or whether a human ratified it. Provenance labels and ratified Decisions trace every artifact back to who authorized it."
+      },
+      {
+        "name": "Every line is hard-wired to one plant",
+        "problem": "Early automated plants wired product recipes directly to specific tanks and valves, so moving a product to another line meant rewriting the control program.",
+        "solution": "ISA-88 separated the logical recipe from the equipment bindings that run it.",
+        "toroid": "Most agent setups tangle prompts, models, permissions and approvals into one fragile config. Toroid keeps chains logical and portable; your Playbook supplies the local bindings, so the same chain runs for a solo developer or an audited company."
+      }
+    ]
+  },
+  "differences": {
+    "title": "A different kind of factory",
+    "text": "Most skeptics hear “factory” and picture a line stamping out identical parts. Software is closer to an aerospace job shop or a batch plant, with four advantages no physical plant ever had.",
+    "items": [
+      {
+        "name": "Every job is custom",
+        "text": "Nobody builds the same feature twice. Neither do precision machine shops or batch plants, which is why ISA-88 and ISA-95 govern repeatable processes for unique jobs, not identical parts."
+      },
+      {
+        "name": "You don’t scrap steel",
+        "text": "A bad physical part goes in the bin. Bad code before release costs a patch. Push slow Tests and Review off-line, and save inline stops for what can’t be undone: releases, live data and compliance."
+      },
+      {
+        "name": "No shifts to fill",
+        "text": "Physical plants staff fixed shifts, so an empty station wastes payroll. Agents only run when the Queue has work, so you don’t need to keep them busy; save your limits for human attention and file locks."
+      },
+      {
+        "name": "One fix upgrades the whole floor",
+        "text": "Mistake-proofing a physical jig fixes one station. Turning a lesson into a Test, a hook or a Playbook rule upgrades every future run across the entire codebase at once."
       }
     ]
   },
@@ -103,7 +143,7 @@
       },
       {
         "name": "Cover all four operations from ISA-95 Part 3",
-        "text": "Balance chains across Production (features, fixes, Specs), Quality (off-line Tests, independent Review and Audit), Maintenance (Dependencies, Builds and releases, Tools/scripts and mistake-proofing), and Inventory (Queue Triage, context preparation and Docs)."
+        "text": "Building chains across all 13 Toroid areas covers all four ISA-95 Part 3 operations (production, quality, maintenance and inventory), giving you a balanced factory instead of one that only ships features."
       },
       {
         "name": "Make the work observable",

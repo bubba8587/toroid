@@ -19,6 +19,7 @@ Because the published ISO/ISA standards are paywalled, this section relies on pu
 | Independent approval and solo compensating controls | [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties), [Compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/) |
 | Risk-weighted verification, mandatory gates, off-line checks, adaptive inspection and fault response | [FMEA](https://asq.org/quality-resources/fmea), [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [ISO 2859-1:2026](https://www.iso.org/standard/2859-1), [Andon](https://en.wikipedia.org/wiki/Andon_(manufacturing)) |
 | Business priority dimensions | [SCOR](https://en.wikipedia.org/wiki/Supply_chain_operations_reference) |
+| Interchangeable parts, autonomation (Jidoka) and high-mix job-shop production | [Interchangeable parts](https://en.wikipedia.org/wiki/Interchangeable_parts), [Autonomation (Jidoka)](https://en.wikipedia.org/wiki/Autonomation), [Job shop](https://en.wikipedia.org/wiki/Job_shop), [Job production](https://en.wikipedia.org/wiki/Job_production) |
 
 ## Trials
 

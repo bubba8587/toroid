@@ -69,10 +69,10 @@ function chainMd(c) {
   return out;
 }
 function layer2Md() {
-  const { why, resources, implementing } = L2;
+  const { why, differences, resources, implementing } = L2;
   const out = [`# ${L2.title}`, "", `*${L2.status}. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text];
   out.push("", `## ${why.title}`, "", why.text, "", `| | ${why.columns.join(" | ")} |`, "|---|---|---|---|", ...why.items.map((x) => `| **${x.name}** | ${x.problem} | ${x.solution} | ${x.toroid} |`));
-  for (const part of [resources, implementing]) {
+  for (const part of [differences, resources, implementing]) {
     out.push("", `## ${part.title}`);
     if (part.text) out.push("", part.link ? linkedMd(part) : part.text);
     out.push("", ...part.items.map((x) => `- **${x.name}.** ${x.text}`));
@@ -161,7 +161,7 @@ const standard = ({ text, link }, base = "") => {
 const factoryNoArt = () => "";
 const factoryCard = (x, art = factoryNoArt, base = "", h = "h4") => `<article class="process"${art !== factoryNoArt ? ` id="${idOf(x.name)}"` : ""}>${art(x.name)}<${h}>${esc(x.name)}</${h}><p>${refs(esc(x.text), "", base)}</p>${x.example ? `<p class="example">${esc(x.example)}</p>` : ""}</article>`;
 function layer2() {
-  const { floor, why, resources, implementing } = L2;
+  const { floor, why, differences, resources, implementing } = L2;
   const guide = (g) => g ? `<p class="guide">${esc(g.text).replace(g.name, `<a href="${g.html}">${g.name}</a>`)}</p>` : "";
   const section = (id, p, art = factoryNoArt) => `<section id="${id}" class="part"><h3>${p.title}</h3>${p.text ? `<p class="lead">${standard(p)}</p>` : ""}<div class="set${setKind(p.items.length)}">\n${p.items.map((x) => factoryCard(x, art)).join("\n")}</div>${guide(p.guide)}</section>`;
   return `<section id="factory" class="layer band"><header><h2>${L2.title}</h2><p class="lead">${esc(L2.text)}</p></header></section>
@@ -169,6 +169,7 @@ function layer2() {
 ${factoryFloor(AGENTS, { idOf, domainOf, areas: F.areas, base: "setup.html" })}</section>
 <section id="why" class="part"><h3>${why.title}</h3><p class="lead">${refs(esc(why.text))}</p><div class="why">
 ${why.items.map((x) => `<article><h4>${esc(x.name)}</h4>${["problem", "solution", "toroid"].map((k, i) => `<div><p class="col">${why.columns[i]}</p><p>${k === "toroid" ? refs(esc(x[k])) : esc(x[k])}</p></div>`).join("")}</article>`).join("\n")}</div></section>
+${section("differences", differences)}
 ${section("resources", resources, resourceIcon)}
 ${section("implementing", implementing)}`;
 }
