@@ -69,8 +69,3 @@ On those seven runs, 18 test turns averaged ~20k weighted tokens each (~60k per 
 | 425k (full small run) | 14% (1 in 7 jobs) |
 
 Wall-clock time favors off-line inspection even more, since frontline runs don’t wait on test suites.
-
-## Open questions for the core framework
-
-1. **Partial learning:** How should a Prove represent checking only a subset of items in scope?
-2. **Paraphrased human intent:** When an agent records “the author decided X” without human ratification, should Search rank it as unratified agent intent?

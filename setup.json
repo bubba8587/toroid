@@ -59,6 +59,11 @@
   "playbook": {
     "title": "3. Draft your Playbook",
     "text": "Capture your shared operating rules in one place before turning on automated chains. If an agent drafts the Playbook, mark it agent-made and unratified until a human Ratifies it.",
+    "template": {
+      "text": "Start from the 1-page Playbook template and fill in your inputs.",
+      "name": "Playbook template",
+      "file": "PLAYBOOK.example.md"
+    },
     "items": [
       [
         "Provenance & ratification",
@@ -85,10 +90,15 @@
   "chains": {
     "title": "4. Cover all four operations",
     "text": "Following ISA-88, logical chains stay portable across teams and hardware while your Playbook supplies the local bindings. Following ISA-95 Part 3, cover all four operations so maintenance and quality keep pace with feature work.",
+    "validator": {
+      "text": "Check your own chains against Layer 1’s bounds with tools/check-chain.mjs (every Decide after a Search, every Prove after an Observe and Search on those areas, and re-Observe after any edit before Prove).",
+      "name": "tools/check-chain.mjs",
+      "file": "tools/check-chain.mjs"
+    },
     "items": [
       {
         "name": "Production",
-        "text": "Chains that change intent or code (such as the Fix and Intent agents). Scope each Revise to one side, cite the governing decision and send out-of-scope issues to the Queue instead of widening the run."
+        "text": "Chains that change intent or code (such as the Feature, Fix and Intent agents). Scope each Revise to one side, cite the governing decision and send out-of-scope issues to the Queue instead of widening the run."
       },
       {
         "name": "Quality",
@@ -106,6 +116,67 @@
     "agents": {
       "title": "What do these agents look like?",
       "items": [
+        {
+          "kind": "Production",
+          "name": "Feature agent",
+          "facts": [
+            [
+              "Trigger",
+              "feature item in the Queue"
+            ],
+            [
+              "Scope",
+              "Functional code and Tests for one cell; never alters ratified intent"
+            ]
+          ],
+          "steps": [
+            [
+              "Search",
+              "Queue, Decisions, Specs, UX/User Flow",
+              "Read the Queue item and every governing Decision, Spec and flow"
+            ],
+            [
+              "Observe",
+              "Functional code, Tests",
+              "Inspect the target cell, existing interfaces and current test results"
+            ],
+            [
+              "Add",
+              "Queue",
+              "If the Spec is missing, ambiguous or conflicts with a Decision, file it for a human Decide. Ends the chain"
+            ],
+            [
+              "Decide",
+              "Functional code, Tests",
+              "Plan the smallest implementation and test set that satisfies the Spec"
+            ],
+            [
+              "Add, Revise",
+              "Tests",
+              "Add acceptance and unit tests covering the new behavior"
+            ],
+            [
+              "Add, Revise",
+              "Functional code",
+              "Implement the feature within the target cell, citing the governing Spec"
+            ],
+            [
+              "Observe",
+              "Functional code, Tests",
+              "New and existing tests pass, and the build succeeds"
+            ],
+            [
+              "Review",
+              "Functional code, Tests, Specs, UX/User Flow",
+              "Confirm the implementation matches the Spec and flows without out-of-scope edits"
+            ],
+            [
+              "Revise",
+              "Queue",
+              "Mark the feature item ready for release or close it"
+            ]
+          ]
+        },
         {
           "kind": "Production",
           "use": "Fix agent, using Decision Tree Engineering (DTE)"
@@ -181,8 +252,120 @@
           ]
         },
         {
+          "kind": "Quality",
+          "name": "Audit agent",
+          "facts": [
+            [
+              "Trigger",
+              "schedule (weekly or per milestone)"
+            ],
+            [
+              "Scope",
+              "Read-only inspection and findings; never modifies code or intent"
+            ]
+          ],
+          "steps": [
+            [
+              "Search",
+              "Playbook, Decisions, Specs",
+              "Read provenance rules, ratification locks, area owners and active budgets"
+            ],
+            [
+              "Observe",
+              "Docs, Functional code, Tests, Queue",
+              "Inspect run logs in Docs, recent commits, file provenance labels and Queue aging"
+            ],
+            [
+              "Prove",
+              "Docs, Functional code, Tests, Playbook, Decisions, Specs",
+              "Flag ratification violations, missing provenance labels, recurring rework bottlenecks and out-of-sync areas"
+            ],
+            [
+              "Decide",
+              "Audit, Queue",
+              "Rank findings by impact and pick one Playbook or process bottleneck to test next"
+            ],
+            [
+              "Add",
+              "Audit",
+              "Write the audit report with commit and run-log evidence"
+            ],
+            [
+              "Add",
+              "Queue",
+              "File provenance or security violations for a human Decide, plus one testable prediction for the top bottleneck"
+            ]
+          ]
+        },
+        {
           "kind": "Maintenance",
           "use": "Dependencies agent"
+        },
+        {
+          "kind": "Maintenance",
+          "name": "Release agent",
+          "facts": [
+            [
+              "Trigger",
+              "scheduled release window or Queue release item"
+            ],
+            [
+              "Scope",
+              "Builds and releases; inline human hold point before publishing"
+            ]
+          ],
+          "steps": [
+            [
+              "Search",
+              "Playbook, Decisions, Specs, Queue",
+              "Read release checklist, hold-point rules, compliance gates and items slated for this version"
+            ],
+            [
+              "Observe",
+              "Builds and releases, Functional code, Tests, Dependencies",
+              "Inspect commits since the last tag, build artifacts, dependency audit and off-line test results"
+            ],
+            [
+              "Prove",
+              "Builds and releases, Tests, Specs, Playbook",
+              "Verify required tests, Reviews and compliance checks passed for every included change"
+            ],
+            [
+              "Add",
+              "Queue",
+              "If any check failed or an unratified Spec is shipping, block the release and file the gap. Ends the chain"
+            ],
+            [
+              "Add, Revise",
+              "Builds and releases",
+              "Prepare release notes, version bump and candidate build"
+            ],
+            [
+              "Observe",
+              "Builds and releases, Tests",
+              "Verify the candidate build installs and passes smoke checks"
+            ],
+            [
+              "Review",
+              "Builds and releases, Tests, Playbook",
+              "Confirm the candidate build and release notes match the checklist"
+            ],
+            [
+              "Ratify",
+              "Builds and releases",
+              "Inline human hold point: named owner approves the candidate before anything ships"
+            ],
+            [
+              "Add",
+              "Queue",
+              "If the hold point is rejected, log the reason and next steps. Ends the chain"
+            ],
+            [
+              "Revise",
+              "Builds and releases, Queue",
+              "Publish the ratified release and close the release item"
+            ]
+          ]
         },
         {
           "kind": "Inventory",

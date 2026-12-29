@@ -87,3 +87,63 @@ for (const button of document.querySelectorAll(".copy")) {
     button.textContent = "Copied"; setTimeout(() => { button.textContent = "Copy"; }, 1500);
   });
 }
+
+// Interactive mock factory floor: trace a station's input/output pipes and open its chain below on click.
+const loop = document.querySelector(".loop");
+if (loop) {
+  const status = loop.querySelector(".loop-status");
+  const stations = [...loop.querySelectorAll(".fl-station")];
+  const pipes = [...loop.querySelectorAll(".fl-pipe")];
+  const panels = Object.fromEntries([...document.querySelectorAll("details.agent[id]")].map((el) => [el.id, el]));
+  const idleText = status.textContent;
+  const has = (attr, id) => attr.split(",").includes(id);
+  let active = null, hovered = null;
+
+  function renderFloor() {
+    const focused = hovered ?? active;
+    loop.classList.toggle("tracing", Boolean(focused));
+    for (const s of stations) {
+      s.classList.toggle("active", s === active);
+      s.classList.toggle("hover", s === hovered);
+      s.setAttribute("aria-pressed", String(s === active));
+    }
+    const id = focused?.dataset.station ?? "";
+    for (const p of pipes) {
+      p.classList.toggle("is-read", Boolean(id) && has(p.dataset.read, id));
+      p.classList.toggle("is-write", Boolean(id) && has(p.dataset.write, id));
+    }
+    status.textContent = focused
+      ? `${focused.dataset.name} — Trigger: ${focused.dataset.trigger} · Scope: ${focused.dataset.scope}`
+      : idleText;
+  }
+
+  function toggleStation(s) {
+    const target = panels[s.dataset.target];
+    const closing = active === s && target?.open;
+    active = closing ? null : s;
+    for (const p of Object.values(panels)) p.open = !closing && p === target;
+    renderFloor();
+    if (!closing && target) { all(); target.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "nearest" }); }
+  }
+
+  for (const s of stations) {
+    s.addEventListener("mouseenter", () => { hovered = s; renderFloor(); });
+    s.addEventListener("mouseleave", () => { hovered = null; renderFloor(); });
+    s.addEventListener("focus", () => { hovered = s; renderFloor(); });
+    s.addEventListener("blur", () => { hovered = null; renderFloor(); });
+    s.addEventListener("click", () => toggleStation(s));
+    s.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleStation(s); } });
+  }
+  for (const [id, panel] of Object.entries(panels)) {
+    panel.addEventListener("toggle", () => {
+      if (panel.open) {
+        active = stations.find((s) => s.dataset.target === id) ?? active;
+        all();
+      } else if (active?.dataset.target === id) active = null;
+      renderFloor();
+    });
+  }
+  renderFloor();
+}
+
+

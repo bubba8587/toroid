@@ -2,7 +2,7 @@
 // Run: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { areaIcon, artLegend, blankChain, processArt, resourceIcon, themeIcon } from "./site/art.mjs";
+import { areaIcon, artLegend, blankChain, factoryFloor, processArt, resourceIcon, themeIcon } from "./site/art.mjs";
 import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
 
 const SITE = "https://bubba8587.github.io/toroid/";
@@ -83,7 +83,10 @@ function setupMd() {
   out.push("", `## ${inputs.title}`, "", inputs.text, "", "| Input | What to record | Example |", "|---|---|---|", ...inputs.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
   out.push("", `## ${repo.title}`, "", repo.text, "", ...repo.items.map((x) => `- **${x.name}.** ${linkedMd({ text: x.text, link: F.areas[0].link })}`));
   out.push("", `## ${playbook.title}`, "", playbook.text, "", ...playbook.items.map(([k, v]) => `- **${k}:** ${v}`));
-  out.push("", `## ${chains.title}`, "", linkedMd({ text: chains.text, link: L2.implementing.link }), "", ...chains.items.map((x) => `- **${x.name}.** ${x.text}`), "", `### ${chains.agents.title}`);
+  if (playbook.template) out.push("", playbook.template.text.replace(playbook.template.name, `[${playbook.template.name}](${playbook.template.file})`));
+  out.push("", `## ${chains.title}`, "", linkedMd({ text: chains.text, link: L2.implementing.link }), "", ...chains.items.map((x) => `- **${x.name}.** ${x.text}`));
+  if (chains.validator) out.push("", chains.validator.text.replace(chains.validator.name, `[${chains.validator.name}](${chains.validator.file})`));
+  out.push("", `### ${chains.agents.title}`);
   for (const c of AGENTS) out.push("", `<details><summary>${c.kind}: <b>${c.name}</b></summary>`, ...chainMd(c).slice(2), "", "```text", prompt(c), "```", "", "</details>");
   out.push("", `## ${examples.title}`, "", examples.text);
   for (const ex of examples.items) out.push("", `### ${ex.name}`, "", `*${ex.profile}*`, "", ...ex.fields.map(([k, v]) => `- **${k}:** ${v}`));
@@ -146,7 +149,8 @@ export function prompt(c) {
 }
 const promptBox = (code, h = "h4", title = "Prompt") => `<div class="prompt-head"><${h}>${title}</${h}><button type="button" class="copy" hidden>Copy</button></div><pre class="prompt-box"><code>${esc(code)}</code></pre>`;
 const agents = () => `<div class="agents"><h3>${S.chains.agents.title}</h3>
-${AGENTS.map((c) => `<details class="agent"><summary><span class="kind">${c.kind}</span><b>${esc(c.name)}</b></summary>${chain(c, 0, "./")}${promptBox(prompt(c))}</details>`).join("\n")}</div>`;
+${factoryFloor(AGENTS, idOf)}
+${AGENTS.map((c) => `<details class="agent" id="agent-${idOf(c.name)}"><summary><span class="kind">${c.kind}</span><b>${esc(c.name)}</b></summary>${chain(c, 0, "./")}${promptBox(prompt(c))}</details>`).join("\n")}</div>`;
 const standard = ({ text, link }, base = "") => {
   const linked = refs(domainRefs(esc(text), base), "", base);
   return link ? linked.replace(link.name, `<a href="${link.url}">${link.name}</a>`) : linked;
@@ -225,6 +229,7 @@ function setupPage() {
   const { inputs, repo, playbook, chains, examples, measure } = S;
   const r = (t) => refs(esc(t), "", "./");
   const dteLink = (t) => r(t).replace(F.areas[0].link.name, `<a href="${F.areas[0].link.url}">${F.areas[0].link.name}</a>`);
+  const repoNote = (item) => (item ? `<p class="guide">${r(item.text).replace(esc(item.name), `<a href="${REPO}/blob/develop/${item.file}">${esc(item.name)}</a>`)}</p>` : "");
   const sheet = (title, profile, fields) => `<article class="sheet"><h3>${esc(title)}</h3>${profile ? `<p class="profile">${esc(profile)}</p>` : ""}<dl>${fields.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${r(v)}</dd></div>`).join("")}</dl></article>`;
   return `${docHead(`${F.title}: ${S.title}`, S.text, `${SITE}setup.html`)}
 <body id="top">
@@ -234,8 +239,8 @@ ${bar(SETUP_SECTIONS, "./", " sub")}
 <main>
 <section id="inputs" class="guide-step"><h2>${esc(inputs.title)}</h2><p class="lead">${r(inputs.text)}</p><div class="set six">\n${inputs.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div></section>
 <section id="repo" class="guide-step"><h2>${esc(repo.title)}</h2><p class="lead">${r(repo.text)}</p><div class="set six">\n${repo.items.map((x) => `<article class="process"><h3>${esc(x.name)}</h3><p>${dteLink(x.text)}</p></article>`).join("\n")}</div></section>
-<section id="playbook" class="guide-step"><h2>${esc(playbook.title)}</h2><p class="lead">${r(playbook.text)}</p><div class="sheet checklist"><dl>${playbook.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${r(v)}</dd></div>`).join("")}</dl></div></section>
-<section id="chains" class="guide-step"><h2>${esc(chains.title)}</h2><p class="lead">${standard({ text: chains.text, link: L2.implementing.link }, "./")}</p><div class="set">\n${chains.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div>${agents()}</section>
+<section id="playbook" class="guide-step"><h2>${esc(playbook.title)}</h2><p class="lead">${r(playbook.text)}</p><div class="sheet checklist"><dl>${playbook.items.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${r(v)}</dd></div>`).join("")}</dl></div>${repoNote(playbook.template)}</section>
+<section id="chains" class="guide-step"><h2>${esc(chains.title)}</h2><p class="lead">${standard({ text: chains.text, link: L2.implementing.link }, "./")}</p><div class="set">\n${chains.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div>${repoNote(chains.validator)}${agents()}</section>
 <section id="examples" class="guide-step"><h2>${esc(examples.title)}</h2><p class="lead">${r(examples.text)}</p><div class="set two">\n${examples.items.map((ex) => sheet(ex.name, ex.profile, ex.fields)).join("\n")}</div></section>
 <section id="measure" class="guide-step"><h2>${esc(measure.title)}</h2><p class="lead">${r(measure.text)}</p><ul class="measure-list">${measure.items.map((x) => `<li>${r(x)}</li>`).join("")}</ul><div class="prompt-block">${promptBox(measure.prompt.code, "h3", esc(measure.prompt.title)).replace("</div><pre", `</div><p>${r(measure.prompt.text)}</p><pre`)}</div></section>
 </main>

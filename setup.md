@@ -35,16 +35,93 @@ Capture your shared operating rules in one place before turning on automated cha
 - **Computers, models & budgets:** Put shared hardware on one schedule. Fill owned computers and flat-rate plans before metered APIs, run unattended work overnight and match model tiers to process difficulty.
 - **Quality gates & fault response:** Put inline hold points on irreversible releases, live data, and compliance gates, and run slower Tests and Reviews off-line. Scale checking depth to failure impact (FMEA), tighten or pause chains on repeated failures (ISO 2859-1 switching rules), and state what halts and who gets notified on faults (Andon).
 
+Start from the 1-page [Playbook template](PLAYBOOK.example.md) and fill in your inputs.
+
 ## 4. Cover all four operations
 
 Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay portable across teams and hardware while your Playbook supplies the local bindings. Following ISA-95 Part 3, cover all four operations so maintenance and quality keep pace with feature work.
 
-- **Production.** Chains that change intent or code (such as the Fix and Intent agents). Scope each Revise to one side, cite the governing decision and send out-of-scope issues to the Queue instead of widening the run.
+- **Production.** Chains that change intent or code (such as the Feature, Fix and Intent agents). Scope each Revise to one side, cite the governing decision and send out-of-scope issues to the Queue instead of widening the run.
 - **Quality.** Off-line Tests, independent Review (a fresh agent and context from whoever made the change) and Audit chains running often enough to stay close behind Production. Prove tests and reusable components once, then reuse them.
 - **Maintenance.** Chains for Dependencies, Builds and releases, Tools/scripts and mistake-proofing: turning repeat prompt corrections into types, linters, permissions or hooks. Well suited to overnight runs.
 - **Inventory.** Chains for Queue Triage, Docs cleanup and run preparation: pulling the work item, its governing Decisions and Specs, and the relevant files together before a run starts, and trimming startup tools so context stays small. Prepare items on demand to keep a small ready buffer.
 
+Check your own chains against Layer 1’s bounds with [tools/check-chain.mjs](tools/check-chain.mjs) (every Decide after a Search, every Prove after an Observe and Search on those areas, and re-Observe after any edit before Prove).
+
 ### What do these agents look like?
+
+<details><summary>Production: <b>Feature agent</b></summary>
+
+**Trigger:** feature item in the Queue. **Scope:** Functional code and Tests for one cell; never alters ratified intent
+
+| Process | Areas | Config |
+|---|---|---|
+| Search | Queue, Decisions, Specs, UX/User Flow | Read the Queue item and every governing Decision, Spec and flow |
+| Observe | Functional code, Tests | Inspect the target cell, existing interfaces and current test results |
+| Add | Queue | If the Spec is missing, ambiguous or conflicts with a Decision, file it for a human Decide. Ends the chain |
+| Decide | Functional code, Tests | Plan the smallest implementation and test set that satisfies the Spec |
+| Add, Revise | Tests | Add acceptance and unit tests covering the new behavior |
+| Add, Revise | Functional code | Implement the feature within the target cell, citing the governing Spec |
+| Observe | Functional code, Tests | New and existing tests pass, and the build succeeds |
+| Review | Functional code, Tests, Specs, UX/User Flow | Confirm the implementation matches the Spec and flows without out-of-scope edits |
+| Revise | Queue | Mark the feature item ready for release or close it |
+
+```text
+Run this process chain in order.
+
+Feature agent
+Trigger: feature item in the Queue
+Scope: Functional code and Tests for one cell; never alters ratified intent
+
+1. Search (Queue, Decisions, Specs, UX/User Flow): Read the Queue item and every governing Decision, Spec and flow
+2. Observe (Functional code, Tests): Inspect the target cell, existing interfaces and current test results
+3. Add (Queue): If the Spec is missing, ambiguous or conflicts with a Decision, file it for a human Decide. Ends the chain
+4. Decide (Functional code, Tests): Plan the smallest implementation and test set that satisfies the Spec
+5. Add, Revise (Tests): Add acceptance and unit tests covering the new behavior
+6. Add, Revise (Functional code): Implement the feature within the target cell, citing the governing Spec
+7. Observe (Functional code, Tests): New and existing tests pass, and the build succeeds
+8. Review (Functional code, Tests, Specs, UX/User Flow): Confirm the implementation matches the Spec and flows without out-of-scope edits
+9. Revise (Queue): Mark the feature item ready for release or close it
+
+Learn processes produce findings and change nothing, including provenance.
+- Observe: Establishes what is true.
+  - Does not care about what should be true (Search).
+  - Human/agent provenance is irrelevant. Only the truth of the observation matters.
+- Search: Establishes what should be true.
+  - Does not care about what is true (Observe).
+  - Findings are ranked by provenance:
+    1. Human-ratified decisions, the ultimate arbiter of what should be true
+    2. Other human-ratified artifacts
+    3. Unratified human
+    4. Unratified agent intent
+    5. Other unratified agent artifacts
+    6. Unratified outside source
+  - Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
+- Prove: Establishes whether what is true matches what should be true, and why.
+  - Needs both an Observe and a Search.
+  - Anything changed since it was Observed must be Observed again first.
+
+Choose produces intent.
+- Decide: Establishes what should be true from now on.
+  - Comes after a Search.
+  - Must record its own provenance.
+  - A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.
+
+Balance processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
+- Add: Creates new artifacts.
+
+Refine processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
+- Revise: Alters an artifact’s content, form or location.
+
+Child forms
+- Review: a Prove by someone other than whoever did the work
+
+The hard rules
+- Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human or outside source; any can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+- Your Playbook must define your ratification rules. Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
+```
+
+</details>
 
 <details><summary>Production: <b>Fix agent, using Decision Tree Engineering (DTE)</b></summary>
 
@@ -275,6 +352,67 @@ The hard rules
 
 </details>
 
+<details><summary>Quality: <b>Audit agent</b></summary>
+
+**Trigger:** schedule (weekly or per milestone). **Scope:** Read-only inspection and findings; never modifies code or intent
+
+| Process | Areas | Config |
+|---|---|---|
+| Search | Playbook, Decisions, Specs | Read provenance rules, ratification locks, area owners and active budgets |
+| Observe | Docs, Functional code, Tests, Queue | Inspect run logs in Docs, recent commits, file provenance labels and Queue aging |
+| Prove | Docs, Functional code, Tests, Playbook, Decisions, Specs | Flag ratification violations, missing provenance labels, recurring rework bottlenecks and out-of-sync areas |
+| Decide | Audit, Queue | Rank findings by impact and pick one Playbook or process bottleneck to test next |
+| Add | Audit | Write the audit report with commit and run-log evidence |
+| Add | Queue | File provenance or security violations for a human Decide, plus one testable prediction for the top bottleneck |
+
+```text
+Run this process chain in order.
+
+Audit agent
+Trigger: schedule (weekly or per milestone)
+Scope: Read-only inspection and findings; never modifies code or intent
+
+1. Search (Playbook, Decisions, Specs): Read provenance rules, ratification locks, area owners and active budgets
+2. Observe (Docs, Functional code, Tests, Queue): Inspect run logs in Docs, recent commits, file provenance labels and Queue aging
+3. Prove (Docs, Functional code, Tests, Playbook, Decisions, Specs): Flag ratification violations, missing provenance labels, recurring rework bottlenecks and out-of-sync areas
+4. Decide (Audit, Queue): Rank findings by impact and pick one Playbook or process bottleneck to test next
+5. Add (Audit): Write the audit report with commit and run-log evidence
+6. Add (Queue): File provenance or security violations for a human Decide, plus one testable prediction for the top bottleneck
+
+Learn processes produce findings and change nothing, including provenance.
+- Observe: Establishes what is true.
+  - Does not care about what should be true (Search).
+  - Human/agent provenance is irrelevant. Only the truth of the observation matters.
+- Search: Establishes what should be true.
+  - Does not care about what is true (Observe).
+  - Findings are ranked by provenance:
+    1. Human-ratified decisions, the ultimate arbiter of what should be true
+    2. Other human-ratified artifacts
+    3. Unratified human
+    4. Unratified agent intent
+    5. Other unratified agent artifacts
+    6. Unratified outside source
+  - Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
+- Prove: Establishes whether what is true matches what should be true, and why.
+  - Needs both an Observe and a Search.
+  - Anything changed since it was Observed must be Observed again first.
+
+Choose produces intent.
+- Decide: Establishes what should be true from now on.
+  - Comes after a Search.
+  - Must record its own provenance.
+  - A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.
+
+Balance processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
+- Add: Creates new artifacts.
+
+The hard rules
+- Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human or outside source; any can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+- Your Playbook must define your ratification rules. Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
+```
+
+</details>
+
 <details><summary>Maintenance: <b>Dependencies agent</b></summary>
 
 **Trigger:** schedule
@@ -372,6 +510,82 @@ Child forms
 - Upgrade: a Replace with a newer version of the same artifact
 - Revert: a Replace with an earlier version of the same artifact
 - Fix: a Revise with the intent locked
+
+The hard rules
+- Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human or outside source; any can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+- Your Playbook must define your ratification rules. Ratification is a flag: your Playbook sets who can ratify, how, and what ratification entails. By default in Toroid and DTE, there is one universal human-ratified status and ratified artifacts are locked to agents.
+```
+
+</details>
+
+<details><summary>Maintenance: <b>Release agent</b></summary>
+
+**Trigger:** scheduled release window or Queue release item. **Scope:** Builds and releases; inline human hold point before publishing
+
+| Process | Areas | Config |
+|---|---|---|
+| Search | Playbook, Decisions, Specs, Queue | Read release checklist, hold-point rules, compliance gates and items slated for this version |
+| Observe | Builds and releases, Functional code, Tests, Dependencies | Inspect commits since the last tag, build artifacts, dependency audit and off-line test results |
+| Prove | Builds and releases, Tests, Specs, Playbook | Verify required tests, Reviews and compliance checks passed for every included change |
+| Add | Queue | If any check failed or an unratified Spec is shipping, block the release and file the gap. Ends the chain |
+| Add, Revise | Builds and releases | Prepare release notes, version bump and candidate build |
+| Observe | Builds and releases, Tests | Verify the candidate build installs and passes smoke checks |
+| Review | Builds and releases, Tests, Playbook | Confirm the candidate build and release notes match the checklist |
+| Ratify | Builds and releases | Inline human hold point: named owner approves the candidate before anything ships |
+| Add | Queue | If the hold point is rejected, log the reason and next steps. Ends the chain |
+| Revise | Builds and releases, Queue | Publish the ratified release and close the release item |
+
+```text
+Run this process chain in order.
+
+Release agent
+Trigger: scheduled release window or Queue release item
+Scope: Builds and releases; inline human hold point before publishing
+
+1. Search (Playbook, Decisions, Specs, Queue): Read release checklist, hold-point rules, compliance gates and items slated for this version
+2. Observe (Builds and releases, Functional code, Tests, Dependencies): Inspect commits since the last tag, build artifacts, dependency audit and off-line test results
+3. Prove (Builds and releases, Tests, Specs, Playbook): Verify required tests, Reviews and compliance checks passed for every included change
+4. Add (Queue): If any check failed or an unratified Spec is shipping, block the release and file the gap. Ends the chain
+5. Add, Revise (Builds and releases): Prepare release notes, version bump and candidate build
+6. Observe (Builds and releases, Tests): Verify the candidate build installs and passes smoke checks
+7. Review (Builds and releases, Tests, Playbook): Confirm the candidate build and release notes match the checklist
+8. Ratify (Builds and releases): Inline human hold point: named owner approves the candidate before anything ships
+9. Add (Queue): If the hold point is rejected, log the reason and next steps. Ends the chain
+10. Revise (Builds and releases, Queue): Publish the ratified release and close the release item
+
+Learn processes produce findings and change nothing, including provenance.
+- Observe: Establishes what is true.
+  - Does not care about what should be true (Search).
+  - Human/agent provenance is irrelevant. Only the truth of the observation matters.
+- Search: Establishes what should be true.
+  - Does not care about what is true (Observe).
+  - Findings are ranked by provenance:
+    1. Human-ratified decisions, the ultimate arbiter of what should be true
+    2. Other human-ratified artifacts
+    3. Unratified human
+    4. Unratified agent intent
+    5. Other unratified agent artifacts
+    6. Unratified outside source
+  - Within a rank, Decisions come first, then the Playbook, and Docs and Queue come last. Your Playbook breaks any other ties.
+- Prove: Establishes whether what is true matches what should be true, and why.
+  - Needs both an Observe and a Search.
+  - Anything changed since it was Observed must be Observed again first.
+
+Choose produces intent.
+- Decide: Establishes what should be true from now on.
+  - Comes after a Search.
+  - Must record its own provenance.
+  - A human Decide can also directly Revise the provenance of other artifacts, such as ratifying an agent’s spec.
+
+Balance processes add and remove artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
+- Add: Creates new artifacts.
+
+Refine processes alter artifacts. New content carries the provenance of whoever made it, and existing content keeps its own.
+- Revise: Alters an artifact’s content, form or location.
+
+Child forms
+- Review: a Prove by someone other than whoever did the work
+- Ratify: a human Decide that changes nothing but provenance
 
 The hard rules
 - Artifacts carry provenance labels, and every process must define how it handles provenance. An artifact is any item in an area. Each carries a provenance label (agent, human or outside source; any can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
