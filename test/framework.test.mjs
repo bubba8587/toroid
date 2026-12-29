@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { AGAIN, AGENTS, F, L2, NEEDS, domainOf, outputs, prompt } from "../build.mjs";
+import { AGAIN, AGENTS, F, L2, MORE, NEEDS, domainOf, outputs, prompt } from "../build.mjs";
 import { ROOMS, doings } from "../site/floor.mjs";
 
 const areas = F.areas.map((a) => a.name);
@@ -125,6 +125,11 @@ test("the factory floor has every area and agent once, with each agent over some
     const changed = doings(AGENTS.find((c) => c.name === name), domainOf).filter((s) => s.kind === "change").flatMap((s) => s.areas);
     for (const a of home) assert.ok(changed.includes(a), `${name}: ${a}`);
   }
+});
+test("every area has a longer look, and the Playbook's covers what its template does", () => {
+  assert.deepEqual(Object.keys(MORE.areas), areas);
+  const template = readFileSync(new URL("../PLAYBOOK.example.md", import.meta.url), "utf8");
+  assert.deepEqual(MORE.areas.Playbook.sections.map(([name]) => name), [...template.matchAll(/^## \d+\. (.+)$/gm)].map((m) => m[1]));
 });
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);

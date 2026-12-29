@@ -1,0 +1,80 @@
+{
+  "note": "Agent-made: the longer look at each area that opens from the main page. The samples are all from one made-up text editor.",
+  "sampleNote": "Sample from a made-up text editor",
+  "areas": {
+    "Decisions": {
+      "holds": ["The choice, in a line or two", "Why it was made", "What was rejected, and why", "Who decided, and whether a human ratified it"],
+      "elsewhere": "How the chosen thing works in detail goes in Specs. A question nobody has settled goes in the Queue.",
+      "sample": "Save files as plain text\n\nWhy: people can read and compare them\n     without the app\nRejected: a database, since it needs a server\nDecided by: a human, ratified"
+    },
+    "Specs": {
+      "holds": ["What each feature does, including the odd cases", "How the parts fit together", "File formats", "Rules every part has to follow"],
+      "elsewhere": "Why it works that way goes in Decisions. What people see and click goes in UX/User Flow.",
+      "sample": "Autosave\n\n- Saves 2 seconds after the last edit\n- Asks before overwriting a file that\n  changed on disk\n- Keeps the last 20 versions"
+    },
+    "UX/User Flow": {
+      "holds": ["The steps someone takes to get something done", "Screens, labels and help text", "What error messages say", "CLI commands and API surfaces, for users who type or code"],
+      "elsewhere": "Colors, type and spacing go in Pure Visuals. What happens underneath goes in Functional code.",
+      "sample": "First save\n\n1. Click Save\n2. Pick a folder (starts at the last one used)\n3. See “Saved to Documents”\n\nIf it fails: “Couldn’t save. This folder is\nread-only.”"
+    },
+    "Functional code": {
+      "holds": ["Logic and calculations", "Saving and loading", "Anything that runs in the product and isn’t about how it looks"],
+      "elsewhere": "What the code is supposed to do goes in Specs. Scripts that never ship go in Tools/scripts.",
+      "sample": "// Spec: Autosave\nfunction shouldSave(lastEdit, now) {\n  return now - lastEdit >= 2000;\n}"
+    },
+    "Tests": {
+      "holds": ["Checks that a feature does what its Spec says", "Benchmarks for speed or size", "Old sample files that still have to open"],
+      "elsewhere": "What should happen comes from Specs. A bug that a test finds goes in the Queue.",
+      "sample": "Autosave\n\n✓ saves 2 seconds after the last edit\n✓ asks before overwriting a changed file\n✓ opens a file made in version 1.0"
+    },
+    "Playbook": {
+      "intro": "The Playbook is the rulebook for the project itself: who decides what, what agents may touch, and when a human has to step in. It can be one page, or many files such as agent instructions, skills and permission settings.",
+      "elsewhere": "Rules about the product go in Specs. Rules about how people and agents work on it go here.",
+      "sections": [
+        ["Provenance and ratification", "Only Maya can ratify. Ratified files are locked to agents."],
+        ["Area owners and decision scope", "Agents may decide how to fix a bug. Changing a ratified Spec goes to its owner."],
+        ["File cells, monuments and least privilege", "One run at a time in the editor folder. No agent can reach the release keys."],
+        ["Computers, models and budgets", "Use the flat-rate plan first. Stop metered spend at $50 a month."],
+        ["Quality gates and fault response", "A human approves every release. After two failed runs in five, review every edit."],
+        ["Active chains", "The Fix agent runs on each new bug. The Docs agent runs every night."],
+        ["Run logs and improvement loop", "Log the time and cost of each run. Review weekly, and change one setting at a time."]
+      ],
+      "template": { "text": "See the full Playbook template", "file": "PLAYBOOK.example.md" }
+    },
+    "Audit": {
+      "holds": ["Checks that look across areas, not inside one", "Places where two areas disagree", "Changes with no provenance, or that broke a lock", "Security findings, and work nobody owns"],
+      "elsewhere": "Work that comes out of a finding goes in the Queue. Raw run logs stay in Docs.",
+      "sample": "Weekly audit, 14 March\n\nFinding: the Autosave Spec says 2 seconds,\n         the code waits 5\nEvidence: commit 4f2a91c\nFiled in the Queue for a human Decide"
+    },
+    "Dependencies": {
+      "holds": ["Packages, and which version is in use", "Outside facts the product relies on, such as tax rates", "Notes on what breaks if one changes"],
+      "elsewhere": "Who may approve an upgrade goes in the Playbook. Why a package was chosen goes in Decisions.",
+      "sample": "markdown-parser  4.2.1\n  Held back: 5.0 breaks tables\n\nspell-check words  2026 edition\n  Check for a new one each January"
+    },
+    "Pure Visuals": {
+      "holds": ["Color, type and spacing", "Icon style", "Animation style", "Anything a new theme would throw out"],
+      "elsewhere": "Which screens exist and what they say goes in UX/User Flow.",
+      "sample": "Accent     #f5590a\nBody text  16px, 1.5 line height\nSpacing    4, 8, 16, 32\nAnimation  150ms, ease out"
+    },
+    "Builds and releases": {
+      "holds": ["How the product gets built", "CI workflows", "What’s in each version"],
+      "elsewhere": "Running the product after it ships is outside Toroid. What comes back from live use goes in the Queue or Docs.",
+      "sample": "Version 2.3.0\n\nIncludes: autosave, 4 bug fixes\nBuilt by: CI, from commit 9c1e07b\nApproved by: Maya"
+    },
+    "Tools/scripts": {
+      "holds": ["Generators that make files for you", "One-off scripts", "Anything that helps build the product but never ships"],
+      "elsewhere": "Code that ships goes in Functional code. Build setup and CI go in Builds and releases.",
+      "sample": "make-icons.mjs\n  Draws every icon size from one file\n\nsample-notes.mjs\n  Fills a test folder with 500 notes"
+    },
+    "Docs": {
+      "holds": ["Research and background", "How-tos for people working on the project", "Run logs", "Anything worth keeping that fits nowhere else"],
+      "elsewhere": "Help that users read goes in UX/User Flow. What should be true goes in Decisions or Specs.",
+      "sample": "How to add a file format\n\nResearch: how 6 other editors autosave\n\nRun log: Fix agent, 14 March, 12 minutes"
+    },
+    "Queue": {
+      "holds": ["Features and bugs", "Questions waiting on a human Decide", "Testable predictions to check later"],
+      "elsewhere": "Once a question is settled, the answer goes in Decisions. Notes with nothing to act on go in Docs.",
+      "sample": "Bug: autosave misses edits made offline\nFeature: export to PDF\nNeeds a human: keep 20 old versions, or all?\nPrediction: splitting the parser file\n  halves its merge conflicts"
+    }
+  }
+}

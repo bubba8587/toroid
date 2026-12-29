@@ -142,7 +142,25 @@ if (floor) {
   for (const b of floor.querySelectorAll(".fl-steps [data-step]")) b.addEventListener("click", () => { stop(); step = step === b.dataset.step ? "" : b.dataset.step; show(); follow(); });
   // A link to an agent opens its chain, from the floor or from another page.
   const open = () => { const row = document.querySelector(`details${location.hash || "#none"}`); if (row) { row.open = true; all(); row.scrollIntoView({ block: "start" }); } };
-  for (const a of floor.querySelectorAll('.fl-head a[href^="#"]')) a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", a.hash); open(); });
+  for (const a of floor.querySelectorAll('.fl-head a[href^="#agent-"]')) a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", a.hash); open(); });
   addEventListener("hashchange", open); open();
 }
 for (const row of document.querySelectorAll("details.agent")) row.addEventListener("toggle", all);
+
+// Each area opens a longer look over the page. The address follows, so one can be linked to.
+const showArea = () => {
+  const next = location.hash.startsWith("#about-") ? document.getElementById(location.hash.slice(1)) : null;
+  for (const d of document.querySelectorAll("dialog[open]")) if (d !== next) d.close();
+  if (next && !next.open) next.showModal();
+};
+for (const d of document.querySelectorAll("dialog.about-area")) {
+  d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
+  d.addEventListener("close", () => { if (location.hash === `#${d.id}`) history.replaceState(null, "", location.pathname + location.search); });
+  // A link to another area opens that one's longer look instead of leaving this one open over it.
+  for (const a of d.querySelectorAll('a[href^="#"]')) a.addEventListener("click", (e) => {
+    const other = document.getElementById(`about-${a.hash.slice(1)}`);
+    if (other) { e.preventDefault(); history.replaceState(null, "", `#${other.id}`); showArea(); } else d.close();
+  });
+}
+for (const a of document.querySelectorAll('a[href^="#about-"]')) a.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", a.hash); showArea(); });
+addEventListener("hashchange", showArea); showArea();

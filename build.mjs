@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { areaIcon, artLegend, blankChain, processArt, resourceIcon, themeIcon } from "./site/art.mjs";
-import { factoryFloor } from "./site/floor.mjs";
+import { doings, factoryFloor } from "./site/floor.mjs";
 import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
 
 const SITE = "https://bubba8587.github.io/toroid/";
@@ -12,6 +12,7 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 export const F = JSON.parse(read("framework.json"));
 /** The factory section, a draft until it’s ratified. */
 export const L2 = JSON.parse(read("layer-2.json"));
+export const MORE = JSON.parse(read("areas.json"));
 /** The setup guide, a draft until it’s ratified. */
 export const S = JSON.parse(read("setup.json"));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -196,6 +197,16 @@ const docHead = (title, desc, canonical) => `<!doctype html>
 <style>
 ${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComponent(coilTile())}`)}</style>
 </head>`;
+/** The longer look at an area, which opens over the page. */
+function about1(a) {
+  const { holds, elsewhere, sample, intro, sections, template } = MORE.areas[a.name], r = (t) => refs(esc(t), a.name);
+  const by = (kind) => AGENTS.filter((c) => doings(c, domainOf).some((s) => s.kind === kind && s.areas.includes(a.name))).map((c) => esc(c.name.replace(/, using .*$/, "").replace(/ agent$/, "")));
+  const changed = by("change"), read = by("read");
+  const body = sections
+    ? `<h4>What a Playbook covers</h4><p class="sample-note">With a sample rule for each. ${MORE.sampleNote}.</p><dl>${sections.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p><a href="${REPO}/blob/develop/${template.file}">${template.text}</a></p>`
+    : `<div class="halves"><div><h4>What goes in it</h4><ul>${holds.map((h) => `<li>${r(h)}</li>`).join("")}</ul></div><div><pre>${esc(sample)}</pre><p class="sample-note">${MORE.sampleNote}</p></div></div>`;
+  return `<dialog class="about-area" id="about-${idOf(a.name)}" closedby="any" aria-labelledby="about-${idOf(a.name)}-h"><form method="dialog"><button aria-label="Close">&times;</button></form><h3 id="about-${idOf(a.name)}-h">${areaIcon(a.name)}${esc(a.name)}</h3><p>${intro ? r(intro) : esc(a.owns)}</p>${body}<h4>What goes somewhere else</h4><p>${r(elsewhere)}</p><h4>In the example factory</h4><p>${changed.length || read.length ? `Changed by: ${changed.join(", ") || "no agent"}. Read by: ${read.join(", ") || "no agent"}. <a href="#floor">See the diagram</a>` : "None of the example agents works on it. One of yours could."}</p></dialog>`;
+}
 function page() {
   return `${docHead(`${F.title}: ${F.tagline}`, F.about, SITE)}
 <body id="top">
@@ -204,8 +215,9 @@ ${bar()}
 <header class="top"><h1>${wordmark({ tail: 60000 })}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
 <main>
 <section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${refs(html(F.intro))}</p></header>
-${F.areas.map((a, i) => `<article class="area${a.link ? " first" : ""}" id="${idOf(a.name)}">${areaIcon(a.name)}<h3><span${i < 9 ? ' data-pad="0"' : ""}>${i + 1}</span>${esc(a.name)}</h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p>${a.link ? `<p class="link">${linked(a.link, (t) => `<a href="${a.link.url}">${t}</a>`)}</p>` : ""}</article>`).join("\n")}
-</div></section>
+${F.areas.map((a, i) => `<article class="area${a.link ? " first" : ""}" id="${idOf(a.name)}">${areaIcon(a.name)}<h3><span${i < 9 ? ' data-pad="0"' : ""}>${i + 1}</span><a class="more" href="#about-${idOf(a.name)}">${esc(a.name)}</a></h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p>${a.link ? `<p class="link">${linked(a.link, (t) => `<a href="${a.link.url}">${t}</a>`)}</p>` : ""}</article>`).join("\n")}
+</div>
+${F.areas.map(about1).join("\n")}</section>
 <section id="operations" class="ops"><h2>${F.operations.title}</h2><p class="lead">${refs(esc(F.operations.text))}</p></section>
 <section id="processes"><h2>${F.processes.title}</h2><p class="lead">${domainRefs(esc(F.processes.text))}</p>${artLegend()}
 <div class="domains">
