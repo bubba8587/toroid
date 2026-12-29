@@ -38,7 +38,7 @@
       {
         "name": "Defects turn up at the end",
         "problem": "Early looms kept weaving after a thread broke, ruining whole bolts of cloth unless one worker watched every machine.",
-        "solution": "Sakichi Toyoda’s 1924 automatic loom stopped itself on a break (Jidoka), letting one operator supervise dozens of machines.",
+        "solution": "Sakichi Toyoda’s 1924 automatic loom stopped itself on a break (Jidoka), letting one operator run several at once.",
         "toroid": "An agent that misread the job writes a test that agrees with it, so “all tests pass” proves little. Toroid keeps what is apart from what should be, and has someone else compare the two. Caught before release, the mistake costs a patch."
       },
       {
@@ -57,7 +57,7 @@
         "name": "Nobody knows how a bad unit got made",
         "problem": "When a plane part or drug batch failed in the field without lot records, plants had to recall everything because nobody knew which spec revision or sign-off produced it.",
         "solution": "Lot traceability and signed batch records tied every finished unit to its spec, material and approval.",
-        "toroid": "When agents edit a codebase overnight, git blame only shows who merged the commit, not which spec governed it or whether a human ratified it. Provenance labels and ratified Decisions trace every artifact back to who authorized it."
+        "toroid": "When agents edit a codebase overnight, git blame shows who last touched a line, not which spec governed it or whether a human ratified it. Provenance labels and ratified Decisions trace every artifact back to who authorized it."
       },
       {
         "name": "Every line is hard-wired to one plant",
@@ -69,11 +69,11 @@
   },
   "differences": {
     "title": "A different kind of factory",
-    "text": "Most skeptics hear “factory” and picture a line stamping out identical parts. Software is closer to an aerospace job shop or a batch plant, with four advantages no physical plant ever had.",
+    "text": "Most skeptics hear “factory” and picture a line stamping out identical parts. Software is closer to an aerospace job shop, with a few advantages no physical plant has.",
     "items": [
       {
         "name": "Every job is custom",
-        "text": "Nobody builds the same feature twice. Neither do precision machine shops or batch plants, which is why ISA-88 and ISA-95 govern repeatable processes for unique jobs, not identical parts."
+        "text": "Nobody builds the same feature twice. Neither do precision machine shops, and yet they still find value in defined steps, specs, inspection and records."
       },
       {
         "name": "You don’t scrap steel",
@@ -81,7 +81,7 @@
       },
       {
         "name": "No shifts to fill",
-        "text": "Physical plants staff fixed shifts, so an empty station wastes payroll. Agents only run when the Queue has work, so you don’t need to keep them busy; save your limits for human attention and file locks."
+        "text": "Physical plants staff fixed shifts, so an empty station wastes payroll. Agents only run when something triggers them, so you don’t need to keep them busy; save your limits for human attention and file locks."
       },
       {
         "name": "One fix upgrades the whole floor",
@@ -143,7 +143,7 @@
       },
       {
         "name": "Cover all four operations from ISA-95 Part 3",
-        "text": "Building chains across all 13 Toroid areas covers all four ISA-95 Part 3 operations (production, quality, maintenance and inventory), giving you a balanced factory instead of one that only ships features."
+        "text": "It’s easy to build chains that ship features and stop there. Production is only one of the four. Quality, maintenance and inventory need chains too, or they fall behind."
       },
       {
         "name": "Make the work observable",
