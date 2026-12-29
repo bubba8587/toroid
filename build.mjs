@@ -213,7 +213,9 @@ ${F.processes.domains.map((d) => `<div class="domain" id="${idOf(d.name)}">${coi
 <div class="forms">${F.childForms.forms.map((f) => `<article class="form" id="${idOf(f.name)}">${processArt(f.name)}<h3>${f.name}</h3><p>${refs(esc(f.text), f.name)}</p></article>`).join("\n")}</div></section>
 <section id="rule" class="hard band"><h2>${F.rules.title}</h2>${F.rules.rules.map((r) => `<div class="hard-rule"><p class="rule">${markRule(r.rule)}</p><p class="lead">${esc(r.text)}</p></div>`).join("\n")}${ring("slab")}</section>
 <section id="chains" class="chains"><header><h2>${F.chains.title}</h2><p class="lead">${esc(F.chains.text)}</p></header>
-${F.chains.chains.map((c) => chain(c)).join("\n")}
+<div class="chain-list">
+${F.chains.chains.map((c) => `<details class="agent" id="chain-${idOf(c.name)}"><summary><h3>${esc(c.name)}</h3></summary>${chain(c, 0)}</details>`).join("\n")}
+</div>
 <figure id="own" class="closing">${blankChain()}<figcaption>For your own creations</figcaption></figure>
 </section>
 ${layer2()}
