@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { AGAIN, AGENTS, F, L2, NEEDS, domainOf, outputs, prompt } from "../build.mjs";
+import { floorFlows } from "../site/art.mjs";
 
 const areas = F.areas.map((a) => a.name);
 const chains = [...F.chains.chains, ...(L2.chains?.chains ?? [])];
@@ -115,6 +116,11 @@ test("each agent in the setup guide is one of its four operations, and its promp
     for (const rank of search.bounds.find((b) => b.ranks).ranks) assert.ok(prompt(c).includes(rank), `${c.name}: ${rank}`);
     for (const r of F.rules.rules) assert.ok(prompt(c).includes(r.text), `${c.name}: ${r.rule}`);
   }
+});
+test("the factory floor draws exactly what each agent's chain reads and changes", () => {
+  const flows = floorFlows(AGENTS, domainOf);
+  assert.deepEqual(Object.keys(flows).sort(), AGENTS.map((c) => c.name).sort());
+  for (const [name, { drawn, done }] of Object.entries(flows)) assert.deepEqual(drawn, done, name);
 });
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);

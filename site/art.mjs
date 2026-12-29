@@ -96,19 +96,24 @@ const FLOOR_NODES = [
   // External inputs & output
   { id: "in-ops", kind: "io", x: 10, y: 66, w: 136, h: 52, title: "Requests & bugs", sub: "from live ops" },
   { id: "in-intent", kind: "io", x: 10, y: 224, w: 136, h: 52, title: "Intent", sub: "Decisions & Specs", who: ["human"] },
-  { id: "in-deps", kind: "io", x: 10, y: 326, w: 136, h: 52, title: "Upstream deps", sub: "packages & tools" },
+  { id: "in-deps", kind: "io", x: 10, y: 334, w: 136, h: 52, title: "Upstream deps", sub: "packages & tools" },
   { id: "out-ship", kind: "io out", x: 922, y: 90, w: 128, h: 56, title: "Shipped product", sub: "ratified release" },
   // Internal shared stores
   { id: "queue", kind: "store", x: 196, y: 66, w: 132, h: 52, title: "Queue", sub: "work, bugs, inbox" },
   { id: "intent", kind: "store", x: 382, y: 224, w: 142, h: 52, title: "Decisions & Specs", sub: "Playbook, UX" },
-  { id: "code", kind: "store solid", x: 580, y: 90, w: 142, h: 56, title: "Code & Tests", sub: "product" },
-  { id: "logs", kind: "store", x: 766, y: 256, w: 114, h: 52, title: "Docs & Logs", sub: "docs, run logs" },
+  { id: "code", kind: "store solid", x: 580, y: 90, w: 142, h: 56, title: "Code & Tests", sub: "and Dependencies" },
+  { id: "logs", kind: "store", x: 766, y: 256, w: 114, h: 52, title: "Docs & Audit", sub: "logs, reports" },
 ];
+// Where each area sits on the floor. Builds and releases is the Release station itself, so only what leaves it is drawn.
+const FLOOR_AREAS = {
+  Queue: "queue", Decisions: "intent", Specs: "intent", Playbook: "intent", "UX/User Flow": "intent",
+  "Functional code": "code", Tests: "code", Dependencies: "code", Docs: "logs", Audit: "logs", "Builds and releases": "out-ship",
+};
 
 const FLOOR_STATIONS = [
   { key: "Triage agent", id: "triage", x: 196, y: 146, w: 132, h: 46, title: "Triage", sub: "INVENTORY", who: ["agent"] },
   { key: "Intent agent, using DTE", id: "intent-ag", x: 196, y: 227, w: 132, h: 46, title: "Intent", sub: "PRODUCTION", who: ["agent"] },
-  { key: "Dependencies agent", id: "deps", x: 196, y: 329, w: 132, h: 46, title: "Dependencies", sub: "MAINTENANCE", who: ["agent"] },
+  { key: "Dependencies agent", id: "deps", x: 196, y: 337, w: 132, h: 46, title: "Dependencies", sub: "MAINTENANCE", who: ["agent"] },
   { key: "Feature agent", id: "feature", x: 382, y: 66, w: 142, h: 46, title: "Feature", sub: "PRODUCTION", who: ["agent"] },
   { key: "Fix agent, using Decision Tree Engineering (DTE)", id: "fix", x: 382, y: 128, w: 142, h: 46, title: "Fix", sub: "PRODUCTION", who: ["agent"] },
   { key: "Tests agent", id: "tests", x: 580, y: 184, w: 142, h: 46, title: "Tests", sub: "QUALITY", who: ["agent"] },
@@ -117,52 +122,87 @@ const FLOOR_STATIONS = [
   { key: "Release agent", id: "release", x: 766, y: 90, w: 114, h: 56, title: "Release", sub: "HOLD · RATIFY", who: ["agent", "human"], hold: true },
 ];
 
-// Directed pipes: `read` = stations that read/trigger on it, `write` = stations that write/emit it.
+// Pipes, as [from, to, path, class]. Every one but the outer loop and the first input has a station at one end.
+// "more" pipes only show while their station is traced, so the idle floor stays readable.
+// A test holds these to the chains: a station has a pipe for each store its chain reads or changes, and no others.
 const FLOOR_PIPES = [
-  // External inputs -> factory
-  { d: "M146 92H196", cls: "ext", read: [], write: [] },
-  { d: "M146 250H196", cls: "ext", read: ["intent-ag"], write: [] },
-  { d: "M146 352H196", cls: "ext", read: ["deps"], write: [] },
-  // Live ops outer return loop (output -> input)
-  { d: "M986 90V18H78V66", cls: "ext loop-back", read: [], write: [] },
-  // Queue <-> Triage
-  { d: "M252 118V146", read: ["triage"], write: [] },
-  { d: "M272 146V118", read: [], write: ["triage"] },
-  // Queue -> Production (Feature, Fix)
-  { d: "M328 89H382", read: ["feature"], write: [] },
-  { d: "M328 104H354V151H382", read: ["fix"], write: [] },
-  // Intent store -> Feature, Fix, Triage, Tests, Docs, Release
-  { d: "M453 224V174", read: ["fix", "feature"], write: [] },
-  { d: "M382 238H346V176H328", read: ["triage"], write: [] },
-  { d: "M524 238H552V214H580", read: ["tests"], write: [] },
-  { d: "M524 260H552V286H580", read: ["docs"], write: [] },
-  // Intent agent <-> Decisions & Specs, and back to Queue
-  { d: "M328 250H382", read: [], write: ["intent-ag"] },
-  { d: "M196 238H184V104H196", read: ["intent-ag"], write: ["intent-ag"] },
-  // Fix -> Queue / DTE inbox escalation
-  { d: "M382 162H362V238H328", read: [], write: ["fix"] },
-  // Production -> Code & Tests
-  { d: "M524 89H548V108H580", read: [], write: ["feature"] },
-  { d: "M524 151H548V122H580", read: [], write: ["fix"] },
-  // Dependencies -> Code & Tests (and escalations to Queue)
-  { d: "M328 352H556V134H580", read: ["deps"], write: ["deps"] },
-  // Code & Tests -> Release -> Shipped product
-  { d: "M722 118H766", read: ["release"], write: [] },
-  { d: "M880 118H922", cls: "ext ship", read: [], write: ["release"] },
-  // Code & Tests -> Off-line Quality (Tests) -> bugs back to Queue
-  { d: "M642 146V184", read: ["tests"], write: [] },
-  { d: "M662 184V146", read: [], write: ["tests"] },
-  { d: "M580 202H340V112H328", read: [], write: ["tests"] },
-  // Code & Tests -> Docs -> Docs & Logs
-  { d: "M580 138H566V274H580", read: ["docs"], write: [] },
-  { d: "M722 282H766", read: [], write: ["docs"] },
-  // Docs & Logs -> Audit -> improvement feedback loop back to Queue & Intent
-  { d: "M823 308V367H722", read: ["audit"], write: [] },
-  { d: "M722 356H744V294H766", read: [], write: ["audit"] },
-  { d: "M580 367H564V406H184V108H196", read: [], write: ["audit"] },
-  // Release / Feature / Deps -> Queue status & blocks (shared top-left return tap)
-  { d: "M823 90V52H262V66", read: ["release"], write: ["release", "feature"] },
+  ["in-ops", "queue", "M146 92H196", "ext"],
+  ["out-ship", "in-ops", "M986 90V18H78V66", "ext loop-back"],
+
+  ["queue", "triage", "M252 118V146"],
+  ["triage", "queue", "M272 146V118"],
+  ["intent", "triage", "M382 232H346V176H328"],
+
+  ["in-intent", "intent-ag", "M146 250H196", "ext"],
+  ["queue", "intent-ag", "M196 110H187V236H196"],
+  ["intent-ag", "queue", "M196 263H178V100H196", "more"],
+  ["intent", "intent-ag", "M382 243H328"],
+  ["intent-ag", "intent", "M328 259H382"],
+
+  ["in-deps", "deps", "M146 360H196", "ext"],
+  ["queue", "deps", "M196 110H187V346H196", "more"],
+  ["deps", "queue", "M196 373H178V100H196", "more"],
+  ["intent", "deps", "M430 276V346H328", "more"],
+  ["deps", "code", "M328 358H558V130H580"],
+  ["code", "deps", "M580 139H567V370H328", "more"],
+
+  ["queue", "feature", "M328 82H382"],
+  ["feature", "queue", "M424 66V46H236V66", "more"],
+  ["intent", "feature", "M524 233H537V101H524"],
+  ["code", "feature", "M620 90V54H453V66", "more"],
+  ["feature", "code", "M524 88H550V104H580"],
+
+  ["queue", "fix", "M328 92H366V143H382"],
+  ["fix", "queue", "M382 160H352V102H328"],
+  ["intent", "fix", "M453 224V174"],
+  ["code", "fix", "M580 102H540V140H524", "more"],
+  ["fix", "code", "M524 160H549V117H580"],
+
+  ["queue", "tests", "M328 101H350V193H580", "more"],
+  ["tests", "queue", "M580 205H338V112H328"],
+  ["intent", "tests", "M524 246H549V218H580"],
+  ["code", "tests", "M642 146V184"],
+  ["tests", "code", "M662 184V146"],
+
+  ["queue", "docs", "M196 110H187V320H620V305", "more"],
+  ["docs", "queue", "M644 305V329H178V100H196", "more"],
+  ["intent", "docs", "M524 257H549V284H580"],
+  ["docs", "intent", "M580 296H537V269H524", "more"],
+  ["code", "docs", "M580 139H567V271H580"],
+  ["docs", "logs", "M722 273H766"],
+  ["logs", "docs", "M766 286H722", "more"],
+
+  ["queue", "audit", "M196 110H187V396H552V367H580", "more"],
+  ["audit", "queue", "M580 379H565V414H178V100H196"],
+  ["intent", "audit", "M480 276V355H580", "more"],
+  ["code", "audit", "M722 132H734V352H722", "more"],
+  ["logs", "audit", "M823 308V377H722"],
+  ["audit", "logs", "M722 364H746V298H766"],
+
+  ["queue", "release", "M236 66V44H840V90", "more"],
+  ["release", "queue", "M823 90V53H262V66"],
+  ["intent", "release", "M524 245H744V134H766", "more"],
+  ["code", "release", "M722 118H766"],
+  ["release", "out-ship", "M880 118H922", "ext ship"],
 ];
+
+/** What the floor draws for each station against what its chain does, for the test: { "Fix agent": { drawn, done } }, each a sorted list of "from > to". */
+export function floorFlows(agents, domainOf) {
+  const inside = new Set(["out-ship", ...Object.values(FLOOR_AREAS)]);
+  return Object.fromEntries(FLOOR_STATIONS.map((s) => {
+    const c = agents.find((a) => a.name === s.key), done = new Set();
+    if (/Queue|DTE inbox/.test(c.facts.find(([k]) => k === "Trigger")[1])) done.add(`queue > ${s.id}`);
+    for (const [names, areas] of c.steps) for (const area of areas.split(", ")) {
+      const store = FLOOR_AREAS[area.replace(/ \(.*\)$/, "")] ?? `(${area} has no place on the floor)`;
+      for (const name of names.split(", ")) {
+        if (["Observe", "Search"].includes(name) && store !== "out-ship") done.add(`${store} > ${s.id}`);
+        if (["Balance", "Refine"].includes(domainOf[name])) done.add(`${s.id} > ${store}`);
+      }
+    }
+    const drawn = FLOOR_PIPES.filter(([a, b]) => (a === s.id && inside.has(b)) || (b === s.id && inside.has(a))).map(([a, b]) => `${a} > ${b}`);
+    return [c.name, { drawn: drawn.sort(), done: [...done].sort() }];
+  }));
+}
 
 export function factoryFloor(agents, idOf) {
   const byName = new Map(agents.map((a) => [a.name, a]));
@@ -170,16 +210,14 @@ export function factoryFloor(agents, idOf) {
   const whoIcons = (who, x, y, w, pad = 9) => (who ? who.map((k, i) => glyph(k, x + w - pad - (who.length - i) * 16 + 2, y)).join("") : "");
   const nodes = FLOOR_NODES.map((n) => `<g class="fl-node ${n.kind}" data-node="${n.id}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="3"/>${whoIcons(n.who, n.x, n.y + 10, n.w)}<text class="fl-title" x="${n.x + 10}" y="${n.y + (n.h > 52 ? 25 : 22)}">${esc(n.title)}</text><text class="fl-sub" x="${n.x + 10}" y="${n.y + (n.h > 52 ? 42 : 39)}">${esc(n.sub)}</text></g>`).join("\n");
   const stations = FLOOR_STATIONS.map((s) => {
-    const c = byName.get(s.key);
-    const target = c ? `agent-${idOf(c.name)}` : "";
-    const trigger = c?.facts.find(([k]) => k === "Trigger")?.[1] ?? "";
-    const scope = c?.facts.find(([k]) => k === "Scope")?.[1] ?? "";
     const holdBar = s.hold ? `<line class="fl-hold" x1="${s.x + s.w - 6}" y1="${s.y + 5}" x2="${s.x + s.w - 6}" y2="${s.y + s.h - 5}"/>` : "";
     const icons = whoIcons(s.who, s.x, s.y + (s.h > 50 ? 11 : 9), s.w, s.hold ? 12 : 9);
-    return `<g class="fl-station" role="button" tabindex="0" aria-pressed="false" data-station="${s.id}" data-target="${target}" data-name="${esc(c ? c.name.replace(/, using .*$/, "") : s.title)}" data-trigger="${esc(trigger)}" data-scope="${esc(scope)}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="3"/>${holdBar}${icons}<text class="fl-title" x="${s.x + 10}" y="${s.y + (s.h > 50 ? 25 : 21)}">${esc(s.title)}</text><text class="fl-sub" x="${s.x + 10}" y="${s.y + (s.h > 50 ? 42 : 37)}">${esc(s.sub)}</text></g>`;
+    return `<g class="fl-station" role="button" tabindex="0" aria-pressed="false" data-station="${s.id}" data-target="agent-${idOf(byName.get(s.key).name)}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="3"/>${holdBar}${icons}<text class="fl-title" x="${s.x + 10}" y="${s.y + (s.h > 50 ? 25 : 21)}">${esc(s.title)}</text><text class="fl-sub" x="${s.x + 10}" y="${s.y + (s.h > 50 ? 42 : 37)}">${esc(s.sub)}</text></g>`;
   }).join("\n");
-  const pipes = FLOOR_PIPES.map((p) => `<path class="fl-pipe${p.cls ? ` ${p.cls}` : ""}" d="${p.d}" data-read="${p.read.join(",")}" data-write="${p.write.join(",")}" marker-end="url(#fl-arr)"/>`).join("\n");
+  const pipes = FLOOR_PIPES.map(([from, to, d, cls]) => `<path class="fl-pipe${cls ? ` ${cls}` : ""}" d="${d}" data-from="${from}" data-to="${to}" marker-end="url(#fl-arr)"/>`).join("\n");
+  // Every status line is laid out at once in the same spot, so the box is always tall enough and the floor never moves under the pointer.
+  const facts = (c) => c.facts.filter(([k]) => k === "Trigger" || k === "Scope").map(([k, v]) => `${k}: ${v}`).join(" · ");
+  const status = `<p class="loop-status"><span class="on">Pick a station to trace what it reads and changes, and to open its chain.</span>${FLOOR_STATIONS.map((s) => { const c = byName.get(s.key); return `<span data-for="${s.id}"><b>${esc(c.name.replace(/, using .*$/, ""))}</b> ${esc(facts(c))}</span>`; }).join("")}</p>`;
   const keyIcon = (k) => `<svg class="fl-key-ic" viewBox="0 0 14 14" aria-hidden="true">${GLYPH[k]}</svg>`;
-  return `<div class="loop" role="region" aria-label="Mock software factory floor"><div class="loop-head"><p class="loop-status">Click any station to trace its inputs and outputs and open its chain.</p><div class="loop-key" aria-hidden="true"><span class="r"><i></i>Inputs</span><span class="w"><i></i>Outputs</span><span>${keyIcon("agent")}Agent</span><span>${keyIcon("human")}Human</span></div></div><div class="loop-scroll"><svg class="floor" viewBox="0 0 1060 426" role="img" aria-label="Mock software factory showing external inputs on the left, internal agent stations and feedback loops, and shipped releases on the right"><defs><marker id="fl-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1 1.5L7 4L1 6.5z" fill="context-stroke"/></marker></defs><rect class="fl-wall" x="172" y="36" width="724" height="380" rx="4"/><text class="fl-label" x="176" y="30">SOFTWARE FACTORY</text><text class="fl-label fl-mid" x="530" y="13">LIVE OPS FEEDBACK</text><text class="fl-label" x="10" y="54">INPUTS</text><text class="fl-label" x="922" y="78">OUTPUT</text><text class="fl-label" x="204" y="401">AUDIT &amp; IMPROVEMENT LOOP</text><g class="fl-pipes">\n${pipes}\n</g><g class="fl-nodes">\n${nodes}\n</g><g class="fl-stations">\n${stations}\n</g></svg></div></div>`;
+  return `<div class="loop" role="region" aria-label="Mock software factory floor"><div class="loop-head">${status}<div class="loop-key" aria-hidden="true"><span class="r"><i></i>Reads</span><span class="w"><i></i>Changes</span><span>${keyIcon("agent")}Agent</span><span>${keyIcon("human")}Human</span></div></div><div class="loop-scroll"><svg class="floor" viewBox="0 0 1060 434" role="group" aria-label="Mock software factory showing external inputs on the left, internal agent stations and feedback loops, and shipped releases on the right"><defs><marker id="fl-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1 1.5L7 4L1 6.5z" fill="context-stroke"/></marker></defs><rect class="fl-wall" x="170" y="36" width="726" height="388" rx="4"/><text class="fl-label" x="176" y="30">SOFTWARE FACTORY</text><text class="fl-label fl-mid" x="530" y="13">LIVE OPS FEEDBACK</text><text class="fl-label" x="10" y="54">INPUTS</text><text class="fl-label" x="922" y="78">OUTPUT</text><text class="fl-label" x="204" y="409">AUDIT &amp; IMPROVEMENT LOOP</text><g class="fl-pipes">\n${pipes}\n</g><g class="fl-nodes">\n${nodes}\n</g><g class="fl-stations">\n${stations}\n</g></svg></div></div>`;
 }
-

@@ -60,7 +60,7 @@
 
 ## 6. Active chains
 
-Validate custom chains with `node tools/check-chain.mjs`.
+Validate custom chains from a copy of the [Toroid repo](https://github.com/bubba8587/toroid) with `node tools/check-chain.mjs path/to/your-chains.json`. With no file named, it only checks Toroid’s own examples.
 
 - **Production:** `Feature agent`, `Fix agent`, `Intent agent`
 - **Quality:** `Tests agent`, `Audit agent`

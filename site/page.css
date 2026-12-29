@@ -78,19 +78,20 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 
 /* mock factory floor: external inputs, internal stations and feedback loops, shipped output */
 .loop { display: grid; gap: .9rem; margin: 1.2rem 0 2rem; padding: 1.1rem 1.25rem 1.25rem; background: var(--paper); border: 2px solid var(--ink); }
-.loop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1.4rem; }
-.loop-status { max-width: none; color: var(--soft); }
-.loop-key { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; color: var(--soft); flex: none; }
+.loop-head { display: grid; gap: .7rem; }
+.loop-status { max-width: none; display: grid; color: var(--soft); } .loop-status > span { grid-area: 1 / 1; visibility: hidden; } .loop-status > .on { visibility: visible; } .loop-status b { font-weight: 650; color: var(--ink); margin-right: .5em; }
+.loop-key { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; color: var(--soft); }
 .loop-key span { display: inline-flex; align-items: center; gap: .4rem; }
 .loop-key i { display: inline-block; width: 18px; height: 2.5px; background: var(--ink); }
 .loop-key .w i { background: var(--amber); }
 .fl-key-ic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .loop-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.floor { display: block; width: 100%; min-width: 720px; height: auto; }
+.floor { display: block; width: 100%; min-width: 940px; height: auto; }
 .fl-wall { fill: none; stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .fl-label { font: 550 10.5px/1 Atkinson Mono, ui-monospace, monospace; fill: var(--soft); letter-spacing: .04em; }
 .fl-mid { text-anchor: middle; }
 .fl-pipe { fill: none; stroke: var(--faint); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .14s, stroke-width .14s, opacity .14s; }
+.fl-pipe.more { opacity: 0; }
 .fl-pipe.ext { stroke: var(--soft); }
 .fl-pipe.loop-back { stroke-dasharray: 5 4; }
 .fl-pipe.ship { stroke: var(--amber); stroke-width: 2; }
@@ -109,10 +110,10 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .fl-station.active .fl-title, .fl-station.active .fl-sub { fill: #121212; }
 .fl-station.active .fl-glyph { stroke: #121212; }
 .fl-station.active .fl-hold { stroke: #121212; }
-.loop.tracing .fl-pipe { opacity: .16; }
-.loop.tracing .fl-pipe.is-read { opacity: 1; stroke: var(--ink); stroke-width: 2.4; }
-.loop.tracing .fl-pipe.is-write { opacity: 1; stroke: var(--amber); stroke-width: 2.6; }
-.loop.tracing .fl-station:not(.active):not(.hover) { opacity: .45; }
+.loop.tracing .fl-pipe:not(.more) { opacity: .16; }
+.loop.tracing .fl-pipe.fl-pipe.is-read { opacity: 1; stroke: var(--ink); stroke-width: 2.4; }
+.loop.tracing .fl-pipe.fl-pipe.is-write { opacity: 1; stroke: var(--amber); stroke-width: 2.6; }
+.loop.tracing :is(.fl-station, .fl-node):not(.active):not(.hover):not(.linked) { opacity: .4; }
 
 /* the plates: whatever labels, counts or sets something is in mono */
 .tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .sheet dt, .profile, .kind, .back, .step > p, .ranks li::before, .closing figcaption, footer, .bar, .loop-status, .loop-key { font-family: Atkinson Mono, ui-monospace, monospace; }

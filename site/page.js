@@ -91,12 +91,11 @@ for (const button of document.querySelectorAll(".copy")) {
 // Interactive mock factory floor: trace a station's input/output pipes and open its chain below on click.
 const loop = document.querySelector(".loop");
 if (loop) {
-  const status = loop.querySelector(".loop-status");
+  const lines = [...loop.querySelectorAll(".loop-status > span")];
   const stations = [...loop.querySelectorAll(".fl-station")];
   const pipes = [...loop.querySelectorAll(".fl-pipe")];
+  const nodes = [...loop.querySelectorAll(".fl-node")];
   const panels = Object.fromEntries([...document.querySelectorAll("details.agent[id]")].map((el) => [el.id, el]));
-  const idleText = status.textContent;
-  const has = (attr, id) => attr.split(",").includes(id);
   let active = null, hovered = null;
 
   function renderFloor() {
@@ -108,13 +107,16 @@ if (loop) {
       s.setAttribute("aria-pressed", String(s === active));
     }
     const id = focused?.dataset.station ?? "";
+    const linked = new Set();
     for (const p of pipes) {
-      p.classList.toggle("is-read", Boolean(id) && has(p.dataset.read, id));
-      p.classList.toggle("is-write", Boolean(id) && has(p.dataset.write, id));
+      const { from, to } = p.dataset, reads = Boolean(id) && to === id, writes = Boolean(id) && from === id;
+      p.classList.toggle("is-read", reads);
+      p.classList.toggle("is-write", writes);
+      if (reads) linked.add(from);
+      if (writes) linked.add(to);
     }
-    status.textContent = focused
-      ? `${focused.dataset.name} — Trigger: ${focused.dataset.trigger} · Scope: ${focused.dataset.scope}`
-      : idleText;
+    for (const n of nodes) n.classList.toggle("linked", linked.has(n.dataset.node));
+    for (const l of lines) l.classList.toggle("on", (l.dataset.for ?? "") === id);
   }
 
   function toggleStation(s) {
@@ -145,5 +147,3 @@ if (loop) {
   }
   renderFloor();
 }
-
-

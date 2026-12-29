@@ -46,7 +46,7 @@ Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay po
 - **Maintenance.** Chains for Dependencies, Builds and releases, Tools/scripts and mistake-proofing: turning repeat prompt corrections into types, linters, permissions or hooks. Well suited to overnight runs.
 - **Inventory.** Chains for Queue Triage, Docs cleanup and run preparation: pulling the work item, its governing Decisions and Specs, and the relevant files together before a run starts, and trimming startup tools so context stays small. Prepare items on demand to keep a small ready buffer.
 
-Check your own chains against Layer 1’s bounds with [tools/check-chain.mjs](tools/check-chain.mjs) (every Decide after a Search, every Prove after an Observe and Search on those areas, and re-Observe after any edit before Prove).
+Check your own chains against Layer 1’s bounds with [tools/check-chain.mjs](tools/check-chain.mjs) (every Decide after a Search, every Prove after an Observe and a Search that between them cover its areas, and re-Observe after any edit before Prove).
 
 ### What do these agents look like?
 

@@ -91,7 +91,7 @@
     "title": "4. Cover all four operations",
     "text": "Following ISA-88, logical chains stay portable across teams and hardware while your Playbook supplies the local bindings. Following ISA-95 Part 3, cover all four operations so maintenance and quality keep pace with feature work.",
     "validator": {
-      "text": "Check your own chains against Layer 1’s bounds with tools/check-chain.mjs (every Decide after a Search, every Prove after an Observe and Search on those areas, and re-Observe after any edit before Prove).",
+      "text": "Check your own chains against Layer 1’s bounds with tools/check-chain.mjs (every Decide after a Search, every Prove after an Observe and a Search that between them cover its areas, and re-Observe after any edit before Prove).",
       "name": "tools/check-chain.mjs",
       "file": "tools/check-chain.mjs"
     },
