@@ -17,7 +17,14 @@ Because the published ISO/ISA standards are paywalled, this section relies on pu
 | Fixed vs. metered capacity, finite-capacity scheduling, lights-out runs | [Base load](https://en.wikipedia.org/wiki/Base_load), [Finite-capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/), [Lights-out manufacturing](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)) |
 | Independent approval and solo compensating controls | [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties), [Compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/) |
 | Risk-weighted verification, mandatory gates, off-line checks, adaptive inspection and fault response | [FMEA](https://asq.org/quality-resources/fmea), [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [ISO 2859-1:2026](https://www.iso.org/standard/2859-1), [Andon](https://en.wikipedia.org/wiki/Andon_(manufacturing)) |
+| Capping work in progress | [Little’s law](https://en.wikipedia.org/wiki/Little%27s_law), [Just-in-time manufacturing](https://en.wikipedia.org/wiki/Just-in-time_manufacturing) |
+| Waits against how busy a server is, and pooling | [M/M/1 queue](https://en.wikipedia.org/wiki/M/M/1_queue), [M/M/c queue](https://en.wikipedia.org/wiki/M/M/c_queue), [Kingman’s formula](https://en.wikipedia.org/wiki/Kingman%27s_formula) |
+| Ordering by urgency per hour (Smith’s rule, WSPT) | [Single-machine scheduling](https://en.wikipedia.org/wiki/Single-machine_scheduling) |
+| Setup cost and batch size | [Economic order quantity](https://en.wikipedia.org/wiki/Economic_order_quantity), [SMED](https://en.wikipedia.org/wiki/Single-minute_exchange_of_die) |
+| Common and special causes, and overcorrecting | [Control chart](https://en.wikipedia.org/wiki/Control_chart), [Tampering](https://en.wikipedia.org/wiki/Tampering_(quality_control)) |
 | Business priority dimensions | [SCOR](https://en.wikipedia.org/wiki/Supply_chain_operations_reference) |
+
+The waiting times assume random arrivals and job lengths (M/M/c). Smith’s rule holds for one worker and a fixed list of independent jobs. The doubled variance assumes a stable process, corrected by the full size of each miss. A test recalculates every number quoted in “Better than taking work as it comes”.
 
 ## Trials
 

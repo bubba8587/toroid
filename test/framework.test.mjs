@@ -131,6 +131,19 @@ test("every area has a longer look, and the Playbook's covers what its template 
   const template = readFileSync(new URL("../PLAYBOOK.example.md", import.meta.url), "utf8");
   assert.deepEqual(MORE.areas.Playbook.sections.map(([name]) => name), [...template.matchAll(/^## \d+\. (.+)$/gm)].map((m) => m[1]));
 });
+test("the numbers quoted for operations methods follow from their formulas", () => {
+  const quote = (name, ...parts) => { const { example } = L2.methods.items.find((x) => x.name === name); for (const p of parts) assert.ok(example.includes(p), `${name}: ${p}`); };
+  const fact = (n) => (n ? n * fact(n - 1) : 1), near = (x) => +x.toFixed(2);
+  // The average wait in line, in jobs, for c servers sharing one line, each busy a share rho of the time (Erlang C).
+  const wait = (rho, c = 1) => { const a = rho * c, last = a ** c / fact(c) / (1 - rho), sum = Array.from({ length: c }, (_, k) => a ** k / fact(k)).reduce((x, y) => x + y); return near(last / (sum + last) / (c * (1 - rho))); };
+  quote("Cap work in progress", `10 open and each takes ${10 / 5} days`, `40 open, each takes ${40 / 5}`);
+  assert.equal(wait(0.5), 1);
+  quote("Leave slack where people decide", `80% it’s ${wait(0.8)} reviews`, `90% it’s ${wait(0.9)}`);
+  quote("Rank by urgency per hour", `${8 + (8 + 1)} hours of waiting with the feature first`, `${1 + (1 + 8)} with the fix first`);
+  assert.equal(Math.sqrt(1 / 4), 1 / 2); // the best batch grows with the square root of setup cost
+  quote("Cut setup, then batch size", "to a quarter", "half the size");
+  quote("Share one line", `from ${wait(0.8)} jobs to ${wait(0.8, 4)}`);
+});
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);
 });
