@@ -60,7 +60,6 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 
 /* the factory & setup guide */
 .layer { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; } .layer header { display: grid; gap: 1.1rem; justify-items: start; } .layer .lead { max-width: 62ch; }
-.status { border: 2px dashed var(--ink); padding: .25em .7em; }
 .part { gap: 1rem; } .part > h3, .part > header > h3 { font-size: clamp(1.45rem, 2vw, 1.95rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; } .part > .set { margin-top: 1.4rem; } .part .process h4 { font-size: 1.32rem; letter-spacing: -.025em; line-height: 1.12; margin: .35rem 0 0; } .part .process p { line-height: 1.45; } .part .process .icon { width: 44px; height: 44px; stroke-width: 1.2; margin-left: -4px; }
 .guide { margin-top: 1rem; font-size: 1.08rem; font-weight: 600; }
 .bar.sub .home { visibility: visible; opacity: 1; }
@@ -103,10 +102,10 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 }
 
 /* the plates: whatever labels, counts or sets something is in mono */
-.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .sheet dt, .profile, .kind, .back, .step > p, .ranks li::before, .closing figcaption, footer, .bar, .loop-key { font-family: Atkinson Mono, ui-monospace, monospace; }
+.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .sheet dt, .profile, .kind, .back, .step > p, .ranks li::before, .closing figcaption, footer, .bar, .loop-key { font-family: Atkinson Mono, ui-monospace, monospace; }
 .tagline { font-weight: 650; font-size: clamp(1.33rem, 2.34vw, 2.204rem); letter-spacing: -.06em; line-height: 1.12; text-wrap: balance; }
 .area h3 span { display: block; font-size: 1rem; font-weight: 500; margin-bottom: .3rem; } .area h3 span::before { content: attr(data-pad); }
-.example, .legend, .suggested, .config, .status, .sheet dt, .profile, .kind, .places, .step > p, .closing figcaption, .loop-key { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places, .sheet dt { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
+.example, .legend, .suggested, .config, .sheet dt, .profile, .kind, .places, .step > p, .closing figcaption, .loop-key { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places, .sheet dt { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
 
 /* copper: rods wound once per process, and the ring at every size but the tab's */
 ::selection { background: var(--amber); color: #121212; } li::marker { color: var(--amber); }

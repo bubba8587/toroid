@@ -76,7 +76,6 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 
 /* the factory & setup guide */
 .layer { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; } .layer header { display: grid; gap: 1.1rem; justify-items: start; } .layer .lead { max-width: 62ch; }
-.status { border: 2px dashed var(--ink); padding: .25em .7em; }
 .part { gap: 1rem; } .part > h3, .part > header > h3 { font-size: clamp(1.45rem, 2vw, 1.95rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; } .part > .set { margin-top: 1.4rem; } .part .process h4 { font-size: 1.32rem; letter-spacing: -.025em; line-height: 1.12; margin: .35rem 0 0; } .part .process p { line-height: 1.45; } .part .process .icon { width: 44px; height: 44px; stroke-width: 1.2; margin-left: -4px; }
 .guide { margin-top: 1rem; font-size: 1.08rem; font-weight: 600; }
 .bar.sub .home { visibility: visible; opacity: 1; }
@@ -119,10 +118,10 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 }
 
 /* the plates: whatever labels, counts or sets something is in mono */
-.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .sheet dt, .profile, .kind, .back, .step > p, .ranks li::before, .closing figcaption, footer, .bar, .loop-key { font-family: Atkinson Mono, ui-monospace, monospace; }
+.tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .sheet dt, .profile, .kind, .back, .step > p, .ranks li::before, .closing figcaption, footer, .bar, .loop-key { font-family: Atkinson Mono, ui-monospace, monospace; }
 .tagline { font-weight: 650; font-size: clamp(1.33rem, 2.34vw, 2.204rem); letter-spacing: -.06em; line-height: 1.12; text-wrap: balance; }
 .area h3 span { display: block; font-size: 1rem; font-weight: 500; margin-bottom: .3rem; } .area h3 span::before { content: attr(data-pad); }
-.example, .legend, .suggested, .config, .status, .sheet dt, .profile, .kind, .places, .step > p, .closing figcaption, .loop-key { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places, .sheet dt { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
+.example, .legend, .suggested, .config, .sheet dt, .profile, .kind, .places, .step > p, .closing figcaption, .loop-key { font-size: .93rem; line-height: 1.45; letter-spacing: -.02em; } .places, .sheet dt { font-weight: 550; } .suggested em { font-style: normal; font-weight: 650; color: var(--ink); }
 
 /* copper: rods wound once per process, and the ring at every size but the tab's */
 ::selection { background: var(--amber); color: #121212; } li::marker { color: var(--amber); }
@@ -248,7 +247,7 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 <div class="step " data-from="7"><i class="stop"></i><h4 class="name"><a class="ref" href="#revise">Revise</a></h4><div class="places"><a class="ref" href="#queue"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h9M16 18l2 2 4-4"/></svg>Queue</a></div><p class="config">Close the DTE inbox item</p></div><svg class="cables front" aria-hidden="true"></svg></div></article>
 <figure id="own" class="closing"><svg class="blank" viewBox="0 0 1320 90" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><use href="#ring" x="0" y="15" width="60" height="60"/><path class="could" d="M72 45H1302"/><circle class="gap" cx="270" cy="45" r="9"/><circle class="gap" cx="526" cy="45" r="9"/><circle class="gap" cx="782" cy="45" r="9"/><circle class="gap" cx="1038" cy="45" r="9"/><circle class="gap" cx="1294" cy="45" r="9"/></svg><figcaption>For your own creations</figcaption></figure>
 </section>
-<section id="factory" class="layer band"><header><p class="status">Draft: agent-made, unratified</p><h2>The factory</h2><p class="lead">The areas, processes and hard rules above are the logical model. Running a factory means mapping them onto your people, computers, budgets and obligations so you can run, measure and improve the work.</p></header></section>
+<section id="factory" class="layer band"><header><h2>The factory</h2><p class="lead">The areas, processes and hard rules above are the logical model. Running a factory means mapping them onto your people, computers, budgets and obligations so you can run, measure and improve the work.</p></header></section>
 <section id="resources" class="part"><h3>Scarce resources</h3><p class="lead">Six scarce resources limit a software factory: material (files), equipment (computers) and personnel (attention) from <a href="https://en.wikipedia.org/wiki/ANSI/ISA-95">ISA-95</a>, plus context, money and time.</p><div class="set six">
 <article class="process" id="files"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l4 4v10H8zM15 3v4h4M8 7H5v14h10v-4"/></svg><h4>Files</h4><p>Only one process can edit a file at a time. Parallel runs on separate copies still meet at one merge.</p></article>
 <article class="process" id="computers"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg><h4>Computers</h4><p>AI agents, builds, test suites and running programs are limited by the local hardware you own and the cloud runners you rent.</p></article>

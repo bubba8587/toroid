@@ -162,7 +162,7 @@ function layer2() {
   const { resources, differences, implementing, outcomes } = L2;
   const guide = (g) => g ? `<p class="guide">${esc(g.text).replace(g.name, `<a href="${g.html}">${g.name}</a>`)}</p>` : "";
   const section = (id, p, art = factoryNoArt) => `<section id="${id}" class="part"><h3>${p.title}</h3>${p.text ? `<p class="lead">${standard(p)}</p>` : ""}<div class="set${setKind(p.items.length)}">\n${p.items.map((x) => factoryCard(x, art)).join("\n")}</div>${guide(p.guide)}</section>`;
-  return `<section id="factory" class="layer band"><header><p class="status">${esc(L2.status)}</p><h2>${L2.title}</h2><p class="lead">${esc(L2.text)}</p></header></section>
+  return `<section id="factory" class="layer band"><header><h2>${L2.title}</h2><p class="lead">${esc(L2.text)}</p></header></section>
 ${section("resources", resources, resourceIcon)}
 ${section("differences", differences)}
 ${section("implementing", implementing)}
@@ -236,7 +236,7 @@ function setupPage() {
 <body id="top">
 ${ringDefs()}
 ${bar(SETUP_SECTIONS, "./", " sub")}
-<header class="subtop"><p class="status">${esc(S.status)}</p><h1>${esc(S.title)}</h1><p class="lead">${r(S.text)}</p><p class="back"><a href="./">&larr; Back to the Toroid framework</a></p></header>
+<header class="subtop"><h1>${esc(S.title)}</h1><p class="lead">${r(S.text)}</p><p class="back"><a href="./">&larr; Back to the Toroid framework</a></p></header>
 <main>
 <section id="inputs" class="guide-step"><h2>${esc(inputs.title)}</h2><p class="lead">${r(inputs.text)}</p><div class="set six">\n${inputs.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div></section>
 <section id="repo" class="guide-step"><h2>${esc(repo.title)}</h2><p class="lead">${r(repo.text)}</p><div class="set six">\n${repo.items.map((x) => `<article class="process"><h3>${esc(x.name)}</h3><p>${dteLink(x.text)}</p></article>`).join("\n")}</div></section>
