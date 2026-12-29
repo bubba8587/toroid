@@ -8,44 +8,44 @@
   },
   "why": {
     "title": "Why use Toroid?",
-    "text": "Manufacturing has already met most of the problems that come with many machines, many hands and one product. Each of these has a counterpart in a software factory.",
-    "columns": ["In manufacturing", "What solved it", "In Toroid"],
+    "text": "You can run agents without any of this, and on a small project you’ll probably get away with it. As the work grows, you run into the same problems factories did, and end up inventing the same answers one failure at a time. Toroid gives you those answers up front.",
+    "columns": ["In manufacturing", "What solved it", "Why Toroid"],
     "items": [
       {
         "name": "Everyone works their own way",
         "problem": "Craftsmen fitted parts by hand, so no two products came out the same.",
         "solution": "Interchangeable parts and standardized work gave every step one defined way to be done.",
-        "toroid": "Agents don’t share your head, or each other’s. Areas hold what’s been decided, provenance says who decided it, and named processes give every run the same steps."
+        "toroid": "Every agent run fills the gaps with its own guesses, and the next run takes those guesses as fact. A longer prompt can’t tell them apart. Provenance can: your decisions outrank an agent’s guess, however many guesses pile up."
       },
       {
         "name": "Work gets in its own way",
         "problem": "Parts crossed the whole plant between departments, and piled up at each stop.",
         "solution": "Cellular manufacturing put everything one product needs side by side.",
-        "toroid": "Agents collide when they edit the same files. Group files that change together into cells, and agents can work in parallel without colliding."
+        "toroid": "Add agents to a project with no boundaries, and they edit the same files and undo each other’s work. Toroid has you draw the boundaries first, so adding agents gets more done."
       },
       {
         "name": "Changeovers take too long",
         "problem": "Switching a press to a new part took hours, so plants ran huge batches to make up for it.",
         "solution": "Toyota cut changeovers from hours to minutes, which made small batches practical.",
-        "toroid": "An agent’s changeover is reading: the decisions, specs and code behind a job. Structure your intent so each job loads only what governs it, and small runs become practical too."
+        "toroid": "An agent has to read its way into every job, and most projects leave it to guess what to read. It loads too much and loses focus, or misses the one decision that mattered. Toroid gives everything one home, so a job can go straight to what governs it."
       },
       {
         "name": "Busy isn’t the same as useful",
         "problem": "Keeping every machine running looked efficient, and filled warehouses with things nobody had ordered.",
         "solution": "Kanban let each step make only what the next one asked for.",
-        "toroid": "Idle agents cost nothing, so there’s no need to keep them busy. Let the Queue pull the work, and save your attention, your own computers and your flat-rate plans for what matters."
+        "toroid": "Agents make it easy to produce more than anyone asked for, and more than anyone can check. Toroid has you set what starts each agent and what it may decide alone, so your attention goes to the calls only you can make."
       },
       {
         "name": "Defects turn up at the end",
         "problem": "Final inspection found problems after they’d been built in, and the parts were scrapped.",
         "solution": "Checks moved into each step, and any worker could call for the line to stop.",
-        "toroid": "Bad code can be patched instead of scrapped, so most Tests and Reviews can run off-line without holding up work. Stop the line for what can’t be undone: releases, live data and compliance."
+        "toroid": "An agent that misread the job writes a test that agrees with it, so “all tests pass” proves little. Toroid keeps what is apart from what should be, and has someone else compare the two. Caught before release, the mistake costs a patch."
       },
       {
         "name": "The same mistake comes back",
         "problem": "Fixing one bad part did nothing about the next one.",
         "solution": "Mistake-proofing changed the process so the error was hard to make again.",
-        "toroid": "Turn the fix into a Test, a hook or a Playbook rule, and the same failure is less likely in future runs."
+        "toroid": "Correct an agent in chat, and the lesson is gone when the chat ends. Toroid gives it somewhere to live: a Test, a hook or a Playbook rule that later runs will meet."
       }
     ]
   },
