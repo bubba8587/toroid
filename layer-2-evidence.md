@@ -10,6 +10,7 @@ Because the published ISO/ISA standards are paywalled, this section relies on pu
 |---|---|
 | Six scarce resources (files, computers, attention, context, money, time) | Project author |
 | Resource model (material, equipment, physical assets, personnel) and Part 3 four operations (production, quality, maintenance, inventory) | [ISA-95 / IEC 62264](https://en.wikipedia.org/wiki/ANSI/ISA-95) |
+| History: moving assembly line, Toyota Production System, lean, control charts, theory of constraints, Six Sigma | [Assembly line](https://en.wikipedia.org/wiki/Assembly_line), [Toyota Production System](https://en.wikipedia.org/wiki/Toyota_Production_System), [Lean manufacturing](https://en.wikipedia.org/wiki/Lean_manufacturing), [Control chart](https://en.wikipedia.org/wiki/Control_chart), [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints), [Six Sigma](https://en.wikipedia.org/wiki/Six_Sigma) |
 | Separating logical recipes from site/hardware configuration | [ISA-88 / IEC 61512](https://en.wikipedia.org/wiki/ISA-88) |
 | Continuous improvement and constraint analysis | [Theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints), [DMAIC](https://en.wikipedia.org/wiki/DMAIC) |
 | Monuments, startup reduction (SMED), mistake-proofing (poka-yoke), Kaizen | [Monument](https://www.lean.org/lexicon-terms/monument/), [SMED](https://www.lean.org/lexicon-terms/single-minute-exchange-of-die/), [Error-proofing](https://www.lean.org/lexicon-terms/error-proofing/) |

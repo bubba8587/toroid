@@ -80,6 +80,10 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .closing { display: grid; gap: .6rem; padding-top: 1rem; scroll-margin-top: 3rem; } .closing figcaption { color: var(--soft); }
 .blank { display: block; width: 100%; height: 56px; } .gap { fill: var(--paper); stroke: var(--soft); stroke-width: 2.4; stroke-dasharray: .1 5.2; stroke-linecap: round; }
 
+/* the problem, what solved it, and Toroid's version, read across */
+.why { display: grid; margin-top: .4rem; } .why article { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem clamp(1.28rem, 3.4vw, 2.108rem); padding: .8rem 0; border-top: 1px solid var(--faint); } .why h4 { margin: 0; font-size: 1.15rem; line-height: 1.2; } .why .col { color: var(--soft); font: 400 .93rem/1.45 Atkinson Mono, ui-monospace, monospace; letter-spacing: -.02em; } .why article > div:last-child p:last-child { font-weight: 550; }
+#history .lead { max-width: 100ch; }
+
 /* the longer look at an area */
 .more { text-decoration: none; } .more::after { content: "+"; font: 500 1em/1 Atkinson Mono, ui-monospace, monospace; color: var(--soft); margin-left: .35em; } .more::before { content: ""; position: absolute; inset: -.5rem; } .area:hover .more { text-decoration: underline var(--amber) .16em; } .area .link { position: relative; }
 .about-area { width: min(52rem, 100vw - 2rem); max-height: calc(100dvh - 3rem); margin: auto; padding: 1.4rem 1.6rem 1.6rem; overflow: auto; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); line-height: 1.45; } .about-area::backdrop { background: #000a; } .about-area > * + * { margin-top: .5rem; } .about-area p { max-width: 80ch; }
@@ -165,6 +169,7 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 @media (max-width: 1150px) { .areas > header { grid-column: span 2; } .first { grid-column: span 1; } .areas, .forms { grid-template-columns: repeat(3, minmax(0, 1fr)); } .set { grid-template-columns: repeat(2, minmax(0, 1fr)); } .set.many { grid-template-columns: repeat(3, minmax(0, 1fr)); } .graph { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 960px) { .bar nav { display: none; } .bar .home { margin-right: auto; } }
 @media (max-width: 1080px) { .bar.sub nav { display: none; } .bar.sub .home { margin-right: auto; } }
+@media (max-width: 960px) { .why article { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) {
   html { font-size: 93.75%; } .top { padding-top: 5.4rem; }
   .agent summary { grid-template-columns: 1fr auto; } .agent summary .kind { grid-column: 1 / -1; }

@@ -2,7 +2,14 @@
   "title": "Toroid",
   "tagline": "A logical framework for software factories",
   "about": "Toroid is an effort to break down the nebulous concept of “software factories” into 13 areas and 11 distinct processes you can chain together for your own creations.",
-  "intro": "A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true, such as Decisions, the Playbook, Specs and UX/User Flow); others hold function (what implements and checks it, such as Functional code and Tests).",
+  "history": {
+    "title": "From the assembly line to agents",
+    "text": [
+      "In 1913, Henry Ford’s moving assembly line cut the time to build a Model T from more than 12 hours to 93 minutes. Between 1948 and 1975, Toyota rebuilt the idea around making only what’s needed, when it’s needed, and stopping to fix problems where they start. The rest of the world came to know that as just-in-time, and later as lean. Statistical quality control, the theory of constraints and Six Sigma grew up alongside it, and today’s plants run on shared international standards, with software that schedules and tracks every step.",
+      "The latest LLMs are machines in their own right, so we can use real manufacturing principles to create the best possible software factories. Toroid is a framework that derives from those principles and applies them."
+    ]
+  },
+  "intro": "Picture the virtual software factory floor, and you can identify 13 areas, each with its own types of digital artifacts and documents. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true, such as Decisions, the Playbook, Specs and UX/User Flow); others hold function (what implements and checks it, such as Functional code and Tests).",
   "areas": [
     { "name": "Decisions", "owns": "What was chosen and why", "example": "Choices made, options rejected",
       "link": { "url": "https://github.com/bubba8587/decision-tree-engineering", "name": "Decision Tree Engineering (DTE)", "text": "Toroid recommends Decision Tree Engineering (DTE) for hierarchical decisions. It includes Python tools you can vendor into your repo." } },

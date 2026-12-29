@@ -4,6 +4,19 @@
 
 The areas, processes and hard rules above are the logical model. Running a factory means mapping them onto your people, computers, budgets and obligations so you can run, measure and improve the work.
 
+## Why use Toroid?
+
+Manufacturing has already met most of the problems that come with many machines, many hands and one product. Each of these has a counterpart in a software factory.
+
+| | In manufacturing | What solved it | In Toroid |
+|---|---|---|---|
+| **Everyone works their own way** | Craftsmen fitted parts by hand, so no two products came out the same. | Interchangeable parts and standardized work gave every step one defined way to be done. | Agents don’t share your head, or each other’s. Areas hold what’s been decided, provenance says who decided it, and named processes give every run the same steps. |
+| **Work gets in its own way** | Parts crossed the whole plant between departments, and piled up at each stop. | Cellular manufacturing put everything one product needs side by side. | Agents collide when they edit the same files. Group files that change together into cells, and agents can work in parallel without colliding. |
+| **Changeovers take too long** | Switching a press to a new part took hours, so plants ran huge batches to make up for it. | Toyota cut changeovers from hours to minutes, which made small batches practical. | An agent’s changeover is reading: the decisions, specs and code behind a job. Structure your intent so each job loads only what governs it, and small runs become practical too. |
+| **Busy isn’t the same as useful** | Keeping every machine running looked efficient, and filled warehouses with things nobody had ordered. | Kanban let each step make only what the next one asked for. | Idle agents cost nothing, so there’s no need to keep them busy. Let the Queue pull the work, and save your attention, your own computers and your flat-rate plans for what matters. |
+| **Defects turn up at the end** | Final inspection found problems after they’d been built in, and the parts were scrapped. | Checks moved into each step, and any worker could call for the line to stop. | Bad code can be patched instead of scrapped, so most Tests and Reviews can run off-line without holding up work. Stop the line for what can’t be undone: releases, live data and compliance. |
+| **The same mistake comes back** | Fixing one bad part did nothing about the next one. | Mistake-proofing changed the process so the error was hard to make again. | Turn the fix into a Test, a hook or a Playbook rule, and the same failure is less likely in future runs. |
+
 ## Scarce resources
 
 Six scarce resources limit a software factory: material (files), equipment (computers) and personnel (attention) from [ISA-95](https://en.wikipedia.org/wiki/ANSI/ISA-95), plus context, money and time.
@@ -15,11 +28,6 @@ Six scarce resources limit a software factory: material (files), equipment (comp
 - **Money.** Spend across tokens, cloud compute, dependencies and staff. Fixed capacity (owned hardware, flat-rate plans) is already paid for; metered usage runs up to a cap.
 - **Time.** Wall-clock time from request to delivery, including execution, queue waits and approvals.
 
-## Where software differs from a physical plant
-
-- **Pre-release rework is cheap.** A bad physical part is scrapped; bad code is patched. Until code ships or touches live data, catching a bug a step later costs little more than catching it inline. Save inline hold points for irreversible or regulated steps, and run slower Tests and Reviews off-line.
-- **Agent capacity scales on demand.** Physical plants staff fixed shifts, so idle operators are waste. Idle agents cost nothing. Optimize for human attention, owned computers and flat-rate quotas, and run agents in parallel wherever their files don’t overlap.
-
 ## Implementing Toroid for your business
 
 Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay separate from your org chart, hardware and budgets. The same chain runs in a solo shop or a regulated company by changing its Playbook configuration.
@@ -29,10 +37,3 @@ Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay se
 - **Make the work observable.** Ad-hoc AI coding is hard to improve because there are no set steps to compare. Toroid doesn’t measure anything itself, but it gives each step a name. If you log timings, rework and spend against those names, your Audit can compare runs and add what it finds to the Queue.
 
 Use the [Setup guide](setup.md) to list your inputs, group your repository into file cells and draft your Playbook.
-
-## What to aim for
-
-- **Parallel work with fewer conflicts.** Grouping files into cells lets agents work in parallel without colliding on the same files.
-- **Better use of fixed capacity.** Using owned computers and flat-rate plans before metered APIs, matching model size to step difficulty and keeping startup context small can cut avoidable spend.
-- **Faster feedback without skipping safeguards.** Off-line checks keep daily work moving past slow test suites, while inline hold points still guard releases, live data and compliance.
-- **Improvements that stick.** Turning root-cause fixes into Tests, hooks and Playbook rules makes the same failure less likely in future runs.

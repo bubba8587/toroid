@@ -44,7 +44,7 @@ function processMd(p) {
   return out.join("\n");
 }
 function readme() {
-  const out = [`# <a href="${SITE}"><img src="wordmark.svg" width="560" alt="Toroid"></a>`, "", `**${F.tagline}**`, "", F.about, "", `[${SITE.slice(8, -1)}](${SITE})`, "", F.intro, "", "| # | Area | Owns | For example |", "|---|---|---|---|"];
+  const out = [`# <a href="${SITE}"><img src="wordmark.svg" width="560" alt="Toroid"></a>`, "", `**${F.tagline}**`, "", F.about, "", `[${SITE.slice(8, -1)}](${SITE})`, "", `## ${F.history.title}`, "", F.history.text.join("\n\n"), "", "## Areas", "", F.intro, "", "| # | Area | Owns | For example |", "|---|---|---|---|"];
   F.areas.forEach((a, i) => out.push(`| ${i + 1} | ${a.name} | ${a.owns} | ${a.example} |`));
   for (const { link } of F.areas) if (link) out.push("", linked(link, (t) => `[${t}](${link.url})`));
   out.push("", `## ${F.operations.title}`, "", F.operations.text, "", `## ${F.processes.title}`, "", F.processes.text);
@@ -69,9 +69,10 @@ function chainMd(c) {
   return out;
 }
 function layer2Md() {
-  const { resources, differences, implementing, outcomes } = L2;
+  const { why, resources, implementing } = L2;
   const out = [`# ${L2.title}`, "", `*${L2.status}. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text];
-  for (const part of [resources, differences, implementing, outcomes]) {
+  out.push("", `## ${why.title}`, "", why.text, "", `| | ${why.columns.join(" | ")} |`, "|---|---|---|---|", ...why.items.map((x) => `| **${x.name}** | ${x.problem} | ${x.solution} | ${x.toroid} |`));
+  for (const part of [resources, implementing]) {
     out.push("", `## ${part.title}`);
     if (part.text) out.push("", part.link ? linkedMd(part) : part.text);
     out.push("", ...part.items.map((x) => `- **${x.name}.** ${x.text}`));
@@ -160,16 +161,16 @@ const standard = ({ text, link }, base = "") => {
 const factoryNoArt = () => "";
 const factoryCard = (x, art = factoryNoArt, base = "", h = "h4") => `<article class="process"${art !== factoryNoArt ? ` id="${idOf(x.name)}"` : ""}>${art(x.name)}<${h}>${esc(x.name)}</${h}><p>${refs(esc(x.text), "", base)}</p>${x.example ? `<p class="example">${esc(x.example)}</p>` : ""}</article>`;
 function layer2() {
-  const { floor, resources, differences, implementing, outcomes } = L2;
+  const { floor, why, resources, implementing } = L2;
   const guide = (g) => g ? `<p class="guide">${esc(g.text).replace(g.name, `<a href="${g.html}">${g.name}</a>`)}</p>` : "";
   const section = (id, p, art = factoryNoArt) => `<section id="${id}" class="part"><h3>${p.title}</h3>${p.text ? `<p class="lead">${standard(p)}</p>` : ""}<div class="set${setKind(p.items.length)}">\n${p.items.map((x) => factoryCard(x, art)).join("\n")}</div>${guide(p.guide)}</section>`;
   return `<section id="factory" class="layer band"><header><h2>${L2.title}</h2><p class="lead">${esc(L2.text)}</p></header></section>
 <section id="floor" class="part"><h3>${floor.title}</h3><p class="lead">${refs(esc(floor.text))}</p>
 ${factoryFloor(AGENTS, { idOf, domainOf, areas: F.areas, base: "setup.html" })}</section>
+<section id="why" class="part"><h3>${why.title}</h3><p class="lead">${refs(esc(why.text))}</p><div class="why">
+${why.items.map((x) => `<article><h4>${esc(x.name)}</h4>${["problem", "solution", "toroid"].map((k, i) => `<div><p class="col">${why.columns[i]}</p><p>${k === "toroid" ? refs(esc(x[k])) : esc(x[k])}</p></div>`).join("")}</article>`).join("\n")}</div></section>
 ${section("resources", resources, resourceIcon)}
-${section("differences", differences)}
-${section("implementing", implementing)}
-${section("outcomes", outcomes)}`;
+${section("implementing", implementing)}`;
 }
 const setKind = (n) => (n === 1 ? " one" : n === 2 ? " two" : n === 3 || n === 6 ? " six" : n > 4 ? " many" : "");
 const about = () => esc(F.about).replace(/\d+ areas/, '<a href="#areas">$&</a>').replace(/\d+ distinct processes/, '<a href="#processes">$&</a>').replace("chain together", '<a href="#chains">$&</a>').replace("your own creations", '<a href="setup.html">$&</a>');
@@ -214,6 +215,7 @@ ${ringDefs()}
 ${bar()}
 <header class="top"><h1>${wordmark({ tail: 60000 })}</h1><p class="tagline">${F.tagline}</p><p class="about">${about()}</p></header>
 <main>
+<section id="history"><h2>${F.history.title}</h2>${F.history.text.map((t) => `<p class="lead">${esc(t)}</p>`).join("")}</section>
 <section id="areas"><div class="areas"><header><h2>Areas</h2><p class="lead">${refs(html(F.intro))}</p></header>
 ${F.areas.map((a, i) => `<article class="area${a.link ? " first" : ""}" id="${idOf(a.name)}">${areaIcon(a.name)}<h3><span${i < 9 ? ' data-pad="0"' : ""}>${i + 1}</span><a class="more" href="#about-${idOf(a.name)}">${esc(a.name)}</a></h3><p>${esc(a.owns)}</p><p class="example">${esc(a.example)}</p>${a.link ? `<p class="link">${linked(a.link, (t) => `<a href="${a.link.url}">${t}</a>`)}</p>` : ""}</article>`).join("\n")}
 </div>

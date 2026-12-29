@@ -79,12 +79,12 @@ test("internal links resolve and areas and domains are cross-linked", () => {
   }
 });
 test("factory resource counts match and names are unique", () => {
-  const { resources, differences, implementing, outcomes } = L2;
+  const { why, resources, implementing } = L2;
   assert.equal(resources.items.length, 6);
   assert.match(resources.text, /^Six scarce resources\b/);
   const names = resources.items.map((x) => x.name);
   assert.equal(new Set([...names, ...areas, ...Object.keys(domainOf)]).size, names.length + areas.length + Object.keys(domainOf).length);
-  for (const part of [differences, implementing, outcomes]) assert.ok(part.items.length > 0, part.title);
+  for (const part of [why, implementing]) assert.ok(part.items.length > 0, part.title);
 });
 test("the pages have one h1, and no heading skips a level", () => {
   for (const name of ["index.html", "setup.html"]) {

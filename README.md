@@ -6,7 +6,15 @@ Toroid is an effort to break down the nebulous concept of “software factories�
 
 [bubba8587.github.io/toroid](https://bubba8587.github.io/toroid/)
 
-A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true, such as Decisions, the Playbook, Specs and UX/User Flow); others hold function (what implements and checks it, such as Functional code and Tests).
+## From the assembly line to agents
+
+In 1913, Henry Ford’s moving assembly line cut the time to build a Model T from more than 12 hours to 93 minutes. Between 1948 and 1975, Toyota rebuilt the idea around making only what’s needed, when it’s needed, and stopping to fix problems where they start. The rest of the world came to know that as just-in-time, and later as lean. Statistical quality control, the theory of constraints and Six Sigma grew up alongside it, and today’s plants run on shared international standards, with software that schedules and tracks every step.
+
+The latest LLMs are machines in their own right, so we can use real manufacturing principles to create the best possible software factories. Toroid is a framework that derives from those principles and applies them.
+
+## Areas
+
+Picture the virtual software factory floor, and you can identify 13 areas, each with its own types of digital artifacts and documents. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true, such as Decisions, the Playbook, Specs and UX/User Flow); others hold function (what implements and checks it, such as Functional code and Tests).
 
 | # | Area | Owns | For example |
 |---|---|---|---|
