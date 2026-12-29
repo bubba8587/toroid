@@ -84,11 +84,18 @@ export const blankChain = () => `<svg class="blank" viewBox="0 0 1320 90" preser
 // Both halves of the light and dark switch. The page shows the one it would switch to.
 export const themeIcon = () => `<svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.400 1.400M17 17l1.400 1.400M5.6 18.400l1.400-1.400M17 7l1.400-1.400"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg>`.replace(/(\.\d)00/g, "$1");
 
+// Small glyphs for the factory floor, matching Computers and Assignment above.
+const GLYPH = {
+  agent: '<rect x="1.8" y="2.2" width="10.4" height="7" rx="1.2"/><path d="M0.8 11.8h12.4"/>',
+  human: '<circle cx="7" cy="4.2" r="2.3"/><path d="M2.4 12.2a4.6 4.6 0 0 1 9.2 0"/>',
+};
+const glyph = (kind, x, y) => `<g class="fl-glyph fl-${kind}" transform="translate(${x} ${y})">${GLYPH[kind]}</g>`;
+
 // Schematic mock factory floor: external inputs on the left, internal stations and feedback loops, shipped output on the right.
 const FLOOR_NODES = [
   // External inputs & output
   { id: "in-ops", kind: "io", x: 10, y: 66, w: 136, h: 52, title: "Requests & bugs", sub: "from live ops" },
-  { id: "in-intent", kind: "io", x: 10, y: 224, w: 136, h: 52, title: "Human intent", sub: "Decisions & Specs" },
+  { id: "in-intent", kind: "io", x: 10, y: 224, w: 136, h: 52, title: "Intent", sub: "Decisions & Specs", who: ["human"] },
   { id: "in-deps", kind: "io", x: 10, y: 326, w: 136, h: 52, title: "Upstream deps", sub: "packages & tools" },
   { id: "out-ship", kind: "io out", x: 922, y: 90, w: 128, h: 56, title: "Shipped product", sub: "ratified release" },
   // Internal shared stores
@@ -99,18 +106,18 @@ const FLOOR_NODES = [
 ];
 
 const FLOOR_STATIONS = [
-  { key: "Triage agent", id: "triage", x: 196, y: 146, w: 132, h: 46, title: "Triage agent", sub: "INVENTORY" },
-  { key: "Intent agent, using DTE", id: "intent-ag", x: 196, y: 227, w: 132, h: 46, title: "Intent agent", sub: "PRODUCTION" },
-  { key: "Dependencies agent", id: "deps", x: 196, y: 329, w: 132, h: 46, title: "Dependencies", sub: "MAINTENANCE" },
-  { key: "Feature agent", id: "feature", x: 382, y: 66, w: 142, h: 46, title: "Feature agent", sub: "PRODUCTION" },
-  { key: "Fix agent, using Decision Tree Engineering (DTE)", id: "fix", x: 382, y: 128, w: 142, h: 46, title: "Fix agent", sub: "PRODUCTION" },
-  { key: "Tests agent", id: "tests", x: 580, y: 184, w: 142, h: 46, title: "Tests agent", sub: "QUALITY" },
-  { key: "Docs agent", id: "docs", x: 580, y: 259, w: 142, h: 46, title: "Docs agent", sub: "INVENTORY" },
-  { key: "Audit agent", id: "audit", x: 580, y: 344, w: 142, h: 46, title: "Audit agent", sub: "QUALITY" },
-  { key: "Release agent", id: "release", x: 766, y: 90, w: 114, h: 56, title: "Release agent", sub: "HOLD · RATIFY", hold: true },
+  { key: "Triage agent", id: "triage", x: 196, y: 146, w: 132, h: 46, title: "Triage", sub: "INVENTORY", who: ["agent"] },
+  { key: "Intent agent, using DTE", id: "intent-ag", x: 196, y: 227, w: 132, h: 46, title: "Intent", sub: "PRODUCTION", who: ["agent"] },
+  { key: "Dependencies agent", id: "deps", x: 196, y: 329, w: 132, h: 46, title: "Dependencies", sub: "MAINTENANCE", who: ["agent"] },
+  { key: "Feature agent", id: "feature", x: 382, y: 66, w: 142, h: 46, title: "Feature", sub: "PRODUCTION", who: ["agent"] },
+  { key: "Fix agent, using Decision Tree Engineering (DTE)", id: "fix", x: 382, y: 128, w: 142, h: 46, title: "Fix", sub: "PRODUCTION", who: ["agent"] },
+  { key: "Tests agent", id: "tests", x: 580, y: 184, w: 142, h: 46, title: "Tests", sub: "QUALITY", who: ["agent"] },
+  { key: "Docs agent", id: "docs", x: 580, y: 259, w: 142, h: 46, title: "Docs", sub: "INVENTORY", who: ["agent"] },
+  { key: "Audit agent", id: "audit", x: 580, y: 344, w: 142, h: 46, title: "Audit", sub: "QUALITY", who: ["agent"] },
+  { key: "Release agent", id: "release", x: 766, y: 90, w: 114, h: 56, title: "Release", sub: "HOLD · RATIFY", who: ["agent", "human"], hold: true },
 ];
 
-// Directed pipes: `in` = agents that read/trigger on it, `out` = agents that write/emit it.
+// Directed pipes: `read` = stations that read/trigger on it, `write` = stations that write/emit it.
 const FLOOR_PIPES = [
   // External inputs -> factory
   { d: "M146 92H196", cls: "ext", read: [], write: [] },
@@ -142,14 +149,14 @@ const FLOOR_PIPES = [
   // Code & Tests -> Release -> Shipped product
   { d: "M722 118H766", read: ["release"], write: [] },
   { d: "M880 118H922", cls: "ext ship", read: [], write: ["release"] },
-  // Code & Tests -> Offline Quality (Tests agent) -> bugs back to Queue
+  // Code & Tests -> Off-line Quality (Tests) -> bugs back to Queue
   { d: "M642 146V184", read: ["tests"], write: [] },
   { d: "M662 184V146", read: [], write: ["tests"] },
   { d: "M580 202H340V112H328", read: [], write: ["tests"] },
-  // Code & Tests -> Docs agent -> Docs & Logs
+  // Code & Tests -> Docs -> Docs & Logs
   { d: "M580 138H566V274H580", read: ["docs"], write: [] },
   { d: "M722 282H766", read: [], write: ["docs"] },
-  // Docs & Logs -> Audit agent -> improvement feedback loop back to Queue & Intent
+  // Docs & Logs -> Audit -> improvement feedback loop back to Queue & Intent
   { d: "M823 308V367H722", read: ["audit"], write: [] },
   { d: "M722 356H744V294H766", read: [], write: ["audit"] },
   { d: "M580 367H564V406H184V108H196", read: [], write: ["audit"] },
@@ -160,16 +167,19 @@ const FLOOR_PIPES = [
 export function factoryFloor(agents, idOf) {
   const byName = new Map(agents.map((a) => [a.name, a]));
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const nodes = FLOOR_NODES.map((n) => `<g class="fl-node ${n.kind}" data-node="${n.id}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="3"/><text class="fl-title" x="${n.x + 10}" y="${n.y + (n.h > 52 ? 25 : 22)}">${esc(n.title)}</text><text class="fl-sub" x="${n.x + 10}" y="${n.y + (n.h > 52 ? 42 : 39)}">${esc(n.sub)}</text></g>`).join("\n");
+  const whoIcons = (who, x, y, w, pad = 9) => (who ? who.map((k, i) => glyph(k, x + w - pad - (who.length - i) * 16 + 2, y)).join("") : "");
+  const nodes = FLOOR_NODES.map((n) => `<g class="fl-node ${n.kind}" data-node="${n.id}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="3"/>${whoIcons(n.who, n.x, n.y + 10, n.w)}<text class="fl-title" x="${n.x + 10}" y="${n.y + (n.h > 52 ? 25 : 22)}">${esc(n.title)}</text><text class="fl-sub" x="${n.x + 10}" y="${n.y + (n.h > 52 ? 42 : 39)}">${esc(n.sub)}</text></g>`).join("\n");
   const stations = FLOOR_STATIONS.map((s) => {
     const c = byName.get(s.key);
     const target = c ? `agent-${idOf(c.name)}` : "";
     const trigger = c?.facts.find(([k]) => k === "Trigger")?.[1] ?? "";
     const scope = c?.facts.find(([k]) => k === "Scope")?.[1] ?? "";
     const holdBar = s.hold ? `<line class="fl-hold" x1="${s.x + s.w - 6}" y1="${s.y + 5}" x2="${s.x + s.w - 6}" y2="${s.y + s.h - 5}"/>` : "";
-    return `<g class="fl-station" role="button" tabindex="0" aria-pressed="false" data-station="${s.id}" data-target="${target}" data-name="${esc(s.title)}" data-trigger="${esc(trigger)}" data-scope="${esc(scope)}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="3"/>${holdBar}<text class="fl-title" x="${s.x + 10}" y="${s.y + (s.h > 50 ? 25 : 21)}">${esc(s.title)}</text><text class="fl-sub" x="${s.x + 10}" y="${s.y + (s.h > 50 ? 42 : 37)}">${esc(s.sub)}</text></g>`;
+    const icons = whoIcons(s.who, s.x, s.y + (s.h > 50 ? 11 : 9), s.w, s.hold ? 12 : 9);
+    return `<g class="fl-station" role="button" tabindex="0" aria-pressed="false" data-station="${s.id}" data-target="${target}" data-name="${esc(c ? c.name.replace(/, using .*$/, "") : s.title)}" data-trigger="${esc(trigger)}" data-scope="${esc(scope)}"><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="3"/>${holdBar}${icons}<text class="fl-title" x="${s.x + 10}" y="${s.y + (s.h > 50 ? 25 : 21)}">${esc(s.title)}</text><text class="fl-sub" x="${s.x + 10}" y="${s.y + (s.h > 50 ? 42 : 37)}">${esc(s.sub)}</text></g>`;
   }).join("\n");
   const pipes = FLOOR_PIPES.map((p) => `<path class="fl-pipe${p.cls ? ` ${p.cls}` : ""}" d="${p.d}" data-read="${p.read.join(",")}" data-write="${p.write.join(",")}" marker-end="url(#fl-arr)"/>`).join("\n");
-  return `<div class="loop" role="region" aria-label="Mock software factory floor"><div class="loop-head"><p class="loop-status">Click any station to trace its inputs and outputs and open its chain.</p><div class="loop-key" aria-hidden="true"><span class="r"><i></i>Inputs</span><span class="w"><i></i>Outputs</span></div></div><div class="loop-scroll"><svg class="floor" viewBox="0 0 1060 426" role="img" aria-label="Mock software factory showing external inputs on the left, internal agent stations and feedback loops, and shipped releases on the right"><defs><marker id="fl-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1 1.5L7 4L1 6.5z" fill="context-stroke"/></marker></defs><rect class="fl-wall" x="172" y="36" width="724" height="380" rx="4"/><text class="fl-label" x="176" y="30">SOFTWARE FACTORY</text><text class="fl-label fl-mid" x="530" y="13">LIVE OPS FEEDBACK</text><text class="fl-label" x="10" y="54">INPUTS</text><text class="fl-label" x="922" y="78">OUTPUT</text><text class="fl-label" x="204" y="401">AUDIT &amp; IMPROVEMENT LOOP</text><g class="fl-pipes">\n${pipes}\n</g><g class="fl-nodes">\n${nodes}\n</g><g class="fl-stations">\n${stations}\n</g></svg></div></div>`;
+  const keyIcon = (k) => `<svg class="fl-key-ic" viewBox="0 0 14 14" aria-hidden="true">${GLYPH[k]}</svg>`;
+  return `<div class="loop" role="region" aria-label="Mock software factory floor"><div class="loop-head"><p class="loop-status">Click any station to trace its inputs and outputs and open its chain.</p><div class="loop-key" aria-hidden="true"><span class="r"><i></i>Inputs</span><span class="w"><i></i>Outputs</span><span>${keyIcon("agent")}Agent</span><span>${keyIcon("human")}Human</span></div></div><div class="loop-scroll"><svg class="floor" viewBox="0 0 1060 426" role="img" aria-label="Mock software factory showing external inputs on the left, internal agent stations and feedback loops, and shipped releases on the right"><defs><marker id="fl-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1 1.5L7 4L1 6.5z" fill="context-stroke"/></marker></defs><rect class="fl-wall" x="172" y="36" width="724" height="380" rx="4"/><text class="fl-label" x="176" y="30">SOFTWARE FACTORY</text><text class="fl-label fl-mid" x="530" y="13">LIVE OPS FEEDBACK</text><text class="fl-label" x="10" y="54">INPUTS</text><text class="fl-label" x="922" y="78">OUTPUT</text><text class="fl-label" x="204" y="401">AUDIT &amp; IMPROVEMENT LOOP</text><g class="fl-pipes">\n${pipes}\n</g><g class="fl-nodes">\n${nodes}\n</g><g class="fl-stations">\n${stations}\n</g></svg></div></div>`;
 }
 

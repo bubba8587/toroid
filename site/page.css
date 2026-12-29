@@ -80,10 +80,11 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .loop { display: grid; gap: .9rem; margin: 1.2rem 0 2rem; padding: 1.1rem 1.25rem 1.25rem; background: var(--paper); border: 2px solid var(--ink); }
 .loop-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1.4rem; }
 .loop-status { max-width: none; color: var(--soft); }
-.loop-key { display: flex; gap: 1.1rem; color: var(--soft); flex: none; }
-.loop-key span { display: inline-flex; align-items: center; gap: .45rem; }
-.loop-key i { display: inline-block; width: 20px; height: 2.5px; background: var(--ink); }
+.loop-key { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; color: var(--soft); flex: none; }
+.loop-key span { display: inline-flex; align-items: center; gap: .4rem; }
+.loop-key i { display: inline-block; width: 18px; height: 2.5px; background: var(--ink); }
 .loop-key .w i { background: var(--amber); }
+.fl-key-ic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .loop-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .floor { display: block; width: 100%; min-width: 720px; height: auto; }
 .fl-wall { fill: none; stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 6 4; }
@@ -99,12 +100,14 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .fl-node.out rect { stroke: var(--amber); stroke-width: 2.2; }
 .fl-title { font: 750 12.5px/1 Atkinson, system-ui, sans-serif; fill: var(--ink); letter-spacing: -.015em; pointer-events: none; }
 .fl-sub { font: 500 10px/1 Atkinson Mono, ui-monospace, monospace; fill: var(--soft); letter-spacing: -.01em; pointer-events: none; }
+.fl-glyph { fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 .fl-station { cursor: pointer; outline: none; }
-.fl-station rect { fill: var(--paper); stroke: var(--ink); stroke-width: 2; transition: fill .12s, stroke .12s, opacity .12s; }
+.fl-station > rect { fill: var(--paper); stroke: var(--ink); stroke-width: 2; transition: fill .12s, stroke .12s, opacity .12s; }
 .fl-station .fl-hold { stroke: var(--amber); stroke-width: 3; stroke-linecap: round; }
-.fl-station:hover rect, .fl-station:focus-visible rect { stroke: var(--amber); }
-.fl-station.active rect { fill: var(--amber); stroke: var(--ink); }
+.fl-station:hover > rect, .fl-station:focus-visible > rect { stroke: var(--amber); }
+.fl-station.active > rect { fill: var(--amber); stroke: var(--ink); }
 .fl-station.active .fl-title, .fl-station.active .fl-sub { fill: #121212; }
+.fl-station.active .fl-glyph { stroke: #121212; }
 .fl-station.active .fl-hold { stroke: #121212; }
 .loop.tracing .fl-pipe { opacity: .16; }
 .loop.tracing .fl-pipe.is-read { opacity: 1; stroke: var(--ink); stroke-width: 2.4; }
