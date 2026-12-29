@@ -1,10 +1,10 @@
 {
   "title": "The factory",
   "status": "Draft: agent-made, unratified",
-  "text": "The areas, processes, and two hard rules above define the logical building blocks. Turning them into a real operation means mapping those blocks to your people, computers, budgets, and compliance requirements—using established operations standards so your team can run the system and improve it continuously.",
+  "text": "The areas, processes and hard rules above are the logical model. Running a factory means mapping them onto your people, computers, budgets and obligations so you can operate the work, measure it and improve it.",
   "resources": {
     "title": "Scarce resources",
-    "text": "Six scarce resources constrain a software factory, mapping onto ISA-95’s model of material (files), equipment (computers), and personnel (attention), alongside context, budget, and calendar time.",
+    "text": "Six scarce resources limit a software factory: material (files), equipment (computers) and personnel (attention) from ISA-95, plus context, money and time.",
     "link": {
       "name": "ISA-95",
       "url": "https://en.wikipedia.org/wiki/ANSI/ISA-95"
@@ -12,7 +12,7 @@
     "items": [
       {
         "name": "Files",
-        "text": "Only one process can edit a file at a time. Even when multiple runs edit copies concurrently, they still converge on a single merge."
+        "text": "Only one process can edit a file at a time. Parallel runs on separate copies still meet at one merge."
       },
       {
         "name": "Computers",
@@ -20,19 +20,19 @@
       },
       {
         "name": "Attention",
-        "text": "Human attention is bounded by your workforce and hours in a day, especially for judgment, sign-off, and anything only a named person may Decide or Ratify."
+        "text": "Human attention is fixed by your team’s size and hours, especially for judgment, sign-off and anything only a person may Decide or Ratify."
       },
       {
         "name": "Context",
-        "text": "A single agent run holds only so much working memory before token costs climb across turns and accuracy drops."
+        "text": "One agent run holds only so much working memory before costs climb and accuracy drops."
       },
       {
         "name": "Money",
-        "text": "Operating budget across token agreements, cloud compute, dependencies, and staff—split between fixed capacity already paid for, like owned hardware and flat-rate plans, and metered usage up to a spend cap."
+        "text": "Spend across tokens, cloud compute, dependencies and staff. Fixed capacity (owned hardware, flat-rate plans) is already paid for; metered usage runs up to a cap."
       },
       {
         "name": "Time",
-        "text": "Calendar delivery time across active execution, queue waits, and approvals."
+        "text": "Wall-clock time from request to delivery, including execution, queue waits and approvals."
       }
     ]
   },
@@ -41,23 +41,23 @@
     "items": [
       {
         "name": "Pre-release rework is cheap",
-        "text": "A defective physical part is scrapped; defective code is patched. Until code ships or touches live data, catching a defect slightly later costs little more than catching it inline—so reserve inline hold points for irreversible or regulated steps, and run slower Tests and Reviews off-line."
+        "text": "A bad physical part is scrapped; bad code is patched. Until code ships or touches live data, catching a bug a step later costs little more than catching it inline. Save inline hold points for irreversible or regulated steps, and run slower Tests and Reviews offline."
       },
       {
-        "name": "Agent capacity scales on demand with tokens",
-        "text": "Physical plants staff fixed shifts, so idle operators are waste. In a software factory, idle agents cost nothing—optimize for human attention, owned computers, and flat-rate quotas, and run parallel agents wherever file ownership doesn’t overlap."
+        "name": "Agent capacity scales on demand",
+        "text": "Physical plants staff fixed shifts, so idle operators are waste. Idle agents cost nothing. Optimize for human attention, owned computers and flat-rate quotas, and run agents in parallel wherever their files don’t overlap."
       }
     ]
   },
   "implementing": {
     "title": "Implementing Toroid for your business",
-    "text": "Following ISA-88, logical process chains stay separate from your org chart, hardware, and budgets—the same chain runs in a solo shop or a regulated enterprise by changing how it’s configured in the Playbook.",
+    "text": "Following ISA-88, logical chains stay separate from your org chart, hardware and budgets. The same chain runs in a solo shop or a regulated company by changing its Playbook configuration.",
     "link": {
       "name": "ISA-88",
       "url": "https://en.wikipedia.org/wiki/ISA-88"
     },
     "guide": {
-      "text": "Walk through the Setup guide to inventory your inputs, map your repository into file cells, and draft your Playbook.",
+      "text": "Use the Setup guide to list your inputs, group your repository into file cells and draft your Playbook.",
       "name": "Setup guide",
       "html": "setup.html",
       "md": "setup.md"
@@ -65,15 +65,15 @@
     "items": [
       {
         "name": "Map your inputs into the Playbook",
-        "text": "Start from what you actually have and owe: people and approval authority, owned and cloud computers, token and compute spend agreements, compliance obligations, and business priorities. Those inputs determine your file cells, model and computer schedules, hold points, and Segregation of Duties."
+        "text": "Start from what you have and what you must meet: people and authority, owned and cloud computers, spend agreements, compliance rules and business priorities. Those inputs set your file cells, computer and model schedules, hold points and Segregation of Duties."
       },
       {
         "name": "Cover all four operations from ISA-95 Part 3",
-        "text": "Balance chains across Production (features, fixes, specs), Quality (off-line Tests, independent Review, and Audit), Maintenance (Dependencies, builds, tools, and poka-yoke guardrails), and Inventory (Queue Triage, context kitting, and Docs)."
+        "text": "Balance chains across Production (features, fixes, Specs), Quality (offline Tests, independent Review and Audit), Maintenance (Dependencies, Builds and releases, Tools/scripts and mistake-proofing), and Inventory (Queue Triage, context preparation and Docs)."
       },
       {
-        "name": "Make software observable for continuous improvement",
-        "text": "Ad-hoc AI coding is a black box—you can’t apply Lean, Theory of Constraints, or DMAIC to work you can’t measure. Because every step in Toroid is a named process, logging run timings, rework, and spend gives Audit real data to inspect and feeds concrete improvement items and testable predictions into the Queue."
+        "name": "Make the work observable",
+        "text": "Ad-hoc AI coding is a black box, and you can’t improve work you can’t measure. Because every step in Toroid is a named process, logging timings, rework and spend gives Audit real data and feeds testable improvements into the Queue."
       }
     ]
   },
@@ -81,20 +81,20 @@
     "title": "What this enables",
     "items": [
       {
-        "name": "Parallel output with fewer merge conflicts",
-        "text": "Partitioning work into file cells lets concurrent agents work on separate areas without constantly colliding on the same files."
+        "name": "Parallel work with fewer conflicts",
+        "text": "Grouping files into cells lets agents work in parallel without colliding on the same files."
       },
       {
         "name": "Better use of fixed capacity",
-        "text": "Saturating owned computers and flat-rate plans before metered APIs, sizing models to step difficulty, and keeping startup context small via SMED and kitting reduce unnecessary metered spend."
+        "text": "Using owned computers and flat-rate plans before metered APIs, matching model size to step difficulty and keeping startup context small cut avoidable spend."
       },
       {
         "name": "Faster feedback without skipping safeguards",
-        "text": "Off-line checks keep frontline work from waiting on slow test suites while inline hold points guard releases, live data, and compliance checks."
+        "text": "Offline checks keep daily work moving past slow test suites, while inline hold points still guard releases, live data and compliance."
       },
       {
-        "name": "Reusable operational improvements",
-        "text": "Encoding root-cause fixes into tests, hooks, and the Playbook (Kaizen and poka-yoke) lets future runs benefit from past lessons instead of repeating the same mistakes."
+        "name": "Improvements that stick",
+        "text": "Turning root-cause fixes into Tests, hooks and Playbook rules keeps future runs from hitting the same failure twice."
       }
     ]
   }

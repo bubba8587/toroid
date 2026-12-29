@@ -16,16 +16,16 @@ Because the published ISO/ISA standards are paywalled, this section relies on pu
 | File-ownership cells, pull buffers, and kitting | [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing), [Kanban](https://en.wikipedia.org/wiki/Kanban) |
 | Fixed vs. metered capacity, finite-capacity scheduling, lights-out runs | [Base load](https://en.wikipedia.org/wiki/Base_load), [Finite-capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/), [Lights-out manufacturing](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)) |
 | Independent approval and solo compensating controls | [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties), [Compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/) |
-| Risk-weighted verification, mandatory gates, off-line checks, and adaptive inspection | [FMEA](https://asq.org/quality-resources/fmea), [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [ISO 2859-1:2026](https://www.iso.org/standard/2859-1) |
+| Risk-weighted verification, mandatory gates, offline checks and adaptive inspection | [FMEA](https://asq.org/quality-resources/fmea), [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Offline inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [ISO 2859-1:2026](https://www.iso.org/standard/2859-1) |
 
 ## Trials
 
-- **Setup guide trial (Solenoid, 2026-12-28):** Running the starter prompt with a fresh agent inside [Solenoid](https://github.com/bubba8587/solenoid) surfaced eight concrete improvements—closing the improvement loop after logging, adding direct URLs to Toroid’s files, tightening the “same base chain” and test-gate wording, clarifying `Ratify` vs. release approval, keeping raw run logs out of `Queue`/`Audit`, enforcing Hard Rule 1 provenance labels and per-process rules on drafted Playbooks, clarifying how to find monuments and cells, and grounding the expected outcomes—all incorporated into the current draft.
-- Earlier paper trials of prior drafts remain in git history. Production telemetry from full live rollouts will be added as projects adopt the guide.
+- **Setup guide trial (Solenoid, 2026-12-28):** Running the starter prompt with a fresh agent in [Solenoid](https://github.com/bubba8587/solenoid) turned up eight fixes, all now in the draft: closing the improvement loop after logging; adding direct URLs to Toroid’s files; tightening the “same base chain” and test-gate wording; separating `Ratify` from release approval; keeping raw run logs out of `Queue` and `Audit`; enforcing Hard Rule 1 provenance rules on drafted Playbooks; clarifying how to find monuments and cells; and grounding the expected outcomes.
+- Earlier paper trials remain in git history. Telemetry from live rollouts will be added as projects adopt the guide.
 
 ## Baseline measurements (Solenoid)
 
-Single-project, single-day telemetry from [Solenoid](https://github.com/bubba8587/solenoid) (2026-12-28), showing that startup overhead, file contention, and inspection cost can be measured directly. **Exact numbers are project-specific and not general constants.**
+One day of telemetry from [Solenoid](https://github.com/bubba8587/solenoid) (2026-12-28), showing that startup overhead, file contention and inspection cost can be measured directly. **These numbers are specific to that project, not general constants.**
 
 **Weighted tokens** (illustrative pricing ratio): cache write = 1.25, cache read = 0.1, output = 5, uncached input = 1. Substitute your provider’s rates.
 
@@ -43,31 +43,31 @@ Single-project, single-day telemetry from [Solenoid](https://github.com/bubba858
 | Clear, worldbuilding | 11 | 16 | 63k → 199k | 539k | 533k | 32% | 54% | 14% |
 | Clear, performance | 4 | 14 | 63k → 160k | 425k | 422k | 38% | 46% | 16% |
 
-This formula decomposes completed runs after the fact; it does not predict turn count or output volume in advance. Starting at 16k instead of 61k–68k would reduce weighted cost by 24%–28% on the smaller runs assuming identical turns, though the second Triage run still cost more overall because it took more turns and wrote more output.
+This formula breaks down completed runs after the fact; it does not predict turn count or output size. Starting at 16k instead of 61k–68k cuts weighted cost by 24%–28% on the smaller runs for the same turn count, though the second Triage run still cost more overall because it took more turns and wrote more output.
 
 ### Supporting observations
 
 | Pattern | Observation |
 |---|---|
-| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; between cells drawn from the same window, 13% did (needs out-of-sample next-month validation). |
-| Monument | One generated binary/compiled file appeared in 22% of commits and could not be auto-merged by git. |
-| Context degradation | A single run asked to triage and verify 249 items skipped entire sections. |
-| SMED (startup stripping) | Restricting an agent to its chain’s toolset reduced initial context from 61k–68k tokens to 16k tokens. |
-| Kanban / kitting | A deterministic pre-filter narrowed 249 Queue items to 50 candidates while retaining all 3 confirmed completed items. |
-| Off-line inspection | In one long session, test turns accounted for at most 32% of weighted token cost and 48% of tool wait time (upper bound: mixed turns counted whole); 43 runs caught 5 real defects. |
+| Cellular manufacturing | 31% of adjacent commit pairs over one month shared a file; across cells drawn from that same window, 13% did (needs out-of-sample validation next month). |
+| Monument | One compiled file appeared in 22% of commits and could not be auto-merged by git. |
+| Context degradation | A single run asked to triage and check 249 items skipped whole sections. |
+| SMED (startup stripping) | Restricting an agent to its chain’s toolset cut starting context from 61k–68k tokens to 16k tokens. |
+| Kanban / kitting | A deterministic pre-filter narrowed 249 Queue items to 50 candidates while keeping all 3 confirmed completed items. |
+| Offline inspection | In one long session, test turns made up at most 32% of weighted token cost and 48% of tool wait time (upper bound: mixed turns counted whole); 43 runs caught 5 real defects. |
 | Cheap rework | [Empirical study of 171 software projects](https://arxiv.org/abs/1609.04886) found no consistent increase in fix effort when defects were resolved later. |
 
-### Off-line inspection break-even
+### Offline inspection break-even
 
-On those seven runs, 18 test turns averaged ~20k weighted tokens each (~60k per job at 3 inline test turns). Comparing inline testing against deferred repair depends on the *incremental* cost of spawning a repair run (setup + re-learning):
+On those seven runs, 18 test turns averaged ~20k weighted tokens each (~60k per job at 3 inline test turns). Whether offline testing saves tokens depends on the *incremental* cost of a later repair run (setup plus re-learning):
 
-| Incremental late-repair cost | Off-line inspection saves tokens when defect rate is below |
+| Incremental repair cost | Offline inspection saves tokens when defect rate is below |
 |---|---|
 | < 60k | Always |
 | 150k | 40% (2 in 5 jobs) |
 | 425k (full small run) | 14% (1 in 7 jobs) |
 
-Wall-clock latency favors off-line inspection even more strongly because frontline runs do not block waiting on test execution.
+Wall-clock time favors offline inspection even more, since frontline runs don’t wait on test suites.
 
 ## Open questions for the core framework
 

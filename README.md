@@ -6,7 +6,7 @@ Toroid is an effort to break down the nebulous concept of “software factories�
 
 [bubba8587.github.io/toroid](https://bubba8587.github.io/toroid/)
 
-A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true—such as Decisions, the Playbook, Specs and UX/User Flow); others hold function (what implements and checks it—such as Functional code and Tests).
+A software project breaks into 13 areas. They’re a map, not a staff list: humans move their focus between them, and agents can walk from one to another during a job. Each area has its own owner, rules and scheduled automations, recorded in the Playbook. Some areas hold intent (what should be true, such as Decisions, the Playbook, Specs and UX/User Flow); others hold function (what implements and checks it, such as Functional code and Tests).
 
 | # | Area | Owns | For example |
 |---|---|---|---|
@@ -24,11 +24,11 @@ A software project breaks into 13 areas. They’re a map, not a staff list: huma
 | 12 | Docs | Recorded information that doesn’t live elsewhere | Research, background, how-tos |
 | 13 | Queue | Actionable content | Features, bugs, testable predictions |
 
-Toroid recommends [Decision Tree Engineering (DTE)](https://github.com/bubba8587/decision-tree-engineering) to structure hierarchical decisions. It includes the Python tools you can vendor into your repo.
+Toroid recommends [Decision Tree Engineering (DTE)](https://github.com/bubba8587/decision-tree-engineering) for hierarchical decisions. It includes Python tools you can vendor into your repo.
 
 ## Operations and usage
 
-This software factory framework is intended for building and maintaining software products. It does not cover those products’ deployment, service or other aspects of live operations. Your operations should send any relevant items to the factory’s Queue or Docs areas.
+Toroid is for building and maintaining software products. It does not cover deployment, service or other live operations. Your live operations should send relevant items to the factory’s Queue or Docs areas.
 
 ## Processes
 
@@ -156,7 +156,7 @@ A child form is a process with a preset configuration.
 
 **Artifacts carry provenance labels, and every process must define how it handles provenance.**
 
-An artifact is any item in an area. Each carries a provenance label (agent, human, or outside source—any of which can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
+An artifact is any item in an area. Each carries a provenance label (agent, human or outside source; any can be human-ratified or not). Granularity is set in the Playbook, defaulting to whole-file provenance.
 
 **Your Playbook must define your ratification rules.**
 
@@ -172,22 +172,22 @@ A process chain is a trigger and a sequence of processes, each with its areas an
 
 | Process | Areas | Config |
 |---|---|---|
-| Observe | Dependencies, Functional code, Tests | Check installed packages, usage, and current test results |
-| Search | Decisions, Specs, Queue | Check version pins, upgrade policies, and open items |
+| Observe | Dependencies, Functional code, Tests | Installed packages, usage and current test results |
+| Search | Decisions, Specs, Queue | Version pins, upgrade policies and open items |
 | Ponder, Predict | Dependencies | Compare alternatives, predict what breaks |
 | Decide | Dependencies | Agent: minor versions, unused packages |
 | Add, Revise | Queue | Anything needing a human Decide. Ends the chain for that item |
 | Add, Prune, Deduplicate, Replace | Dependencies | Only what the agent Decided |
 | Fix | Functional code | Limited to what the change broke |
 | Revert | Dependencies, Functional code | Any update whose Fix would change how the product behaves |
-| Observe | Dependencies, Functional code, Tests | It installs, builds and runs, and what the tests say now |
+| Observe | Dependencies, Functional code, Tests | Confirm it installs, builds and runs, and check current test results |
 | Review | Functional code, Tests, Specs | Confirm the update matches policies and all checks pass |
 | Add, Revise | Queue | What was updated, what was held back and why |
 
 **Upgrade branch**
 
-- **Observe:** a newer version exists, and has been public for at least a week
-- **Search:** Decisions, Specs for any pin or rule on this dependency
+- **Observe:** a newer version exists and has been public for at least a week
+- **Search:** Decisions and Specs for any pin or rule on this dependency
 - **Ponder:** its release notes, for anything that affects the project
 - **Upgrade:** on a trial copy
 - **Observe:** Proven tests still pass
@@ -210,7 +210,7 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Add | Tests | The check that would have caught it |
 | Fix | Functional code | Cites the decision it serves |
 | Observe | Functional code, Tests | The bug is gone, and the new test fails without the Fix |
-| Review | Functional code, Tests, Specs | Checks the fix and new test against the governing ring and its parent |
+| Review | Functional code, Tests, Specs | Check the fix and new test against the governing ring and its parent |
 | Revise | Queue | Close the item |
 
 ### Intent agent, using DTE
@@ -224,12 +224,12 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 | Add, Revise | Queue | Anything above Ring C, or human-ratified, needs a human. Ends the chain |
 | Add, Revise, Replace | Decisions, Specs | Records who decided |
 | Observe | Decisions, Specs | The changed intent as it now stands, and everything the change affects |
-| Review | Decisions, Specs | It agrees with its parents, and nothing it affects still says otherwise |
+| Review | Decisions, Specs | Confirm the change agrees with its parents and nothing it affects contradicts it |
 | Add | Queue | The function work this creates |
 | Revise | Queue | Close the DTE inbox item |
 
 ## The factory
 
-*Draft: agent-made, unratified.* The areas, processes, and two hard rules above define the logical building blocks. Turning them into a real operation means mapping those blocks to your people, computers, budgets, and compliance requirements—using established operations standards so your team can run the system and improve it continuously.
+*Draft: agent-made, unratified.* The areas, processes and hard rules above are the logical model. Running a factory means mapping them onto your people, computers, budgets and obligations so you can operate the work, measure it and improve it.
 
 [Read it here](layer-2.md) · [Setup guide](setup.md)
