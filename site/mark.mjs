@@ -48,7 +48,7 @@ export const source = () => ring("source", "source");
 export const ring = (kind, id = "ring") => `<svg class="ring ${kind}" viewBox="0 0 94 94" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 /** One coil of a straight winding: exactly one pitch wide, so it repeats into a coil of any length. */
-export const coilTile = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.284 0 4.239 9.697" preserveAspectRatio="none"><path fill="#f5590a" d="${COIL}"/></svg>`;
+export const coilTile = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.284 0 4.239 9.697" preserveAspectRatio="none"><path d="${COIL}"/></svg>`;
 
 /** The wordmark. One wire runs over the letters and one behind them, `tail` units past the last. */
 export function wordmark({ alone = false, tail = 110 } = {}) {

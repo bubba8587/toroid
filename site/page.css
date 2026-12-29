@@ -3,6 +3,10 @@
 :root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
 :root:not([data-theme]) { color-scheme: light dark; }
 :root { --paper: light-dark(#fafafa, #121212); --dot: light-dark(#ebebeb, #1f1f1f); --ink: light-dark(#1a1a1a, #ededed); --soft: light-dark(#626262, #a3a3a3); --faint: light-dark(#c9c9c9, #4b4b4b); --amber: #f5590a; }
+/* The same orange at full strength on screens that report wide color. Chrome on such a phone draws every page in P3, which
+   tames the hex above to its true sRGB look. Where Chrome is told the screen is plain sRGB but the panel is wider, as on the
+   author's desktop, the hex is stretched to this very color, so the two match. */
+@media (color-gamut: p3) { :root { --amber: color(display-p3 .961 .349 .039); } }
 * { box-sizing: border-box; }
 html { font-size: 93.75%; scroll-padding-top: 2.6rem; scroll-behavior: smooth; overflow-x: clip; background: var(--paper) radial-gradient(circle, var(--dot) 1.2px, #0000 1.7px) 0 0 / 32px 32px; }
 body { margin: 0 auto; max-width: 1240px; padding: 0 clamp(1.25rem, 4.5vw, 3.1rem); display: grid; gap: clamp(4.03rem, 9.92vh, 6.51rem); color: var(--ink); font: 400 1.0625rem/1.5 Atkinson, system-ui, sans-serif; }
@@ -112,7 +116,7 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 /* copper: rods wound once per process, and the ring at every size but the tab's */
 ::selection { background: var(--amber); color: #121212; } li::marker { color: var(--amber); }
 .rod { height: 26px; background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat; }
-.rod i { display: block; height: 100%; width: calc(var(--loops) * 11.36px + 14px); background: url("COIL_TILE") 7px 0 / 11.36px 100% repeat-x content-box, linear-gradient(light-dark(#1a1a1a, #2c2c2c) 0 0) center / 100% 75.5% no-repeat; background-clip: content-box, border-box; padding: 0 7px; background-origin: content-box, border-box; background-position: 0 0, center; }
+.rod i { display: block; height: 100%; width: calc(var(--loops) * 11.36px + 14px); background: linear-gradient(light-dark(#1a1a1a, #2c2c2c) 0 0) center / 100% 75.5% no-repeat; padding: 0 7px; } .rod i::before { content: ""; display: block; height: 100%; background: var(--amber); mask: url("COIL_TILE") 0 0 / 11.36px 100% repeat-x; }
 .ring { display: block; overflow: visible; } .ring .core, .core { stroke: var(--core, light-dark(var(--ink), var(--paper))); } .copper { fill: var(--amber); }
 .cables { z-index: 0; } .stop { z-index: 1; } .cables.front { z-index: 2; }
 .source { position: absolute; --size: 50px; width: var(--size); height: var(--size); left: calc(9px - var(--size) / 2); top: calc(9px - var(--size) / 2); }
