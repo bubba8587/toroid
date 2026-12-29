@@ -16,7 +16,7 @@
       },
       {
         "name": "Computers",
-        "text": "AI agents, test suites, builds, and running programs are constrained by the hardware you own locally or rent via cloud runners."
+        "text": "AI agents, builds, test suites and running programs are limited by the local hardware you own and the cloud runners you rent."
       },
       {
         "name": "Attention",

@@ -9,7 +9,7 @@ The areas, processes and hard rules above are the logical model. Running a facto
 Six scarce resources limit a software factory: material (files), equipment (computers) and personnel (attention) from [ISA-95](https://en.wikipedia.org/wiki/ANSI/ISA-95), plus context, money and time.
 
 - **Files.** Only one process can edit a file at a time. Parallel runs on separate copies still meet at one merge.
-- **Computers.** AI agents, test suites, builds, and running programs are constrained by the hardware you own locally or rent via cloud runners.
+- **Computers.** AI agents, builds, test suites and running programs are limited by the local hardware you own and the cloud runners you rent.
 - **Attention.** Human attention is fixed by your team’s size and hours, especially for judgment, sign-off and anything only a person may Decide or Ratify.
 - **Context.** One agent run holds only so much working memory before costs climb and accuracy drops.
 - **Money.** Spend across tokens, cloud compute, dependencies and staff. Fixed capacity (owned hardware, flat-rate plans) is already paid for; metered usage runs up to a cap.

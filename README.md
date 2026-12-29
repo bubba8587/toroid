@@ -2,7 +2,7 @@
 
 **A logical framework for software factories**
 
-Toroid is an effort to break down the nebulous concept of “software factories” into 13 areas and 11 distinct processes for you to chain together for your own creations.
+Toroid is an effort to break down the nebulous concept of “software factories” into 13 areas and 11 distinct processes you can chain together for your own creations.
 
 [bubba8587.github.io/toroid](https://bubba8587.github.io/toroid/)
 

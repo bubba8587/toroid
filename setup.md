@@ -21,19 +21,19 @@ Record what you actually have, owe, and care about before configuring any chain.
 
 Before running agents in parallel, inspect 30 to 90 days of non-merge commit history (skipping bulk formatting or rename commits) so file ownership reflects real day-to-day changes.
 
-- **Find and remove monuments.** Flag files that keep turning up across otherwise unrelated commits—such as lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file.
+- **Find and remove monuments.** Flag files that keep turning up across otherwise unrelated commits, such as lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file.
 - **Draw file cells.** Set monuments aside, then group files that usually change together into cells. Give each cell its own Queue lane with one editing run at a time, and set a fixed lock order for multi-cell work.
-- **Separate intent from function.** Establish where Decisions, Specs, UX/User Flow, and Playbook live versus Functional code and Tests. Consider Decision Tree Engineering (DTE) for hierarchical decisions, and keep each Revise scoped to one side at a time.
+- **Separate intent from function.** Establish where intent lives (Decisions, Specs, UX/User Flow, and Playbook) versus function (Functional code and Tests). Consider Decision Tree Engineering (DTE) for hierarchical decisions, and scope each Revise to one side at a time.
 
 ## 3. Draft your Playbook
 
-Capture your shared operating rules in one place before turning on automated chains. If an agent drafts the Playbook, mark it unratified agent-made until a human Ratifies it.
+Capture your shared operating rules in one place before turning on automated chains. If an agent drafts the Playbook, mark it agent-made and unratified until a human Ratifies it.
 
 - **Provenance & ratification:** Cover both hard rules: set provenance granularity (whole-file by default), state how every process handles provenance, and define who may Ratify, how ratification is recorded and what it locks to agents.
 - **Area owners & decision scope:** Name an owner for each of the 13 areas. State which bounded, reversible Decides an agent may make and which must go to the Queue for a human.
 - **Cells & least privilege:** Record each cell’s files, the lock order for multi-cell work and least-privilege access: every run gets only the paths, secrets, computers and network access its processes need.
 - **Computers, models & budgets:** Put shared hardware on one schedule. Fill owned computers and flat-rate plans before metered APIs, run unattended work overnight and match model tiers to process difficulty.
-- **Quality gates & fault response:** Place inline hold points on irreversible releases, live data, and compliance gates. Run slower Tests and Reviews offline. Weight verification depth by failure impact (FMEA), tighten or pause chains on repeated failures (ISO 2859-1 switching rules), and define what halts and who gets notified on faults (Andon).
+- **Quality gates & fault response:** Put inline hold points on irreversible releases, live data, and compliance gates, and run slower Tests and Reviews offline. Scale checking depth to failure impact (FMEA), tighten or pause chains on repeated failures (ISO 2859-1 switching rules), and state what halts and who gets notified on faults (Andon).
 
 ## 4. Cover all four operations
 
@@ -564,6 +564,6 @@ Hand this prompt to an agent in your repository to draft your first Playbook:
 ```text
 Read Toroid’s framework and setup guide at https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json and setup.json in https://github.com/bubba8587/toroid), then set up this repository:
 1. Inspect the last 60 days of non-merge git log (skipping bulk formatting or rename commits). Flag monuments (files that keep turning up in unrelated commits, including generated files and lockfiles), set them aside, and group files that usually change together into candidate cells.
-2. Interview me for the six Step 1 inputs: people and authority, computers, money and spend, obligations, work and cadence, and business priorities. Do not guess missing inputs.
+2. Interview me for the six Step 1 inputs: people & authority, computers, money & spend agreements, obligations, work & cadence, and business priorities. Do not guess missing inputs.
 3. Draft PLAYBOOK.md, marked agent-made and unratified until a human Ratifies it. Define provenance granularity, how every process handles provenance, ratification rules, owners for all 13 areas, file cells, computer and model schedules, hold points, offline checks, initial chains across Production, Quality, Maintenance and Inventory, and a run log in Docs with a regular improvement loop (find the bottleneck, change one setting at a time, check the prediction and revert if worse).
 ```
