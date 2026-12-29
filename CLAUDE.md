@@ -15,3 +15,7 @@ Each push to `develop` deploys the site, and that is where the author looks, so 
 - For anything visual, LOOK at what you changed, then look again at the whole picture for overlaps and cut-off text.
   Check light, dark and phone width.
 - If the author says they're looking at their own machine, commit freely and don't push until told.
+
+## Look
+- The author prefers smaller and denser (2026-12-29): type stays one size on every desktop width, and a wider screen gets
+  more columns, not bigger text.

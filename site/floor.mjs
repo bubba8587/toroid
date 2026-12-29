@@ -8,12 +8,12 @@ const GLYPH = {
 };
 // Each agent is [name in setup.json, short name, the areas it is there for, x in its room, width].
 export const ROOMS = [
-  { name: "Intake", areas: ["Queue"], agents: [["Triage agent", "Triage", ["Queue"], 0, 76]] },
+  { name: "Intake", areas: ["Queue"], agents: [["Triage agent", "Triage", ["Queue"], 2, 72]] },
   { name: "Plan", areas: ["Playbook", "Decisions", "Specs", "UX/User Flow"], agents: [["Intent agent, using DTE", "Intent", ["Decisions", "Specs"], 90, 136]] },
   { name: "Build", areas: ["Tools/scripts", "Functional code", "Pure Visuals", "Dependencies"], agents: [
     ["Feature agent", "Feature", ["Functional code"], 0, 102], ["Fix agent, using Decision Tree Engineering (DTE)", "Fix", ["Functional code"], 110, 90], ["Dependencies agent", "Dependencies", ["Dependencies"], 208, 108]] },
-  { name: "Check", areas: ["Tests", "Docs", "Audit"], agents: [["Tests agent", "Tests", ["Tests"], 0, 76], ["Docs agent", "Docs", ["Docs"], 80, 76], ["Audit agent", "Audit", ["Audit"], 160, 76]] },
-  { name: "Ship", areas: ["Builds and releases"], agents: [["Release agent", "Release", ["Builds and releases"], 0, 76]] },
+  { name: "Check", areas: ["Tests", "Docs", "Audit"], agents: [["Tests agent", "Tests", ["Tests"], 2, 72], ["Docs agent", "Docs", ["Docs"], 82, 72], ["Audit agent", "Audit", ["Audit"], 162, 72]] },
+  { name: "Ship", areas: ["Builds and releases"], agents: [["Release agent", "Release", ["Builds and releases"], 2, 72]] },
 ];
 // What comes in from outside and goes back out, under the area it belongs to.
 const OUTSIDE = [
@@ -22,7 +22,7 @@ const OUTSIDE = [
   { under: "Dependencies", title: "Upstream", sub: "packages, tax rates", w: 146, side: 0 },
   { under: "Builds and releases", title: "Shipped product", sub: "in live use", w: 130, side: -1, out: true },
 ];
-const TILE = 76, PITCH = 80, PAD = 8, GAP = 20, TOP = 34, AGENT = 48, AGENT_H = 44,  AREA = 176, AREA_H = 72, END = 258, YARD = 300, YARD_H = 46, LOOP = 370;
+const TILE = 76, PITCH = 80, PAD = 8, GAP = 14, TOP = 34, AGENT = 48, AGENT_H = 44,  AREA = 176, AREA_H = 72, END = 258, YARD = 300, YARD_H = 46, LOOP = 370;
 const LINES = { "UX/User Flow": ["UX/", "User Flow"], "Tools/scripts": ["Tools/", "scripts"], "Functional code": ["Functional", "code"], "Pure Visuals": ["Pure", "Visuals"], "Builds and releases": ["Builds and", "releases"] };
 
 /** Each step of a chain as what it does to which areas. */
