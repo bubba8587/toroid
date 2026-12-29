@@ -82,7 +82,7 @@
     ]
   },
   "outcomes": {
-    "title": "What this enables",
+    "title": "What to aim for",
     "items": [
       {
         "name": "Parallel work with fewer conflicts",
@@ -90,7 +90,7 @@
       },
       {
         "name": "Better use of fixed capacity",
-        "text": "Using owned computers and flat-rate plans before metered APIs, matching model size to step difficulty and keeping startup context small cut avoidable spend."
+        "text": "Using owned computers and flat-rate plans before metered APIs, matching model size to step difficulty and keeping startup context small can cut avoidable spend."
       },
       {
         "name": "Faster feedback without skipping safeguards",
@@ -98,7 +98,7 @@
       },
       {
         "name": "Improvements that stick",
-        "text": "Turning root-cause fixes into Tests, hooks and Playbook rules keeps future runs from hitting the same failure twice."
+        "text": "Turning root-cause fixes into Tests, hooks and Playbook rules makes the same failure less likely in future runs."
       }
     ]
   }

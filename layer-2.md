@@ -30,9 +30,9 @@ Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay se
 
 Use the [Setup guide](setup.md) to list your inputs, group your repository into file cells and draft your Playbook.
 
-## What this enables
+## What to aim for
 
 - **Parallel work with fewer conflicts.** Grouping files into cells lets agents work in parallel without colliding on the same files.
-- **Better use of fixed capacity.** Using owned computers and flat-rate plans before metered APIs, matching model size to step difficulty and keeping startup context small cut avoidable spend.
+- **Better use of fixed capacity.** Using owned computers and flat-rate plans before metered APIs, matching model size to step difficulty and keeping startup context small can cut avoidable spend.
 - **Faster feedback without skipping safeguards.** Off-line checks keep daily work moving past slow test suites, while inline hold points still guard releases, live data and compliance.
-- **Improvements that stick.** Turning root-cause fixes into Tests, hooks and Playbook rules keeps future runs from hitting the same failure twice.
+- **Improvements that stick.** Turning root-cause fixes into Tests, hooks and Playbook rules makes the same failure less likely in future runs.
