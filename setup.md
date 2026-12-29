@@ -23,7 +23,7 @@ Before running agents in parallel, inspect 30 to 90 days of non-merge commit his
 
 - **Find and remove monuments.** Flag files that keep turning up across otherwise unrelated commits, such as lockfiles, barrel indexes, generated schemas, or compiled bundles. Split them or generate them at merge so unrelated runs stop queuing behind one file.
 - **Draw file cells.** Set monuments aside, then group files that usually change together into cells. Give each cell its own Queue lane with one editing run at a time, and set a fixed lock order for multi-cell work.
-- **Separate intent from function.** Establish where intent lives (Decisions, Specs, UX/User Flow, and Playbook) versus function (Functional code and Tests). Consider Decision Tree Engineering (DTE) for hierarchical decisions, and scope each Revise to one side at a time.
+- **Separate intent from function.** Establish where intent lives (Decisions, Specs, UX/User Flow, and Playbook) versus function (Functional code and Tests). Consider [Decision Tree Engineering (DTE)](https://github.com/bubba8587/decision-tree-engineering) for hierarchical decisions, and scope each Revise to one side at a time.
 
 ## 3. Draft your Playbook
 
@@ -37,7 +37,7 @@ Capture your shared operating rules in one place before turning on automated cha
 
 ## 4. Cover all four operations
 
-Following ISA-88, logical chains stay portable across teams and hardware while your Playbook supplies the local bindings. Following ISA-95 Part 3, cover all four operations so maintenance and quality keep pace with feature work.
+Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay portable across teams and hardware while your Playbook supplies the local bindings. Following ISA-95 Part 3, cover all four operations so maintenance and quality keep pace with feature work.
 
 - **Production.** Chains that change intent or code (such as the Fix and Intent agents). Scope each Revise to one side, cite the governing decision and send out-of-scope issues to the Queue instead of widening the run.
 - **Quality.** Offline Tests, independent Review (a fresh agent and context from whoever made the change) and Audit chains running often enough to stay close behind Production. Prove tests and reusable components once, then reuse them.
@@ -201,7 +201,7 @@ The hard rules
 
 <details><summary>Quality: <b>Tests agent</b></summary>
 
-**Trigger:** failing test run or CI check. **Scope:** Tests only. Never modifies Functional code
+**Trigger:** failing test run or CI check. **Scope:** Tests only; never modifies Functional code
 
 | Process | Areas | Config |
 |---|---|---|
@@ -213,7 +213,7 @@ The hard rules
 | Add | Queue | If it’s unclear which is wrong, file it for a human Decide with what was tried. Ends the chain for that item |
 | Decide | Tests | Agent: how to update a test Proven wrong against Specs |
 | Add, Revise, Prune | Tests | Add missing checks and update or Prune tests Proven wrong |
-| Observe | Tests | Each new or changed test passes, and fails when what it guards is broken; then the full suite once |
+| Observe | Tests | Each new or changed test passes, and fails when what it guards is broken; then run the full suite once |
 | Review | Tests, Specs | Confirm no updated test weakens coverage or relaxes a Spec |
 
 ```text
@@ -221,7 +221,7 @@ Run this process chain in order.
 
 Tests agent
 Trigger: failing test run or CI check
-Scope: Tests only. Never modifies Functional code
+Scope: Tests only; never modifies Functional code
 
 1. Observe (Tests): Which tests failed, since when and in which commits
 2. Search (Decisions, Specs, Queue): The governing Decision or Spec behind each failing test
@@ -231,7 +231,7 @@ Scope: Tests only. Never modifies Functional code
 6. Add (Queue): If it’s unclear which is wrong, file it for a human Decide with what was tried. Ends the chain for that item
 7. Decide (Tests): Agent: how to update a test Proven wrong against Specs
 8. Add, Revise, Prune (Tests): Add missing checks and update or Prune tests Proven wrong
-9. Observe (Tests): Each new or changed test passes, and fails when what it guards is broken; then the full suite once
+9. Observe (Tests): Each new or changed test passes, and fails when what it guards is broken; then run the full suite once
 10. Review (Tests, Specs): Confirm no updated test weakens coverage or relaxes a Spec
 
 Learn processes produce findings and change nothing, including provenance.
@@ -382,7 +382,7 @@ The hard rules
 
 <details><summary>Inventory: <b>Triage agent</b></summary>
 
-**Trigger:** schedule or uncategorized Queue batch. **Scope:** Routing and splitting open Queue items. Never implements them or judges completion
+**Trigger:** schedule or uncategorized Queue batch. **Scope:** Routing and splitting open Queue items; never implements them or judges completion
 
 | Process | Areas | Config |
 |---|---|---|
@@ -400,7 +400,7 @@ Run this process chain in order.
 
 Triage agent
 Trigger: schedule or uncategorized Queue batch
-Scope: Routing and splitting open Queue items. Never implements them or judges completion
+Scope: Routing and splitting open Queue items; never implements them or judges completion
 
 1. Observe (Queue): Read every open item in the batch in full
 2. Search (Playbook, Decisions, Specs): Find recorded intent relevant to each item, with its provenance, and report conflicts. An unratified agent decision never stands in for a human’s answer
@@ -464,8 +464,8 @@ The hard rules
 | Search | Decisions, Specs, Docs, Queue | Every recorded statement describing what changed |
 | Prove | Specs, Docs, Queue | Find statements now outdated, or Queue items now done, citing exact code lines |
 | Add | Queue | File for a human Decide: code that breaks a Decision or deliberate Spec rule, or any conflict with human-made or human-ratified intent. Ends the chain for that item |
-| Decide | Specs, Docs, Queue | The smallest edit that makes each outdated statement true. Code isn’t automatically right: change an agent-made unratified Spec only where the commits set out to change it |
-| Revise, Prune | Specs, Docs, Queue | Update outdated Docs and agent-made unratified Specs; Prune Queue items finished by the commits |
+| Decide | Specs, Docs, Queue | The smallest edit that makes each outdated statement true. Code isn’t automatically right: change an agent-made, unratified Spec only where the commits set out to change it |
+| Revise, Prune | Specs, Docs, Queue | Update outdated Docs and agent-made, unratified Specs; Prune Queue items finished by the commits |
 | Observe | Specs, Docs, Queue | Every edited statement as it now stands |
 | Review | Specs, Docs, Queue | Check every edit against the code. Confirm no rule, number or exception was lost and no human-made or human-ratified Spec was changed |
 
@@ -480,8 +480,8 @@ Scope: Outdated statements affected by the commit range, and nothing else
 2. Search (Decisions, Specs, Docs, Queue): Every recorded statement describing what changed
 3. Prove (Specs, Docs, Queue): Find statements now outdated, or Queue items now done, citing exact code lines
 4. Add (Queue): File for a human Decide: code that breaks a Decision or deliberate Spec rule, or any conflict with human-made or human-ratified intent. Ends the chain for that item
-5. Decide (Specs, Docs, Queue): The smallest edit that makes each outdated statement true. Code isn’t automatically right: change an agent-made unratified Spec only where the commits set out to change it
-6. Revise, Prune (Specs, Docs, Queue): Update outdated Docs and agent-made unratified Specs; Prune Queue items finished by the commits
+5. Decide (Specs, Docs, Queue): The smallest edit that makes each outdated statement true. Code isn’t automatically right: change an agent-made, unratified Spec only where the commits set out to change it
+6. Revise, Prune (Specs, Docs, Queue): Update outdated Docs and agent-made, unratified Specs; Prune Queue items finished by the commits
 7. Observe (Specs, Docs, Queue): Every edited statement as it now stands
 8. Review (Specs, Docs, Queue): Check every edit against the code. Confirm no rule, number or exception was lost and no human-made or human-ratified Spec was changed
 
@@ -545,12 +545,12 @@ The same Fix agent chain adapts to two very different businesses through the Pla
 
 - **Cells & monuments:** 5 service cells; shared OpenAPI schema split per service; fixed lock order for cross-service bugs
 - **Authority & ratification:** Engineers own areas; CTO approves security and schema changes and Ratifies agent-drafted Decisions and Specs. Repo permissions enforce Segregation of Duties: an agent may Add new tests, but cannot Review its own work or weaken, skip or delete existing Tests or CI checks
-- **Computers & budget:** Shared CI runners and staging DB on one schedule; flat-rate fast model runs Observe, Search and prep; metered frontier model runs Prove and Fix up to the monthly cap
+- **Computers & budget:** Shared CI runners and staging DB on one schedule; flat-rate fast model runs Observe, Search and preparation; metered frontier model runs Prove and Fix up to the monthly cap
 - **Quality & controls:** Inline hold points on auth, billing and migrations; offline full suite and independent Review on low-risk cells. Two failures in five runs tighten review, and continued failures pause auto-merge. Run ID, model version and intent are logged for SOC 2
 
 ## 6. Measure and improve
 
-Log four facts for every run (kept in Docs) and review them on a regular schedule. Find where work waits or fails most, change one Playbook setting at a time and add a testable prediction to the Queue. Check the result after enough runs to tell, and revert if it didn’t help or hurt something else. Audit turns recurring log patterns into findings and Queue items.
+Log four facts for every run (kept in Docs) and review them on a regular schedule. Find where work waits or fails most, change one Playbook setting at a time and add a testable prediction to the Queue. Check the result after enough runs to tell, and revert if it didn’t help, or made something else worse. Audit turns recurring log patterns into findings and Queue items.
 
 - Timestamps per run and per step (queued, started, waiting, completed)
 - Files touched, merge conflicts and cell-lock waits
@@ -563,7 +563,7 @@ Hand this prompt to an agent in your repository to draft your first Playbook:
 
 ```text
 Read Toroid’s framework and setup guide at https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json and setup.json in https://github.com/bubba8587/toroid), then set up this repository:
-1. Inspect the last 60 days of non-merge git log (skipping bulk formatting or rename commits). Flag monuments (files that keep turning up in unrelated commits, including generated files and lockfiles), set them aside, and group files that usually change together into candidate cells.
+1. Inspect the last 60 days of non-merge git log (skipping bulk formatting or rename commits). Flag monuments (files that keep turning up across otherwise unrelated commits, including generated files and lockfiles), set them aside, and group files that usually change together into candidate cells.
 2. Interview me for the six Step 1 inputs: people & authority, computers, money & spend agreements, obligations, work & cadence, and business priorities. Do not guess missing inputs.
 3. Draft PLAYBOOK.md, marked agent-made and unratified until a human Ratifies it. Define provenance granularity, how every process handles provenance, ratification rules, owners for all 13 areas, file cells, computer and model schedules, hold points, offline checks, initial chains across Production, Quality, Maintenance and Inventory, and a run log in Docs with a regular improvement loop (find the bottleneck, change one setting at a time, check the prediction and revert if worse).
 ```

@@ -2,7 +2,7 @@
 
 *Draft: agent-made, unratified. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*
 
-The areas, processes and hard rules above are the logical model. Running a factory means mapping them onto your people, computers, budgets and obligations so you can operate the work, measure it and improve it.
+The areas, processes and hard rules above are the logical model. Running a factory means mapping them onto your people, computers, budgets and obligations so you can run, measure and improve the work.
 
 ## Scarce resources
 
@@ -24,9 +24,9 @@ Six scarce resources limit a software factory: material (files), equipment (comp
 
 Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay separate from your org chart, hardware and budgets. The same chain runs in a solo shop or a regulated company by changing its Playbook configuration.
 
-- **Map your inputs into the Playbook.** Start from what you have and what you must meet: people and authority, owned and cloud computers, spend agreements, compliance rules and business priorities. Those inputs set your file cells, computer and model schedules, hold points and Segregation of Duties.
+- **Map your inputs into the Playbook.** Start from what you have and what you must meet: people and authority, owned and cloud computers, spend agreements, obligations, work cadence and business priorities. Those inputs set your file cells, computer and model schedules, hold points and Segregation of Duties.
 - **Cover all four operations from ISA-95 Part 3.** Balance chains across Production (features, fixes, Specs), Quality (offline Tests, independent Review and Audit), Maintenance (Dependencies, Builds and releases, Tools/scripts and mistake-proofing), and Inventory (Queue Triage, context preparation and Docs).
-- **Make the work observable.** Ad-hoc AI coding is a black box, and you can’t improve work you can’t measure. Because every step in Toroid is a named process, logging timings, rework and spend gives Audit real data and feeds testable improvements into the Queue.
+- **Make the work observable.** Ad-hoc AI coding is a black box, and you can’t improve work you can’t measure. Because every step in Toroid is a named process, logging timings, rework and spend gives Audit real data and feeds improvements and testable predictions into the Queue.
 
 Use the [Setup guide](setup.md) to list your inputs, group your repository into file cells and draft your Playbook.
 

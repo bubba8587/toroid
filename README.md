@@ -230,6 +230,6 @@ DTE keeps decisions in rings, with A at the core. Each ring answers to the ones 
 
 ## The factory
 
-*Draft: agent-made, unratified.* The areas, processes and hard rules above are the logical model. Running a factory means mapping them onto your people, computers, budgets and obligations so you can operate the work, measure it and improve it.
+*Draft: agent-made, unratified.* The areas, processes and hard rules above are the logical model. Running a factory means mapping them onto your people, computers, budgets and obligations so you can run, measure and improve the work.
 
 [Read it here](layer-2.md) · [Setup guide](setup.md)

@@ -124,7 +124,7 @@
             ],
             [
               "Scope",
-              "Tests only. Never modifies Functional code"
+              "Tests only; never modifies Functional code"
             ]
           ],
           "steps": [
@@ -171,7 +171,7 @@
             [
               "Observe",
               "Tests",
-              "Each new or changed test passes, and fails when what it guards is broken; then the full suite once"
+              "Each new or changed test passes, and fails when what it guards is broken; then run the full suite once"
             ],
             [
               "Review",
@@ -194,7 +194,7 @@
             ],
             [
               "Scope",
-              "Routing and splitting open Queue items. Never implements them or judges completion"
+              "Routing and splitting open Queue items; never implements them or judges completion"
             ]
           ],
           "steps": [
@@ -277,12 +277,12 @@
             [
               "Decide",
               "Specs, Docs, Queue",
-              "The smallest edit that makes each outdated statement true. Code isn’t automatically right: change an agent-made unratified Spec only where the commits set out to change it"
+              "The smallest edit that makes each outdated statement true. Code isn’t automatically right: change an agent-made, unratified Spec only where the commits set out to change it"
             ],
             [
               "Revise, Prune",
               "Specs, Docs, Queue",
-              "Update outdated Docs and agent-made unratified Specs; Prune Queue items finished by the commits"
+              "Update outdated Docs and agent-made, unratified Specs; Prune Queue items finished by the commits"
             ],
             [
               "Observe",
@@ -339,7 +339,7 @@
           ],
           [
             "Computers & budget",
-            "Shared CI runners and staging DB on one schedule; flat-rate fast model runs Observe, Search and prep; metered frontier model runs Prove and Fix up to the monthly cap"
+            "Shared CI runners and staging DB on one schedule; flat-rate fast model runs Observe, Search and preparation; metered frontier model runs Prove and Fix up to the monthly cap"
           ],
           [
             "Quality & controls",
@@ -351,7 +351,7 @@
   },
   "measure": {
     "title": "6. Measure and improve",
-    "text": "Log four facts for every run (kept in Docs) and review them on a regular schedule. Find where work waits or fails most, change one Playbook setting at a time and add a testable prediction to the Queue. Check the result after enough runs to tell, and revert if it didn’t help or hurt something else. Audit turns recurring log patterns into findings and Queue items.",
+    "text": "Log four facts for every run (kept in Docs) and review them on a regular schedule. Find where work waits or fails most, change one Playbook setting at a time and add a testable prediction to the Queue. Check the result after enough runs to tell, and revert if it didn’t help, or made something else worse. Audit turns recurring log patterns into findings and Queue items.",
     "items": [
       "Timestamps per run and per step (queued, started, waiting, completed)",
       "Files touched, merge conflicts and cell-lock waits",
@@ -361,7 +361,7 @@
     "prompt": {
       "title": "Run this with an agent",
       "text": "Hand this prompt to an agent in your repository to draft your first Playbook:",
-      "code": "Read Toroid’s framework and setup guide at https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json and setup.json in https://github.com/bubba8587/toroid), then set up this repository:\n1. Inspect the last 60 days of non-merge git log (skipping bulk formatting or rename commits). Flag monuments (files that keep turning up in unrelated commits, including generated files and lockfiles), set them aside, and group files that usually change together into candidate cells.\n2. Interview me for the six Step 1 inputs: people & authority, computers, money & spend agreements, obligations, work & cadence, and business priorities. Do not guess missing inputs.\n3. Draft PLAYBOOK.md, marked agent-made and unratified until a human Ratifies it. Define provenance granularity, how every process handles provenance, ratification rules, owners for all 13 areas, file cells, computer and model schedules, hold points, offline checks, initial chains across Production, Quality, Maintenance and Inventory, and a run log in Docs with a regular improvement loop (find the bottleneck, change one setting at a time, check the prediction and revert if worse)."
+      "code": "Read Toroid’s framework and setup guide at https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json and setup.json in https://github.com/bubba8587/toroid), then set up this repository:\n1. Inspect the last 60 days of non-merge git log (skipping bulk formatting or rename commits). Flag monuments (files that keep turning up across otherwise unrelated commits, including generated files and lockfiles), set them aside, and group files that usually change together into candidate cells.\n2. Interview me for the six Step 1 inputs: people & authority, computers, money & spend agreements, obligations, work & cadence, and business priorities. Do not guess missing inputs.\n3. Draft PLAYBOOK.md, marked agent-made and unratified until a human Ratifies it. Define provenance granularity, how every process handles provenance, ratification rules, owners for all 13 areas, file cells, computer and model schedules, hold points, offline checks, initial chains across Production, Quality, Maintenance and Inventory, and a run log in Docs with a regular improvement loop (find the bottleneck, change one setting at a time, check the prediction and revert if worse)."
     }
   }
 }

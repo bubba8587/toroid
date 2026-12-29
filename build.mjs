@@ -81,9 +81,9 @@ function setupMd() {
   const { inputs, repo, playbook, chains, examples, measure } = S;
   const out = [`# Toroid: ${S.title}`, "", `*${S.status}. Back to [Toroid](README.md) · [The factory](layer-2.md).*`, "", S.text];
   out.push("", `## ${inputs.title}`, "", inputs.text, "", "| Input | What to record | Example |", "|---|---|---|", ...inputs.items.map((x) => `| ${x.name} | ${x.text} | ${x.example} |`));
-  out.push("", `## ${repo.title}`, "", repo.text, "", ...repo.items.map((x) => `- **${x.name}.** ${x.text}`));
+  out.push("", `## ${repo.title}`, "", repo.text, "", ...repo.items.map((x) => `- **${x.name}.** ${linkedMd({ text: x.text, link: F.areas[0].link })}`));
   out.push("", `## ${playbook.title}`, "", playbook.text, "", ...playbook.items.map(([k, v]) => `- **${k}:** ${v}`));
-  out.push("", `## ${chains.title}`, "", chains.text, "", ...chains.items.map((x) => `- **${x.name}.** ${x.text}`), "", `### ${chains.agents.title}`);
+  out.push("", `## ${chains.title}`, "", linkedMd({ text: chains.text, link: L2.implementing.link }), "", ...chains.items.map((x) => `- **${x.name}.** ${x.text}`), "", `### ${chains.agents.title}`);
   for (const c of AGENTS) out.push("", `<details><summary>${c.kind}: <b>${c.name}</b></summary>`, ...chainMd(c).slice(2), "", "```text", prompt(c), "```", "", "</details>");
   out.push("", `## ${examples.title}`, "", examples.text);
   for (const ex of examples.items) out.push("", `### ${ex.name}`, "", `*${ex.profile}*`, "", ...ex.fields.map(([k, v]) => `- **${k}:** ${v}`));
