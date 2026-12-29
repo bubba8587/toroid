@@ -20,19 +20,6 @@ Six scarce resources limit a software factory: material (files), equipment (comp
 - **Pre-release rework is cheap.** A bad physical part is scrapped; bad code is patched. Until code ships or touches live data, catching a bug a step later costs little more than catching it inline. Save inline hold points for irreversible or regulated steps, and run slower Tests and Reviews off-line.
 - **Agent capacity scales on demand.** Physical plants staff fixed shifts, so idle operators are waste. Idle agents cost nothing. Optimize for human attention, owned computers and flat-rate quotas, and run agents in parallel wherever their files don’t overlap.
 
-## Better than taking work as it comes
-
-Operations has methods with math behind them, not just vocabulary. Under the right conditions they beat working in whatever order things turn up, and you can say by how much. They’re about queues, batches and variation, so they apply to agents too.
-
-- **Cap work in progress.** Once Review is full, starting more agents finishes nothing sooner. It only makes every item take longer. Set a limit, and start something new when something else finishes. *Little’s law, behind JIT and kanban. Finish 5 items a day with 10 open and each takes 2 days. With 40 open, each takes 8.*
-- **Leave slack where people decide.** Work arrives unevenly, so waits climb steeply as someone gets close to fully booked. Idle agents are cheap. A queue in front of the one person who can approve is not. *Queueing theory. At 50% busy, the average wait is as long as one review. At 80% it’s 4 reviews, at 90% it’s 9.*
-- **Rank by urgency per hour.** When one person or machine is the limit, divide what a day’s delay costs by how long the work takes, and do the highest first. For a fixed list, no other order costs less in total. *Smith’s rule, from scheduling. An 8-hour feature and a 1-hour fix, equally urgent: 17 hours of waiting with the feature first, 10 with the fix first.*
-- **Cut setup, then batch size.** The best batch size depends on what it costs to start one. Trim what an agent loads at startup and smaller runs become worth it. They come back sooner and are easier to Review. *SMED and economic order quantity, behind lean’s small batches. Cut setup cost to a quarter and the best batch is half the size.*
-- **Don’t chase noise.** Runs vary even when nothing has changed. Rewriting the prompt after every bad one adds variation. Learn the normal range first, then act on results outside it or on a steady drift. *Control charts, the base of Six Sigma. Correct a stable process after every result and its variance doubles.*
-- **Share one line.** If any runner can take any job, feed them all from one queue, so none sits idle while another backs up. File cells are the exception, since two runs can’t edit the same file. *Queueing theory. Four runners at 80% busy: a shared line cuts the average wait from 4 jobs to 0.75.*
-
-The waiting times assume random arrivals and uneven job sizes, and real work is messier. Use the numbers to pick a direction, then check it against your own run logs.
-
 ## Implementing Toroid for your business
 
 Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay separate from your org chart, hardware and budgets. The same chain runs in a solo shop or a regulated company by changing its Playbook configuration.

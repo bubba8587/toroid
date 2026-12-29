@@ -53,43 +53,6 @@
       }
     ]
   },
-  "methods": {
-    "title": "Better than taking work as it comes",
-    "text": "Operations has methods with math behind them, not just vocabulary. Under the right conditions they beat working in whatever order things turn up, and you can say by how much. They’re about queues, batches and variation, so they apply to agents too.",
-    "items": [
-      {
-        "name": "Cap work in progress",
-        "text": "Once Review is full, starting more agents finishes nothing sooner. It only makes every item take longer. Set a limit, and start something new when something else finishes.",
-        "example": "Little’s law, behind JIT and kanban. Finish 5 items a day with 10 open and each takes 2 days. With 40 open, each takes 8."
-      },
-      {
-        "name": "Leave slack where people decide",
-        "text": "Work arrives unevenly, so waits climb steeply as someone gets close to fully booked. Idle agents are cheap. A queue in front of the one person who can approve is not.",
-        "example": "Queueing theory. At 50% busy, the average wait is as long as one review. At 80% it’s 4 reviews, at 90% it’s 9."
-      },
-      {
-        "name": "Rank by urgency per hour",
-        "text": "When one person or machine is the limit, divide what a day’s delay costs by how long the work takes, and do the highest first. For a fixed list, no other order costs less in total.",
-        "example": "Smith’s rule, from scheduling. An 8-hour feature and a 1-hour fix, equally urgent: 17 hours of waiting with the feature first, 10 with the fix first."
-      },
-      {
-        "name": "Cut setup, then batch size",
-        "text": "The best batch size depends on what it costs to start one. Trim what an agent loads at startup and smaller runs become worth it. They come back sooner and are easier to Review.",
-        "example": "SMED and economic order quantity, behind lean’s small batches. Cut setup cost to a quarter and the best batch is half the size."
-      },
-      {
-        "name": "Don’t chase noise",
-        "text": "Runs vary even when nothing has changed. Rewriting the prompt after every bad one adds variation. Learn the normal range first, then act on results outside it or on a steady drift.",
-        "example": "Control charts, the base of Six Sigma. Correct a stable process after every result and its variance doubles."
-      },
-      {
-        "name": "Share one line",
-        "text": "If any runner can take any job, feed them all from one queue, so none sits idle while another backs up. File cells are the exception, since two runs can’t edit the same file.",
-        "example": "Queueing theory. Four runners at 80% busy: a shared line cuts the average wait from 4 jobs to 0.75."
-      }
-    ],
-    "guide": { "text": "The waiting times assume random arrivals and uneven job sizes, and real work is messier. Use the numbers to pick a direction, then check it against your own run logs." }
-  },
   "implementing": {
     "title": "Implementing Toroid for your business",
     "text": "Following ISA-88, logical chains stay separate from your org chart, hardware and budgets. The same chain runs in a solo shop or a regulated company by changing its Playbook configuration.",

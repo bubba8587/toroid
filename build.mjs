@@ -69,13 +69,13 @@ function chainMd(c) {
   return out;
 }
 function layer2Md() {
-  const { resources, differences, methods, implementing, outcomes } = L2;
+  const { resources, differences, implementing, outcomes } = L2;
   const out = [`# ${L2.title}`, "", `*${L2.status}. Sources and notes: [layer-2-evidence.md](layer-2-evidence.md).*`, "", L2.text];
-  for (const part of [resources, differences, methods, implementing, outcomes]) {
+  for (const part of [resources, differences, implementing, outcomes]) {
     out.push("", `## ${part.title}`);
     if (part.text) out.push("", part.link ? linkedMd(part) : part.text);
-    out.push("", ...part.items.map((x) => `- **${x.name}.** ${x.text}${x.example ? ` *${x.example}*` : ""}`));
-    if (part.guide) out.push("", part.guide.name ? part.guide.text.replace(part.guide.name, `[${part.guide.name}](${part.guide.md})`) : part.guide.text);
+    out.push("", ...part.items.map((x) => `- **${x.name}.** ${x.text}`));
+    if (part.guide) out.push("", part.guide.text.replace(part.guide.name, `[${part.guide.name}](${part.guide.md})`));
   }
   return out.join("\n") + "\n";
 }
@@ -160,15 +160,14 @@ const standard = ({ text, link }, base = "") => {
 const factoryNoArt = () => "";
 const factoryCard = (x, art = factoryNoArt, base = "", h = "h4") => `<article class="process"${art !== factoryNoArt ? ` id="${idOf(x.name)}"` : ""}>${art(x.name)}<${h}>${esc(x.name)}</${h}><p>${refs(esc(x.text), "", base)}</p>${x.example ? `<p class="example">${esc(x.example)}</p>` : ""}</article>`;
 function layer2() {
-  const { floor, resources, differences, methods, implementing, outcomes } = L2;
-  const guide = (g) => g ? `<p class="guide">${g.name ? esc(g.text).replace(g.name, `<a href="${g.html}">${g.name}</a>`) : esc(g.text)}</p>` : "";
+  const { floor, resources, differences, implementing, outcomes } = L2;
+  const guide = (g) => g ? `<p class="guide">${esc(g.text).replace(g.name, `<a href="${g.html}">${g.name}</a>`)}</p>` : "";
   const section = (id, p, art = factoryNoArt) => `<section id="${id}" class="part"><h3>${p.title}</h3>${p.text ? `<p class="lead">${standard(p)}</p>` : ""}<div class="set${setKind(p.items.length)}">\n${p.items.map((x) => factoryCard(x, art)).join("\n")}</div>${guide(p.guide)}</section>`;
   return `<section id="factory" class="layer band"><header><h2>${L2.title}</h2><p class="lead">${esc(L2.text)}</p></header></section>
 <section id="floor" class="part"><h3>${floor.title}</h3><p class="lead">${refs(esc(floor.text))}</p>
 ${factoryFloor(AGENTS, { idOf, domainOf, areas: F.areas, base: "setup.html" })}</section>
 ${section("resources", resources, resourceIcon)}
 ${section("differences", differences)}
-${section("methods", methods)}
 ${section("implementing", implementing)}
 ${section("outcomes", outcomes)}`;
 }
