@@ -21,7 +21,7 @@
         "name": "Work gets in its own way",
         "problem": "Parts crossed the whole plant between departments, and piled up at each stop.",
         "solution": "Cellular manufacturing put everything one product needs side by side.",
-        "toroid": "Add agents to a project with no boundaries, and they edit the same files and undo each other’s work. Toroid has you draw the boundaries first, so adding agents gets more done."
+        "toroid": "Put more agents on a project with no boundaries, and they edit the same files and undo each other’s work. Toroid has you draw the boundaries first, so adding agents gets more done."
       },
       {
         "name": "Changeovers take too long",
@@ -45,7 +45,7 @@
         "name": "The same mistake comes back",
         "problem": "Fixing one bad part did nothing about the next one.",
         "solution": "Mistake-proofing changed the process so the error was hard to make again.",
-        "toroid": "Correct an agent in chat, and the lesson is gone when the chat ends. Toroid gives it somewhere to live: a Test, a hook or a Playbook rule that later runs will meet."
+        "toroid": "Correct an agent in chat, and the lesson is gone when the chat ends. Toroid gives it somewhere to live: a Test, a hook or a Playbook rule that later runs have to follow."
       }
     ]
   },
