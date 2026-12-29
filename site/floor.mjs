@@ -34,7 +34,7 @@ export function doings(chain, domainOf) {
   });
 }
 
-export function factoryFloor(agents, { idOf, domainOf, areas }) {
+export function factoryFloor(agents, { idOf, domainOf, areas, base = "" }) {
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const byName = new Map(agents.map((a) => [a.name, a])), areaX = {}, placed = [];
   const glyph = (k, x, y) => `<g class="fl-glyph" transform="translate(${x} ${y})">${GLYPH[k]}</g>`;
@@ -86,7 +86,7 @@ export function factoryFloor(agents, { idOf, domainOf, areas }) {
   const short = (name) => name.replace(/, using .*$/, "");
   const agentPanel = ({ name, id, chain }) => {
     const fact = (k) => chain.facts.find(([f]) => f === k)?.[1], steps = doings(chain, domainOf);
-    return `<div class="fl-panel" data-for="agent-${id}"><p class="fl-head"><b>${esc(short(name))}</b> <span class="kind">${chain.kind}</span> <a href="#agent-${id}">Full chain and prompt</a></p><p class="fl-facts">Trigger: ${esc(fact("Trigger"))}${fact("Scope") ? `. Scope: ${esc(fact("Scope"))}` : ""}</p><ol class="fl-steps"><li><button type="button" class="play" hidden>Play</button></li>${steps.map((s, i) => `<li><button type="button" class="${s.kind}" data-step="${i}" aria-pressed="false">${i + 1} ${esc(s.names)}${s.human ? key("human") : ""}</button></li>`).join("")}</ol><div class="fl-stack"><div class="on"><p>Play the chain, or pick a step to see just what it reads, decides or changes.</p></div>${steps.map((s, i) => `<div data-step="${i}"><div class="fl-arts">${s.names.split(", ").map(processArt).join("")}</div><p><b>${esc(s.areas.join(", "))}:</b> ${esc(s.config)}</p></div>`).join("")}</div></div>`;
+    return `<div class="fl-panel" data-for="agent-${id}"><p class="fl-head"><b>${esc(short(name))}</b> <span class="kind">${chain.kind}</span> <a href="${base}#agent-${id}">Full chain and prompt</a></p><p class="fl-facts">Trigger: ${esc(fact("Trigger"))}${fact("Scope") ? `. Scope: ${esc(fact("Scope"))}` : ""}</p><ol class="fl-steps"><li><button type="button" class="play" hidden>Play</button></li>${steps.map((s, i) => `<li><button type="button" class="${s.kind}" data-step="${i}" aria-pressed="false">${i + 1} ${esc(s.names)}${s.human ? key("human") : ""}</button></li>`).join("")}</ol><div class="fl-stack"><div class="on"><p>Play the chain, or pick a step to see just what it reads, decides or changes.</p></div>${steps.map((s, i) => `<div data-step="${i}"><div class="fl-arts">${s.names.split(", ").map(processArt).join("")}</div><p><b>${esc(s.areas.join(", "))}:</b> ${esc(s.config)}</p></div>`).join("")}</div></div>`;
   };
   const areaPanel = (a) => {
     const by = (test) => placed.filter((p) => doings(p.chain, domainOf).some((s) => test(s.kind) && s.areas.includes(a.name))).map((p) => esc(short(p.name)));

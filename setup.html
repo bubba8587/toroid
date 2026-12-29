@@ -109,7 +109,7 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .fl-link { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; visibility: hidden; } .fl-link.decide { stroke-dasharray: 6 4; } .fl-link.change { stroke: var(--amber); stroke-width: 2.6; } .fl-link.on { visibility: visible; }
 .tracing .fl-homes { visibility: hidden; } .tracing :is(.fl-station, .fl-area):not(.on) { opacity: .35; } .tracing :is(.fl-out, .fl-loop) { opacity: .35; }
 .floor .picked > rect { fill: var(--amber); stroke: var(--ink); } .floor .picked text { fill: #121212; } .floor .picked :is(.fl-glyph, .fl-icon) { stroke: #121212; }
-.fl-panels, .fl-stack { display: grid; } .fl-panel, .fl-stack > div { grid-area: 1 / 1; visibility: hidden; } .fl-panel.on, .fl-panel.on .fl-stack > .on { visibility: visible; } .fl-panels { border-top: 1px solid var(--faint); padding-top: 1rem; }
+.fl-panels, .fl-stack { display: grid; } .fl-panel, .fl-stack > div { grid-area: 1 / 1; visibility: hidden; } .fl-panel.on, .fl-panel.on .fl-stack > .on { visibility: visible; } .loop:not(.used) .fl-panel:not(.on) { display: none; } .fl-panels { border-top: 1px solid var(--faint); padding-top: 1rem; }
 .fl-panel { display: grid; gap: .6rem; align-content: start; } .fl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; } .fl-head b { font-size: 1.25rem; font-weight: 800; letter-spacing: -.025em; } .fl-facts { color: var(--soft); }
 .fl-steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; } .fl-steps button { display: inline-flex; align-items: center; gap: .4rem; font: 600 .93rem/1.2 Atkinson, system-ui, sans-serif; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 3px; padding: .32rem .6rem; cursor: pointer; } .fl-steps svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; } .fl-steps [hidden] { display: none; } .fl-steps .play { background: var(--ink); color: var(--paper); min-width: 4.6rem; justify-content: center; } .fl-steps .decide { border-style: dashed; } .fl-steps .change { border-color: var(--amber); } .fl-steps button[aria-pressed="true"] { background: var(--ink); color: var(--paper); } .fl-steps .change[aria-pressed="true"] { background: var(--amber); color: #121212; }
 .fl-stack > div { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: .6rem 1.6rem; padding-top: .5rem; min-height: 5rem; } .fl-stack p { flex: 1 1 18rem; } .fl-arts { display: flex; flex-wrap: wrap; gap: .4rem .8rem; } .fl-arts .art { width: 128px; }
@@ -1005,6 +1005,8 @@ if (floor) {
       l.classList.toggle("on", on);
       if (on) { ends.add(l.dataset.agent).add(l.dataset.area); kinds.set(l.dataset.area, [...(kinds.get(l.dataset.area) ?? []), l.dataset.kind]); }
     }
+    // Room for the tallest panel is kept from the first use on, so nothing jumps after that.
+    if (id) floor.classList.add("used");
     floor.classList.toggle("tracing", Boolean(id));
     // An area's outline says the most that is done to it.
     for (const p of picks) for (const [i, k] of ["change", "decide", "read"].entries()) { const done = kinds.get(p.dataset.pick) ?? []; p.classList.toggle(`is-${k}`, p.dataset.pick !== id && done.includes(k) && !["change", "decide"].slice(0, i).some((m) => done.includes(m))); }
@@ -1044,7 +1046,7 @@ if (floor) {
   for (const b of floor.querySelectorAll(".fl-steps [data-step]")) b.addEventListener("click", () => { stop(); step = step === b.dataset.step ? "" : b.dataset.step; show(); follow(); });
   // A link to an agent opens its chain, from the floor or from another page.
   const open = () => { const row = document.querySelector(`details${location.hash || "#none"}`); if (row) { row.open = true; all(); row.scrollIntoView({ block: "start" }); } };
-  for (const a of floor.querySelectorAll(".fl-head a")) a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", a.hash); open(); });
+  for (const a of floor.querySelectorAll('.fl-head a[href^="#"]')) a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", a.hash); open(); });
   addEventListener("hashchange", open); open();
 }
 for (const row of document.querySelectorAll("details.agent")) row.addEventListener("toggle", all);

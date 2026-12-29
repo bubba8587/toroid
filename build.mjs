@@ -159,10 +159,12 @@ const standard = ({ text, link }, base = "") => {
 const factoryNoArt = () => "";
 const factoryCard = (x, art = factoryNoArt, base = "", h = "h4") => `<article class="process"${art !== factoryNoArt ? ` id="${idOf(x.name)}"` : ""}>${art(x.name)}<${h}>${esc(x.name)}</${h}><p>${refs(esc(x.text), "", base)}</p>${x.example ? `<p class="example">${esc(x.example)}</p>` : ""}</article>`;
 function layer2() {
-  const { resources, differences, implementing, outcomes } = L2;
+  const { floor, resources, differences, implementing, outcomes } = L2;
   const guide = (g) => g ? `<p class="guide">${esc(g.text).replace(g.name, `<a href="${g.html}">${g.name}</a>`)}</p>` : "";
   const section = (id, p, art = factoryNoArt) => `<section id="${id}" class="part"><h3>${p.title}</h3>${p.text ? `<p class="lead">${standard(p)}</p>` : ""}<div class="set${setKind(p.items.length)}">\n${p.items.map((x) => factoryCard(x, art)).join("\n")}</div>${guide(p.guide)}</section>`;
   return `<section id="factory" class="layer band"><header><h2>${L2.title}</h2><p class="lead">${esc(L2.text)}</p></header></section>
+<section id="floor" class="part"><h3>${floor.title}</h3><p class="lead">${refs(esc(floor.text))}</p>
+${factoryFloor(AGENTS, { idOf, domainOf, areas: F.areas, base: "setup.html" })}</section>
 ${section("resources", resources, resourceIcon)}
 ${section("differences", differences)}
 ${section("implementing", implementing)}

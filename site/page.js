@@ -101,6 +101,8 @@ if (floor) {
       l.classList.toggle("on", on);
       if (on) { ends.add(l.dataset.agent).add(l.dataset.area); kinds.set(l.dataset.area, [...(kinds.get(l.dataset.area) ?? []), l.dataset.kind]); }
     }
+    // Room for the tallest panel is kept from the first use on, so nothing jumps after that.
+    if (id) floor.classList.add("used");
     floor.classList.toggle("tracing", Boolean(id));
     // An area's outline says the most that is done to it.
     for (const p of picks) for (const [i, k] of ["change", "decide", "read"].entries()) { const done = kinds.get(p.dataset.pick) ?? []; p.classList.toggle(`is-${k}`, p.dataset.pick !== id && done.includes(k) && !["change", "decide"].slice(0, i).some((m) => done.includes(m))); }
@@ -140,7 +142,7 @@ if (floor) {
   for (const b of floor.querySelectorAll(".fl-steps [data-step]")) b.addEventListener("click", () => { stop(); step = step === b.dataset.step ? "" : b.dataset.step; show(); follow(); });
   // A link to an agent opens its chain, from the floor or from another page.
   const open = () => { const row = document.querySelector(`details${location.hash || "#none"}`); if (row) { row.open = true; all(); row.scrollIntoView({ block: "start" }); } };
-  for (const a of floor.querySelectorAll(".fl-head a")) a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", a.hash); open(); });
+  for (const a of floor.querySelectorAll('.fl-head a[href^="#"]')) a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", a.hash); open(); });
   addEventListener("hashchange", open); open();
 }
 for (const row of document.querySelectorAll("details.agent")) row.addEventListener("toggle", all);
