@@ -1,6 +1,6 @@
 // The factory floor: agents along the top, the areas they work on along the bottom, in the order work moves.
 // Every line comes from the chains, so the picture can't say anything they don't.
-import { areaGlyph } from "./art.mjs";
+import { areaGlyph, processArt } from "./art.mjs";
 
 const GLYPH = {
   agent: '<rect x="1.8" y="2.2" width="10.4" height="7" rx="1.2"/><path d="M0.8 11.8h12.4"/>',
@@ -47,7 +47,7 @@ export function factoryFloor(agents, { idOf, domainOf, areas }) {
     room.areas.forEach((a, i) => {
       const left = x + PAD + i * PITCH, mid = left + TILE / 2, words = LINES[a] ?? [a];
       areaX[a] = mid;
-      tiles += `<g class="fl-area" role="button" tabindex="0" aria-pressed="false" data-pick="area-${idOf(a)}" aria-label="${esc(a)}"><rect x="${left}" y="${AREA}" width="${TILE}" height="${AREA_H}" rx="3"/><g class="fl-icon" transform="translate(${mid - 11} ${AREA + 7}) scale(.92)">${areaGlyph(a)}</g>${words.map((t, k) => label(t, mid, AREA + (words.length > 1 ? 47 : 53) + k * 13, "fl-name")).join("")}</g>\n`;
+      tiles += `<g class="fl-area" role="button" tabindex="0" aria-pressed="false" data-pick="area-${idOf(a)}" aria-label="${esc(a)}"><rect x="${left}" y="${AREA}" width="${TILE}" height="${AREA_H}" rx="3"/><g class="fl-icon" transform="translate(${mid - 11} ${AREA + 7}) scale(.92)">${areaGlyph(a)}</g>${words.map((t, k) => label(t, mid, AREA + (words.length > 1 ? 47 : 53) + k * 13, t.length > 10 ? "fl-name long" : "fl-name")).join("")}</g>\n`;
     });
     for (const [name, short, home, dx, aw] of room.agents) {
       const left = x + PAD + dx, id = idOf(name), chain = byName.get(name), human = doings(chain, domainOf).some((s) => s.human);
@@ -70,7 +70,7 @@ export function factoryFloor(agents, { idOf, domainOf, areas }) {
     return [...seen].map(([key, steps]) => {
       const [kind, a] = key.split("|"), t = areaX[a], foot = AGENT + AGENT_H, [lane, dx] = LANE[kind];
       const d = kind === "read" ? `M${t + dx} ${AREA}V${lane}H${mid + dx}V${foot}` : `M${mid + dx} ${foot}V${lane}H${t + dx}V${AREA}`;
-      return `<path class="fl-link ${kind}" d="${d}" data-agent="agent-${id}" data-area="area-${idOf(a)}" data-steps="${steps.join(" ")}" marker-end="url(#fl-arr)"/>`;
+      return `<path class="fl-link ${kind}" d="${d}" data-agent="agent-${id}" data-area="area-${idOf(a)}" data-steps="${steps.join(" ")}" data-kind="${kind}"${kind === "decide" ? "" : ' pathLength="1"'} marker-end="url(#fl-arr)"/>`;
     });
   }).join("\n");
 
@@ -81,18 +81,18 @@ export function factoryFloor(agents, { idOf, domainOf, areas }) {
   const from = areaX["Builds and releases"], to = areaX.Queue;
   const loop = `<path class="fl-loop" d="M${from} ${YARD + YARD_H}V${LOOP}H${to}V${YARD + YARD_H}" marker-end="url(#fl-arr)"/>${label("What happens in live use comes back as requests and bugs", (from + to) / 2, LOOP - 8, "fl-label mid")}`;
 
+  const key = (k) => `<svg viewBox="0 0 14 14" aria-hidden="true">${GLYPH[k]}</svg>`;
   // Every panel is laid out at once in the same spot, so picking things never moves the page.
   const short = (name) => name.replace(/, using .*$/, "");
   const agentPanel = ({ name, id, chain }) => {
     const fact = (k) => chain.facts.find(([f]) => f === k)?.[1], steps = doings(chain, domainOf);
-    return `<div class="fl-panel" data-for="agent-${id}"><p class="fl-head"><b>${esc(short(name))}</b> <span class="kind">${chain.kind}</span> <a href="#agent-${id}">Full chain and prompt</a></p><p class="fl-facts">Trigger: ${esc(fact("Trigger"))}${fact("Scope") ? `. Scope: ${esc(fact("Scope"))}` : ""}</p><ol class="fl-steps">${steps.map((s, i) => `<li><button type="button" class="${s.kind}" data-step="${i}" aria-pressed="false">${i + 1} ${esc(s.names)}</button></li>`).join("")}</ol><div class="fl-stack"><p class="on">Pick a step to see just what it reads, decides or changes.</p>${steps.map((s, i) => `<p data-step="${i}"><b>${esc(s.areas.join(", "))}:</b> ${esc(s.config)}</p>`).join("")}</div></div>`;
+    return `<div class="fl-panel" data-for="agent-${id}"><p class="fl-head"><b>${esc(short(name))}</b> <span class="kind">${chain.kind}</span> <a href="#agent-${id}">Full chain and prompt</a></p><p class="fl-facts">Trigger: ${esc(fact("Trigger"))}${fact("Scope") ? `. Scope: ${esc(fact("Scope"))}` : ""}</p><ol class="fl-steps"><li><button type="button" class="play" hidden>Play</button></li>${steps.map((s, i) => `<li><button type="button" class="${s.kind}" data-step="${i}" aria-pressed="false">${i + 1} ${esc(s.names)}${s.human ? key("human") : ""}</button></li>`).join("")}</ol><div class="fl-stack"><div class="on"><p>Play the chain, or pick a step to see just what it reads, decides or changes.</p></div>${steps.map((s, i) => `<div data-step="${i}"><div class="fl-arts">${s.names.split(", ").map(processArt).join("")}</div><p><b>${esc(s.areas.join(", "))}:</b> ${esc(s.config)}</p></div>`).join("")}</div></div>`;
   };
   const areaPanel = (a) => {
     const by = (test) => placed.filter((p) => doings(p.chain, domainOf).some((s) => test(s.kind) && s.areas.includes(a.name))).map((p) => esc(short(p.name)));
     const changed = by((k) => k === "change"), read = by((k) => k === "read");
     return `<div class="fl-panel" data-for="area-${idOf(a.name)}"><p class="fl-head"><b>${esc(a.name)}</b> <span class="kind">Area</span></p><p class="fl-facts">${esc(a.owns)}</p><p>${changed.length || read.length ? `Changed by: ${changed.join(", ") || "none of these"}. Read by: ${read.join(", ") || "none of these"}.` : "None of these example agents works on it. One of yours could."}</p></div>`;
   };
-  const key = (k) => `<svg viewBox="0 0 14 14" aria-hidden="true">${GLYPH[k]}</svg>`;
   return `<div class="loop"><div class="loop-key" aria-hidden="true"><span>${key("agent")}Agent</span><span>${key("human")}Human</span><span><i class="area"></i>Area</span><span><i class="read"></i>Reads</span><span><i class="decide"></i>Decides</span><span><i class="change"></i>Changes</span></div>
 <div class="loop-scroll"><svg class="floor" viewBox="0 0 ${width} ${LOOP + 8}" role="group" aria-label="A software factory: agents along the top, the areas they work on along the bottom, from intake to ship"><defs><marker id="fl-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1 1.5L7 4L1 6.5z" fill="context-stroke"/></marker></defs>
 ${rooms}${heads}

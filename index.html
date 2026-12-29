@@ -99,7 +99,7 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .loop-scroll { overflow-x: auto; } .floor { display: block; width: 100%; min-width: 980px; height: auto; }
 .fl-room { fill: none; stroke: var(--faint); stroke-width: 1.5; }
 .fl-label { font: 600 11.5px/1 Atkinson Mono, ui-monospace, monospace; fill: var(--soft); letter-spacing: .04em; } .fl-label.mid { text-anchor: middle; letter-spacing: 0; }
-.fl-title { font: 750 13.5px/1 Atkinson, system-ui, sans-serif; fill: var(--ink); letter-spacing: -.015em; } .fl-name { font: 700 11.5px/1 Atkinson, system-ui, sans-serif; fill: var(--ink); letter-spacing: -.02em; text-anchor: middle; } .fl-sub { font: 500 11px/1 Atkinson Mono, ui-monospace, monospace; fill: var(--soft); letter-spacing: -.03em; }
+.fl-title { font: 750 13.5px/1 Atkinson, system-ui, sans-serif; fill: var(--ink); letter-spacing: -.015em; } .fl-name { font: 700 11.5px/1 Atkinson, system-ui, sans-serif; fill: var(--ink); letter-spacing: -.02em; text-anchor: middle; } .fl-name.long { font-size: 10.8px; letter-spacing: -.03em; } .fl-sub { font: 500 11px/1 Atkinson Mono, ui-monospace, monospace; fill: var(--soft); letter-spacing: -.03em; }
 .fl-glyph, .fl-icon { fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .fl-icon { stroke: var(--ink); }
 .floor text { pointer-events: none; } .fl-flow, .fl-home, .fl-loop, .fl-out path { fill: none; stroke: var(--soft); stroke-width: 1.7; } .fl-loop { stroke-dasharray: 5 4; }
 .fl-station, .fl-area { cursor: pointer; outline: none; transition: opacity .14s; } .fl-station > rect { fill: var(--paper); stroke: var(--ink); stroke-width: 2; } .fl-area > rect { fill: var(--shelf); stroke: var(--shelf); stroke-width: 2; }
@@ -108,9 +108,15 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .fl-link { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; visibility: hidden; } .fl-link.decide { stroke-dasharray: 6 4; } .fl-link.change { stroke: var(--amber); stroke-width: 2.6; } .fl-link.on { visibility: visible; }
 .tracing .fl-homes { visibility: hidden; } .tracing :is(.fl-station, .fl-area):not(.on) { opacity: .35; } .tracing :is(.fl-out, .fl-loop) { opacity: .35; }
 .floor .picked > rect { fill: var(--amber); stroke: var(--ink); } .floor .picked text { fill: #121212; } .floor .picked :is(.fl-glyph, .fl-icon) { stroke: #121212; }
-.fl-panels, .fl-stack { display: grid; } .fl-panel, .fl-stack > p { grid-area: 1 / 1; visibility: hidden; } .fl-panel.on, .fl-panel.on .fl-stack > .on { visibility: visible; } .fl-panels { border-top: 1px solid var(--faint); padding-top: 1rem; }
+.fl-panels, .fl-stack { display: grid; } .fl-panel, .fl-stack > div { grid-area: 1 / 1; visibility: hidden; } .fl-panel.on, .fl-panel.on .fl-stack > .on { visibility: visible; } .fl-panels { border-top: 1px solid var(--faint); padding-top: 1rem; }
 .fl-panel { display: grid; gap: .6rem; align-content: start; } .fl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; } .fl-head b { font-size: 1.25rem; font-weight: 800; letter-spacing: -.025em; } .fl-facts { color: var(--soft); }
-.fl-steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; } .fl-steps button { font: 600 .93rem/1.2 Atkinson, system-ui, sans-serif; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 3px; padding: .32rem .6rem; cursor: pointer; } .fl-steps .decide { border-style: dashed; } .fl-steps .change { border-color: var(--amber); } .fl-steps button[aria-pressed="true"] { background: var(--ink); color: var(--paper); } .fl-steps .change[aria-pressed="true"] { background: var(--amber); color: #121212; }
+.fl-steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; } .fl-steps button { display: inline-flex; align-items: center; gap: .4rem; font: 600 .93rem/1.2 Atkinson, system-ui, sans-serif; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 3px; padding: .32rem .6rem; cursor: pointer; } .fl-steps svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; } .fl-steps [hidden] { display: none; } .fl-steps .play { background: var(--ink); color: var(--paper); min-width: 4.6rem; justify-content: center; } .fl-steps .decide { border-style: dashed; } .fl-steps .change { border-color: var(--amber); } .fl-steps button[aria-pressed="true"] { background: var(--ink); color: var(--paper); } .fl-steps .change[aria-pressed="true"] { background: var(--amber); color: #121212; }
+.fl-stack > div { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: .6rem 1.6rem; padding-top: .5rem; min-height: 5rem; } .fl-stack p { flex: 1 1 18rem; } .fl-arts { display: flex; flex-wrap: wrap; gap: .4rem .8rem; } .fl-arts .art { width: 128px; }
+.floor .is-read > rect, .floor .is-decide > rect { stroke: var(--ink); } .floor .is-decide > rect { stroke-dasharray: 5 3; } .floor .is-change > rect { stroke: var(--amber); stroke-width: 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .fl-link:is(.read, .change).on { stroke-dasharray: 1; animation: fl-draw .5s ease-out; } .fl-loop { animation: fl-crawl 1.6s linear infinite; }
+  @keyframes fl-draw { from { stroke-dashoffset: 1; } } @keyframes fl-crawl { to { stroke-dashoffset: -18; } }
+}
 
 /* the plates: whatever labels, counts or sets something is in mono */
 .tagline, .area h3 span, .example, .legend, .suggested, .places, .config, .status, .sheet dt, .profile, .kind, .back, .step > p, .ranks li::before, .closing figcaption, footer, .bar, .loop-key { font-family: Atkinson Mono, ui-monospace, monospace; }
@@ -356,27 +362,48 @@ for (const button of document.querySelectorAll(".copy")) {
   });
 }
 
-// The factory floor. Pointing at an agent or area traces it, picking it keeps the trace, and a step narrows it to that step.
+// The factory floor. Pointing at an agent or area traces it, picking it keeps the trace, a step narrows it to that step,
+// and playing goes through the steps in order.
 const floor = document.querySelector(".loop");
 if (floor) {
   const picks = [...floor.querySelectorAll("[data-pick]")], links = [...floor.querySelectorAll(".fl-link")], panels = [...floor.querySelectorAll(".fl-panel")];
-  let picked = "", over = "", step = "";
+  let picked = "", over = "", step = "", timer = 0;
   function show() {
-    const id = over || picked, at = id === picked ? step : "", ends = new Set([id]);
+    const id = over || picked, at = id === picked ? step : "", ends = new Set([id]), kinds = new Map();
     for (const l of links) {
       const on = (l.dataset.agent === id && (!at || l.dataset.steps.split(" ").includes(at))) || l.dataset.area === id;
       l.classList.toggle("on", on);
-      if (on) ends.add(l.dataset.agent).add(l.dataset.area);
+      if (on) { ends.add(l.dataset.agent).add(l.dataset.area); kinds.set(l.dataset.area, [...(kinds.get(l.dataset.area) ?? []), l.dataset.kind]); }
     }
     floor.classList.toggle("tracing", Boolean(id));
+    // An area's outline says the most that is done to it.
+    for (const p of picks) for (const [i, k] of ["change", "decide", "read"].entries()) { const done = kinds.get(p.dataset.pick) ?? []; p.classList.toggle(`is-${k}`, p.dataset.pick !== id && done.includes(k) && !["change", "decide"].slice(0, i).some((m) => done.includes(m))); }
     for (const p of picks) { p.classList.toggle("on", ends.has(p.dataset.pick)); p.classList.toggle("picked", p.dataset.pick === picked); p.setAttribute("aria-pressed", String(p.dataset.pick === picked)); }
     for (const p of panels) {
       p.classList.toggle("on", p.dataset.for === id);
-      for (const b of p.querySelectorAll("button")) b.setAttribute("aria-pressed", String(p.dataset.for === id && b.dataset.step === at));
-      for (const t of p.querySelectorAll(".fl-stack > p")) t.classList.toggle("on", (t.dataset.step ?? "") === (p.dataset.for === id ? at : ""));
+      for (const b of p.querySelectorAll("[data-step][aria-pressed]")) b.setAttribute("aria-pressed", String(p.dataset.for === id && b.dataset.step === at));
+      for (const t of p.querySelectorAll(".fl-stack > div")) t.classList.toggle("on", (t.dataset.step ?? "") === (p.dataset.for === id ? at : ""));
     }
   }
-  const pick = (id) => { picked = picked === id ? "" : id; over = step = ""; show(); };
+  // Where the floor is wider than the screen, a step brings what it works on into view.
+  const scroller = floor.querySelector(".loop-scroll");
+  function follow() {
+    if (!step || scroller.scrollWidth <= scroller.clientWidth) return;
+    const at = floor.querySelector(".fl-area.on").getBoundingClientRect(), view = scroller.getBoundingClientRect();
+    scroller.scrollBy({ left: at.left + at.width / 2 - view.left - view.width / 2, behavior: still.matches ? "auto" : "smooth" });
+  }
+  const plays = [...floor.querySelectorAll(".play")];
+  const stop = () => { clearTimeout(timer); timer = 0; for (const b of plays) b.textContent = "Play"; };
+  // Each step stays up long enough to read, and waits while the pointer is on something else. The end shows the whole trace.
+  function advance() {
+    if (over && over !== picked) { timer = setTimeout(advance, 400); return; }
+    const texts = [...panels.find((p) => p.dataset.for === picked).querySelectorAll(".fl-stack > [data-step]")], next = step === "" ? 0 : +step + 1;
+    if (next === texts.length) { step = ""; stop(); show(); return; }
+    step = String(next); show(); follow();
+    timer = setTimeout(advance, 1400 + texts[next].textContent.length * 28);
+  }
+  for (const b of plays) { b.hidden = false; b.addEventListener("click", () => { if (timer) stop(); else { b.textContent = "Pause"; advance(); } }); }
+  const pick = (id) => { stop(); picked = picked === id ? "" : id; over = step = ""; show(); };
   for (const p of picks) {
     const id = p.dataset.pick;
     p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { over = id; show(); } });
@@ -384,7 +411,7 @@ if (floor) {
     p.addEventListener("click", () => pick(id));
     p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(id); } });
   }
-  for (const b of floor.querySelectorAll(".fl-steps button")) b.addEventListener("click", () => { step = step === b.dataset.step ? "" : b.dataset.step; show(); });
+  for (const b of floor.querySelectorAll(".fl-steps [data-step]")) b.addEventListener("click", () => { stop(); step = step === b.dataset.step ? "" : b.dataset.step; show(); follow(); });
   // A link to an agent opens its chain, from the floor or from another page.
   const open = () => { const row = document.querySelector(`details${location.hash || "#none"}`); if (row) { row.open = true; all(); row.scrollIntoView({ block: "start" }); } };
   for (const a of floor.querySelectorAll(".fl-head a")) a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", a.hash); open(); });

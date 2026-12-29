@@ -88,27 +88,48 @@ for (const button of document.querySelectorAll(".copy")) {
   });
 }
 
-// The factory floor. Pointing at an agent or area traces it, picking it keeps the trace, and a step narrows it to that step.
+// The factory floor. Pointing at an agent or area traces it, picking it keeps the trace, a step narrows it to that step,
+// and playing goes through the steps in order.
 const floor = document.querySelector(".loop");
 if (floor) {
   const picks = [...floor.querySelectorAll("[data-pick]")], links = [...floor.querySelectorAll(".fl-link")], panels = [...floor.querySelectorAll(".fl-panel")];
-  let picked = "", over = "", step = "";
+  let picked = "", over = "", step = "", timer = 0;
   function show() {
-    const id = over || picked, at = id === picked ? step : "", ends = new Set([id]);
+    const id = over || picked, at = id === picked ? step : "", ends = new Set([id]), kinds = new Map();
     for (const l of links) {
       const on = (l.dataset.agent === id && (!at || l.dataset.steps.split(" ").includes(at))) || l.dataset.area === id;
       l.classList.toggle("on", on);
-      if (on) ends.add(l.dataset.agent).add(l.dataset.area);
+      if (on) { ends.add(l.dataset.agent).add(l.dataset.area); kinds.set(l.dataset.area, [...(kinds.get(l.dataset.area) ?? []), l.dataset.kind]); }
     }
     floor.classList.toggle("tracing", Boolean(id));
+    // An area's outline says the most that is done to it.
+    for (const p of picks) for (const [i, k] of ["change", "decide", "read"].entries()) { const done = kinds.get(p.dataset.pick) ?? []; p.classList.toggle(`is-${k}`, p.dataset.pick !== id && done.includes(k) && !["change", "decide"].slice(0, i).some((m) => done.includes(m))); }
     for (const p of picks) { p.classList.toggle("on", ends.has(p.dataset.pick)); p.classList.toggle("picked", p.dataset.pick === picked); p.setAttribute("aria-pressed", String(p.dataset.pick === picked)); }
     for (const p of panels) {
       p.classList.toggle("on", p.dataset.for === id);
-      for (const b of p.querySelectorAll("button")) b.setAttribute("aria-pressed", String(p.dataset.for === id && b.dataset.step === at));
-      for (const t of p.querySelectorAll(".fl-stack > p")) t.classList.toggle("on", (t.dataset.step ?? "") === (p.dataset.for === id ? at : ""));
+      for (const b of p.querySelectorAll("[data-step][aria-pressed]")) b.setAttribute("aria-pressed", String(p.dataset.for === id && b.dataset.step === at));
+      for (const t of p.querySelectorAll(".fl-stack > div")) t.classList.toggle("on", (t.dataset.step ?? "") === (p.dataset.for === id ? at : ""));
     }
   }
-  const pick = (id) => { picked = picked === id ? "" : id; over = step = ""; show(); };
+  // Where the floor is wider than the screen, a step brings what it works on into view.
+  const scroller = floor.querySelector(".loop-scroll");
+  function follow() {
+    if (!step || scroller.scrollWidth <= scroller.clientWidth) return;
+    const at = floor.querySelector(".fl-area.on").getBoundingClientRect(), view = scroller.getBoundingClientRect();
+    scroller.scrollBy({ left: at.left + at.width / 2 - view.left - view.width / 2, behavior: still.matches ? "auto" : "smooth" });
+  }
+  const plays = [...floor.querySelectorAll(".play")];
+  const stop = () => { clearTimeout(timer); timer = 0; for (const b of plays) b.textContent = "Play"; };
+  // Each step stays up long enough to read, and waits while the pointer is on something else. The end shows the whole trace.
+  function advance() {
+    if (over && over !== picked) { timer = setTimeout(advance, 400); return; }
+    const texts = [...panels.find((p) => p.dataset.for === picked).querySelectorAll(".fl-stack > [data-step]")], next = step === "" ? 0 : +step + 1;
+    if (next === texts.length) { step = ""; stop(); show(); return; }
+    step = String(next); show(); follow();
+    timer = setTimeout(advance, 1400 + texts[next].textContent.length * 28);
+  }
+  for (const b of plays) { b.hidden = false; b.addEventListener("click", () => { if (timer) stop(); else { b.textContent = "Pause"; advance(); } }); }
+  const pick = (id) => { stop(); picked = picked === id ? "" : id; over = step = ""; show(); };
   for (const p of picks) {
     const id = p.dataset.pick;
     p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { over = id; show(); } });
@@ -116,7 +137,7 @@ if (floor) {
     p.addEventListener("click", () => pick(id));
     p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(id); } });
   }
-  for (const b of floor.querySelectorAll(".fl-steps button")) b.addEventListener("click", () => { step = step === b.dataset.step ? "" : b.dataset.step; show(); });
+  for (const b of floor.querySelectorAll(".fl-steps [data-step]")) b.addEventListener("click", () => { stop(); step = step === b.dataset.step ? "" : b.dataset.step; show(); follow(); });
   // A link to an agent opens its chain, from the floor or from another page.
   const open = () => { const row = document.querySelector(`details${location.hash || "#none"}`); if (row) { row.open = true; all(); row.scrollIntoView({ block: "start" }); } };
   for (const a of floor.querySelectorAll(".fl-head a")) a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", a.hash); open(); });
