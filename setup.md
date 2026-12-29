@@ -33,14 +33,14 @@ Capture your shared operating rules in one place before turning on automated cha
 - **Area owners & decision scope:** Name an owner for each of the 13 areas. State which bounded, reversible Decides an agent may make and which must go to the Queue for a human.
 - **Cells & least privilege:** Record each cell’s files, the lock order for multi-cell work and least-privilege access: every run gets only the paths, secrets, computers and network access its processes need.
 - **Computers, models & budgets:** Put shared hardware on one schedule. Fill owned computers and flat-rate plans before metered APIs, run unattended work overnight and match model tiers to process difficulty.
-- **Quality gates & fault response:** Put inline hold points on irreversible releases, live data, and compliance gates, and run slower Tests and Reviews offline. Scale checking depth to failure impact (FMEA), tighten or pause chains on repeated failures (ISO 2859-1 switching rules), and state what halts and who gets notified on faults (Andon).
+- **Quality gates & fault response:** Put inline hold points on irreversible releases, live data, and compliance gates, and run slower Tests and Reviews off-line. Scale checking depth to failure impact (FMEA), tighten or pause chains on repeated failures (ISO 2859-1 switching rules), and state what halts and who gets notified on faults (Andon).
 
 ## 4. Cover all four operations
 
 Following [ISA-88](https://en.wikipedia.org/wiki/ISA-88), logical chains stay portable across teams and hardware while your Playbook supplies the local bindings. Following ISA-95 Part 3, cover all four operations so maintenance and quality keep pace with feature work.
 
 - **Production.** Chains that change intent or code (such as the Fix and Intent agents). Scope each Revise to one side, cite the governing decision and send out-of-scope issues to the Queue instead of widening the run.
-- **Quality.** Offline Tests, independent Review (a fresh agent and context from whoever made the change) and Audit chains running often enough to stay close behind Production. Prove tests and reusable components once, then reuse them.
+- **Quality.** Off-line Tests, independent Review (a fresh agent and context from whoever made the change) and Audit chains running often enough to stay close behind Production. Prove tests and reusable components once, then reuse them.
 - **Maintenance.** Chains for Dependencies, Builds and releases, Tools/scripts and mistake-proofing: turning repeat prompt corrections into types, linters, permissions or hooks. Well suited to overnight runs.
 - **Inventory.** Chains for Queue Triage, Docs cleanup and run preparation: pulling the work item, its governing Decisions and Specs, and the relevant files together before a run starts, and trimming startup tools so context stays small. Prepare items on demand to keep a small ready buffer.
 
@@ -537,7 +537,7 @@ The same Fix agent chain adapts to two very different businesses through the Pla
 - **Cells & monuments:** 3 module cells; lockfile regenerated at merge
 - **Authority & ratification:** Agent Decides fixes within Specs; human approves releases and Ratifies agent-drafted Decisions and Specs
 - **Computers & budget:** Laptop and flat-rate plan for daytime fixes; overnight runs for Dependencies and Docs; $0 metered API spend
-- **Quality & controls:** Fresh-context agent Review plus weekly human spot-checks; fast unit tests inline, full suite offline every 30 minutes; hold point on release
+- **Quality & controls:** Fresh-context agent Review plus weekly human spot-checks; fast unit tests inline, full suite off-line every 30 minutes; hold point on release
 
 ### 12-person audited B2B company
 
@@ -546,7 +546,7 @@ The same Fix agent chain adapts to two very different businesses through the Pla
 - **Cells & monuments:** 5 service cells; shared OpenAPI schema split per service; fixed lock order for cross-service bugs
 - **Authority & ratification:** Engineers own areas; CTO approves security and schema changes and Ratifies agent-drafted Decisions and Specs. Repo permissions enforce Segregation of Duties: an agent may Add new tests, but cannot Review its own work or weaken, skip or delete existing Tests or CI checks
 - **Computers & budget:** Shared CI runners and staging DB on one schedule; flat-rate fast model runs Observe, Search and preparation; metered frontier model runs Prove and Fix up to the monthly cap
-- **Quality & controls:** Inline hold points on auth, billing and migrations; offline full suite and independent Review on low-risk cells. Two failures in five runs tighten review, and continued failures pause auto-merge. Run ID, model version and intent are logged for SOC 2
+- **Quality & controls:** Inline hold points on auth, billing and migrations; off-line full suite and independent Review on low-risk cells. Two failures in five runs tighten review, and continued failures pause auto-merge. Run ID, model version and intent are logged for SOC 2
 
 ## 6. Measure and improve
 
@@ -565,5 +565,5 @@ Hand this prompt to an agent in your repository to draft your first Playbook:
 Read Toroid’s framework and setup guide at https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json and setup.json in https://github.com/bubba8587/toroid), then set up this repository:
 1. Inspect the last 60 days of non-merge git log (skipping bulk formatting or rename commits). Flag monuments (files that keep turning up across otherwise unrelated commits, including generated files and lockfiles), set them aside, and group files that usually change together into candidate cells.
 2. Interview me for the six Step 1 inputs: people & authority, computers, money & spend agreements, obligations, work & cadence, and business priorities. Do not guess missing inputs.
-3. Draft PLAYBOOK.md, marked agent-made and unratified until a human Ratifies it. Define provenance granularity, how every process handles provenance, ratification rules, owners for all 13 areas, file cells, computer and model schedules, hold points, offline checks, initial chains across Production, Quality, Maintenance and Inventory, and a run log in Docs with a regular improvement loop (find the bottleneck, change one setting at a time, check the prediction and revert if worse).
+3. Draft PLAYBOOK.md, marked agent-made and unratified until a human Ratifies it. Define provenance granularity, how every process handles provenance, ratification rules, owners for all 13 areas, file cells, computer and model schedules, hold points, off-line checks, initial chains across Production, Quality, Maintenance and Inventory, and a run log in Docs with a regular improvement loop (find the bottleneck, change one setting at a time, check the prediction and revert if worse).
 ```

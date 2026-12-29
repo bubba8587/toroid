@@ -16,7 +16,7 @@ Because the published ISO/ISA standards are paywalled, this section relies on pu
 | File-ownership cells, pull buffers, and kitting | [Cellular manufacturing](https://en.wikipedia.org/wiki/Cellular_manufacturing), [Kanban](https://en.wikipedia.org/wiki/Kanban) |
 | Fixed vs. metered capacity, finite-capacity scheduling, lights-out runs | [Base load](https://en.wikipedia.org/wiki/Base_load), [Finite-capacity scheduling](https://www.ifm.eng.cam.ac.uk/research/dstools/finite-capacity-scheduling/), [Lights-out manufacturing](https://en.wikipedia.org/wiki/Lights_out_(manufacturing)) |
 | Independent approval and solo compensating controls | [Separation of duties](https://en.wikipedia.org/wiki/Separation_of_duties), [Compensating controls](https://cfo.ufl.edu/procedures-training-resources/internal-controls/compensating-controls/) |
-| Risk-weighted verification, mandatory gates, offline checks, adaptive inspection and fault response | [FMEA](https://asq.org/quality-resources/fmea), [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Offline inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [ISO 2859-1:2026](https://www.iso.org/standard/2859-1), [Andon](https://en.wikipedia.org/wiki/Andon_(manufacturing)) |
+| Risk-weighted verification, mandatory gates, off-line checks, adaptive inspection and fault response | [FMEA](https://asq.org/quality-resources/fmea), [Hold point](https://help.aconex.com/implementation/hold-point--witness-point/), [Off-line inspection](https://roboflow.com/blog/inline-vs-offline-inspection), [ISO 2859-1:2026](https://www.iso.org/standard/2859-1), [Andon](https://en.wikipedia.org/wiki/Andon_(manufacturing)) |
 | Business priority dimensions | [SCOR](https://en.wikipedia.org/wiki/Supply_chain_operations_reference) |
 
 ## Trials
@@ -44,7 +44,7 @@ One day of telemetry from [Solenoid](https://github.com/bubba8587/solenoid) (202
 | Clear, worldbuilding | 11 | 16 | 63k → 199k | 539k | 533k | 32% | 54% | 14% |
 | Clear, performance | 4 | 14 | 63k → 160k | 425k | 422k | 38% | 46% | 16% |
 
-This formula breaks down completed runs after the fact; it does not predict turn count or output size. Starting at 16k instead of 61k–68k cuts weighted cost by 24%–28% on the smaller runs for the same turn count, though the second Triage run still cost more overall because it took more turns and wrote more output.
+This formula breaks down completed runs after the fact; it does not predict turn count or output size. Starting at 16k instead of 61k–68k would cut weighted cost by an estimated 25%–29% on the four smaller runs, at the same turn count, though the second Triage run still cost more overall because it took more turns and wrote more output.
 
 ### Supporting observations
 
@@ -55,20 +55,20 @@ This formula breaks down completed runs after the fact; it does not predict turn
 | Context degradation | A single run asked to triage and check 249 items skipped whole sections. |
 | SMED (startup stripping) | Restricting an agent to its chain’s toolset cut starting context from 61k–68k tokens to 16k tokens. |
 | Kanban / kitting | A deterministic pre-filter narrowed 249 Queue items to 50 candidates while keeping all 3 confirmed completed items. |
-| Offline inspection | In one long session, test turns made up at most 32% of weighted token cost and 48% of tool wait time (upper bound: mixed turns counted whole); 43 runs caught 5 real defects. |
+| Off-line inspection | In one long session, test turns made up at most 32% of weighted token cost and 48% of tool wait time (upper bound: mixed turns counted whole); 43 runs caught 5 real defects. |
 | Cheap rework | [Empirical study of 171 software projects](https://arxiv.org/abs/1609.04886) found no consistent increase in fix effort when defects were resolved later. |
 
-### Offline inspection break-even
+### Off-line inspection break-even
 
-On those seven runs, 18 test turns averaged ~20k weighted tokens each (~60k per job at 3 inline test turns). Whether offline testing saves tokens depends on the *incremental* cost of a later repair run (setup plus re-learning):
+On those seven runs, 18 test turns averaged ~20k weighted tokens each (~60k per job at 3 inline test turns). Whether off-line testing saves tokens depends on the *incremental* cost of a later repair run (setup plus re-learning):
 
-| Incremental repair cost | Offline inspection saves tokens when defect rate is below |
+| Incremental repair cost | Off-line inspection saves tokens when defect rate is below |
 |---|---|
 | < 60k | Always |
 | 150k | 40% (2 in 5 jobs) |
 | 425k (full small run) | 14% (1 in 7 jobs) |
 
-Wall-clock time favors offline inspection even more, since frontline runs don’t wait on test suites.
+Wall-clock time favors off-line inspection even more, since frontline runs don’t wait on test suites.
 
 ## Open questions for the core framework
 

@@ -41,7 +41,7 @@
     "items": [
       {
         "name": "Pre-release rework is cheap",
-        "text": "A bad physical part is scrapped; bad code is patched. Until code ships or touches live data, catching a bug a step later costs little more than catching it inline. Save inline hold points for irreversible or regulated steps, and run slower Tests and Reviews offline."
+        "text": "A bad physical part is scrapped; bad code is patched. Until code ships or touches live data, catching a bug a step later costs little more than catching it inline. Save inline hold points for irreversible or regulated steps, and run slower Tests and Reviews off-line."
       },
       {
         "name": "Agent capacity scales on demand",
@@ -69,7 +69,7 @@
       },
       {
         "name": "Cover all four operations from ISA-95 Part 3",
-        "text": "Balance chains across Production (features, fixes, Specs), Quality (offline Tests, independent Review and Audit), Maintenance (Dependencies, Builds and releases, Tools/scripts and mistake-proofing), and Inventory (Queue Triage, context preparation and Docs)."
+        "text": "Balance chains across Production (features, fixes, Specs), Quality (off-line Tests, independent Review and Audit), Maintenance (Dependencies, Builds and releases, Tools/scripts and mistake-proofing), and Inventory (Queue Triage, context preparation and Docs)."
       },
       {
         "name": "Make the work observable",
@@ -90,7 +90,7 @@
       },
       {
         "name": "Faster feedback without skipping safeguards",
-        "text": "Offline checks keep daily work moving past slow test suites, while inline hold points still guard releases, live data and compliance."
+        "text": "Off-line checks keep daily work moving past slow test suites, while inline hold points still guard releases, live data and compliance."
       },
       {
         "name": "Improvements that stick",

@@ -78,7 +78,7 @@
       ],
       [
         "Quality gates & fault response",
-        "Put inline hold points on irreversible releases, live data, and compliance gates, and run slower Tests and Reviews offline. Scale checking depth to failure impact (FMEA), tighten or pause chains on repeated failures (ISO 2859-1 switching rules), and state what halts and who gets notified on faults (Andon)."
+        "Put inline hold points on irreversible releases, live data, and compliance gates, and run slower Tests and Reviews off-line. Scale checking depth to failure impact (FMEA), tighten or pause chains on repeated failures (ISO 2859-1 switching rules), and state what halts and who gets notified on faults (Andon)."
       ]
     ]
   },
@@ -92,7 +92,7 @@
       },
       {
         "name": "Quality",
-        "text": "Offline Tests, independent Review (a fresh agent and context from whoever made the change) and Audit chains running often enough to stay close behind Production. Prove tests and reusable components once, then reuse them."
+        "text": "Off-line Tests, independent Review (a fresh agent and context from whoever made the change) and Audit chains running often enough to stay close behind Production. Prove tests and reusable components once, then reuse them."
       },
       {
         "name": "Maintenance",
@@ -321,7 +321,7 @@
           ],
           [
             "Quality & controls",
-            "Fresh-context agent Review plus weekly human spot-checks; fast unit tests inline, full suite offline every 30 minutes; hold point on release"
+            "Fresh-context agent Review plus weekly human spot-checks; fast unit tests inline, full suite off-line every 30 minutes; hold point on release"
           ]
         ]
       },
@@ -343,7 +343,7 @@
           ],
           [
             "Quality & controls",
-            "Inline hold points on auth, billing and migrations; offline full suite and independent Review on low-risk cells. Two failures in five runs tighten review, and continued failures pause auto-merge. Run ID, model version and intent are logged for SOC 2"
+            "Inline hold points on auth, billing and migrations; off-line full suite and independent Review on low-risk cells. Two failures in five runs tighten review, and continued failures pause auto-merge. Run ID, model version and intent are logged for SOC 2"
           ]
         ]
       }
@@ -361,7 +361,7 @@
     "prompt": {
       "title": "Run this with an agent",
       "text": "Hand this prompt to an agent in your repository to draft your first Playbook:",
-      "code": "Read Toroid’s framework and setup guide at https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json and setup.json in https://github.com/bubba8587/toroid), then set up this repository:\n1. Inspect the last 60 days of non-merge git log (skipping bulk formatting or rename commits). Flag monuments (files that keep turning up across otherwise unrelated commits, including generated files and lockfiles), set them aside, and group files that usually change together into candidate cells.\n2. Interview me for the six Step 1 inputs: people & authority, computers, money & spend agreements, obligations, work & cadence, and business priorities. Do not guess missing inputs.\n3. Draft PLAYBOOK.md, marked agent-made and unratified until a human Ratifies it. Define provenance granularity, how every process handles provenance, ratification rules, owners for all 13 areas, file cells, computer and model schedules, hold points, offline checks, initial chains across Production, Quality, Maintenance and Inventory, and a run log in Docs with a regular improvement loop (find the bottleneck, change one setting at a time, check the prediction and revert if worse)."
+      "code": "Read Toroid’s framework and setup guide at https://bubba8587.github.io/toroid/ and https://bubba8587.github.io/toroid/setup.html (or framework.json, layer-2.json and setup.json in https://github.com/bubba8587/toroid), then set up this repository:\n1. Inspect the last 60 days of non-merge git log (skipping bulk formatting or rename commits). Flag monuments (files that keep turning up across otherwise unrelated commits, including generated files and lockfiles), set them aside, and group files that usually change together into candidate cells.\n2. Interview me for the six Step 1 inputs: people & authority, computers, money & spend agreements, obligations, work & cadence, and business priorities. Do not guess missing inputs.\n3. Draft PLAYBOOK.md, marked agent-made and unratified until a human Ratifies it. Define provenance granularity, how every process handles provenance, ratification rules, owners for all 13 areas, file cells, computer and model schedules, hold points, off-line checks, initial chains across Production, Quality, Maintenance and Inventory, and a run log in Docs with a regular improvement loop (find the bottleneck, change one setting at a time, check the prediction and revert if worse)."
     }
   }
 }
