@@ -19,3 +19,5 @@ Each push to `develop` deploys the site, and that is where the author looks, so 
 ## Look
 - The author prefers smaller and denser (2026-12-29): type stays one size on every desktop width, and a wider screen gets
   more columns, not bigger text.
+- A title and the words that define it stay together: never a name on the left with its text half a page away.
+- Text sets share one four-column grid, so edges line up from section to section. Don't switch between two, three and four.
