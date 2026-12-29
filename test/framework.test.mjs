@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { AGAIN, AGENTS, F, L2, NEEDS, domainOf, outputs, prompt } from "../build.mjs";
-import { floorFlows } from "../site/art.mjs";
+import { ROOMS, doings } from "../site/floor.mjs";
 
 const areas = F.areas.map((a) => a.name);
 const chains = [...F.chains.chains, ...(L2.chains?.chains ?? [])];
@@ -117,10 +117,14 @@ test("each agent in the setup guide is one of its four operations, and its promp
     for (const r of F.rules.rules) assert.ok(prompt(c).includes(r.text), `${c.name}: ${r.rule}`);
   }
 });
-test("the factory floor draws exactly what each agent's chain reads and changes", () => {
-  const flows = floorFlows(AGENTS, domainOf);
-  assert.deepEqual(Object.keys(flows).sort(), AGENTS.map((c) => c.name).sort());
-  for (const [name, { drawn, done }] of Object.entries(flows)) assert.deepEqual(drawn, done, name);
+test("the factory floor has every area and agent once, with each agent over something it changes", () => {
+  assert.deepEqual(ROOMS.flatMap((r) => r.areas).sort(), [...areas].sort());
+  const placed = ROOMS.flatMap((r) => r.agents);
+  assert.deepEqual(placed.map(([name]) => name).sort(), AGENTS.map((c) => c.name).sort());
+  for (const [name, , home] of placed) {
+    const changed = doings(AGENTS.find((c) => c.name === name), domainOf).filter((s) => s.kind === "change").flatMap((s) => s.areas);
+    for (const a of home) assert.ok(changed.includes(a), `${name}: ${a}`);
+  }
 });
 test("the built files are current (node build.mjs)", () => {
   for (const [name, text] of Object.entries(outputs())) assert.equal(readFileSync(new URL(`../${name}`, import.meta.url), "utf8"), text, name);

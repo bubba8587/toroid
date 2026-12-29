@@ -2,7 +2,8 @@
 // Run: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { areaIcon, artLegend, blankChain, factoryFloor, processArt, resourceIcon, themeIcon } from "./site/art.mjs";
+import { areaIcon, artLegend, blankChain, processArt, resourceIcon, themeIcon } from "./site/art.mjs";
+import { factoryFloor } from "./site/floor.mjs";
 import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
 
 const SITE = "https://bubba8587.github.io/toroid/";
@@ -149,7 +150,7 @@ export function prompt(c) {
 }
 const promptBox = (code, h = "h4", title = "Prompt") => `<div class="prompt-head"><${h}>${title}</${h}><button type="button" class="copy" hidden>Copy</button></div><pre class="prompt-box"><code>${esc(code)}</code></pre>`;
 const agents = () => `<div class="agents"><h3>${S.chains.agents.title}</h3>
-${factoryFloor(AGENTS, idOf)}
+${factoryFloor(AGENTS, { idOf, domainOf, areas: F.areas })}
 ${AGENTS.map((c) => `<details class="agent" id="agent-${idOf(c.name)}"><summary><span class="kind">${c.kind}</span><b>${esc(c.name)}</b></summary>${chain(c, 0, "./")}${promptBox(prompt(c))}</details>`).join("\n")}</div>`;
 const standard = ({ text, link }, base = "") => {
   const linked = refs(domainRefs(esc(text), base), "", base);

@@ -88,62 +88,38 @@ for (const button of document.querySelectorAll(".copy")) {
   });
 }
 
-// Interactive mock factory floor: trace a station's input/output pipes and open its chain below on click.
-const loop = document.querySelector(".loop");
-if (loop) {
-  const lines = [...loop.querySelectorAll(".loop-status > span")];
-  const stations = [...loop.querySelectorAll(".fl-station")];
-  const pipes = [...loop.querySelectorAll(".fl-pipe")];
-  const nodes = [...loop.querySelectorAll(".fl-node")];
-  const panels = Object.fromEntries([...document.querySelectorAll("details.agent[id]")].map((el) => [el.id, el]));
-  let active = null, hovered = null;
-
-  function renderFloor() {
-    const focused = hovered ?? active;
-    loop.classList.toggle("tracing", Boolean(focused));
-    for (const s of stations) {
-      s.classList.toggle("active", s === active);
-      s.classList.toggle("hover", s === hovered);
-      s.setAttribute("aria-pressed", String(s === active));
+// The factory floor. Pointing at an agent or area traces it, picking it keeps the trace, and a step narrows it to that step.
+const floor = document.querySelector(".loop");
+if (floor) {
+  const picks = [...floor.querySelectorAll("[data-pick]")], links = [...floor.querySelectorAll(".fl-link")], panels = [...floor.querySelectorAll(".fl-panel")];
+  let picked = "", over = "", step = "";
+  function show() {
+    const id = over || picked, at = id === picked ? step : "", ends = new Set([id]);
+    for (const l of links) {
+      const on = (l.dataset.agent === id && (!at || l.dataset.steps.split(" ").includes(at))) || l.dataset.area === id;
+      l.classList.toggle("on", on);
+      if (on) ends.add(l.dataset.agent).add(l.dataset.area);
     }
-    const id = focused?.dataset.station ?? "";
-    const linked = new Set();
-    for (const p of pipes) {
-      const { from, to } = p.dataset, reads = Boolean(id) && to === id, writes = Boolean(id) && from === id;
-      p.classList.toggle("is-read", reads);
-      p.classList.toggle("is-write", writes);
-      if (reads) linked.add(from);
-      if (writes) linked.add(to);
+    floor.classList.toggle("tracing", Boolean(id));
+    for (const p of picks) { p.classList.toggle("on", ends.has(p.dataset.pick)); p.classList.toggle("picked", p.dataset.pick === picked); p.setAttribute("aria-pressed", String(p.dataset.pick === picked)); }
+    for (const p of panels) {
+      p.classList.toggle("on", p.dataset.for === id);
+      for (const b of p.querySelectorAll("button")) b.setAttribute("aria-pressed", String(p.dataset.for === id && b.dataset.step === at));
+      for (const t of p.querySelectorAll(".fl-stack > p")) t.classList.toggle("on", (t.dataset.step ?? "") === (p.dataset.for === id ? at : ""));
     }
-    for (const n of nodes) n.classList.toggle("linked", linked.has(n.dataset.node));
-    for (const l of lines) l.classList.toggle("on", (l.dataset.for ?? "") === id);
   }
-
-  function toggleStation(s) {
-    const target = panels[s.dataset.target];
-    const closing = active === s && target?.open;
-    active = closing ? null : s;
-    for (const p of Object.values(panels)) p.open = !closing && p === target;
-    renderFloor();
-    if (!closing && target) { all(); target.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "nearest" }); }
+  const pick = (id) => { picked = picked === id ? "" : id; over = step = ""; show(); };
+  for (const p of picks) {
+    const id = p.dataset.pick;
+    p.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { over = id; show(); } });
+    p.addEventListener("pointerleave", () => { over = ""; show(); });
+    p.addEventListener("click", () => pick(id));
+    p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(id); } });
   }
-
-  for (const s of stations) {
-    s.addEventListener("mouseenter", () => { hovered = s; renderFloor(); });
-    s.addEventListener("mouseleave", () => { hovered = null; renderFloor(); });
-    s.addEventListener("focus", () => { hovered = s; renderFloor(); });
-    s.addEventListener("blur", () => { hovered = null; renderFloor(); });
-    s.addEventListener("click", () => toggleStation(s));
-    s.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleStation(s); } });
-  }
-  for (const [id, panel] of Object.entries(panels)) {
-    panel.addEventListener("toggle", () => {
-      if (panel.open) {
-        active = stations.find((s) => s.dataset.target === id) ?? active;
-        all();
-      } else if (active?.dataset.target === id) active = null;
-      renderFloor();
-    });
-  }
-  renderFloor();
+  for (const b of floor.querySelectorAll(".fl-steps button")) b.addEventListener("click", () => { step = step === b.dataset.step ? "" : b.dataset.step; show(); });
+  // A link to an agent opens its chain, from the floor or from another page.
+  const open = () => { const row = document.querySelector(`details${location.hash || "#none"}`); if (row) { row.open = true; all(); row.scrollIntoView({ block: "start" }); } };
+  for (const a of floor.querySelectorAll(".fl-head a")) a.addEventListener("click", (e) => { e.preventDefault(); history.pushState(null, "", a.hash); open(); });
+  addEventListener("hashchange", open); open();
 }
+for (const row of document.querySelectorAll("details.agent")) row.addEventListener("toggle", all);
