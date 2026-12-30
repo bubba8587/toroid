@@ -11,7 +11,7 @@
    "project/deck.css"
   ]
  },
- "title": "Scaling Agentic Workflows with Toroid",
+ "title": "Toroid: From Claude Chat to a Software Factory",
  "order": [
   "cover",
   "today",
@@ -38,23 +38,23 @@
  "cover": "cover",
  "sections": {
   "plateau": {
-   "description": "Basic Claude Enterprise proves AI works in chat, but scaling to autonomous runs hits four walls.",
+   "description": "What breaks as agent work grows past single-thread Claude chat.",
    "start": "cover"
   },
   "foundation": {
-   "description": "Toroid sits underneath your models and tools with 13 areas, 11 processes and two hard governance rules.",
+   "description": "Thirteen areas, eleven processes and two hard rules under your tools.",
    "start": "statement"
   },
   "audit": {
-   "description": "One bug followed through an autonomous chain, the audit trail it leaves and pre-flight checking.",
+   "description": "One bug through the Fix chain, the run log and pre-run checking.",
    "start": "chain"
   },
-  "scale": {
-   "description": "All four operations, managing scarce human attention and budgets, and scaling from pilot to SOC 2.",
+  "factory": {
+   "description": "Four operations, six scarce resources, two factories and setup steps.",
    "start": "operations"
   },
   "honest": {
-   "description": "What’s been measured, what Toroid doesn’t do for you and how to start with one workflow.",
+   "description": "Early numbers, what Toroid does not do and where to start.",
    "start": "numbers"
   }
  },
