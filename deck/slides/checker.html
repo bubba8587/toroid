@@ -1,13 +1,12 @@
 <section id="checker" class="dark">
-<h2 style="color:#fafafa">Catch workflow flaws before an agent ever runs</h2>
-<p class="lead" style="color:#b5b5b5">Toroid ships a small checker. Here’s a typical “plan → build → review” agent workflow tested before launch.</p>
-<div style="display:flex; gap:56px; margin-top:52px">
-<div style="width:560px; display:flex; flex-direction:column; gap:20px">
-<div style="border:2px solid #6a6a6a; padding:20px 28px; display:flex; flex-direction:column; gap:4px"><p class="mono" style="color:#b5b5b5">Step 1, Planner</p><h3 style="color:#fafafa">Decide</h3><p class="small" style="color:#d6d6d6">Break the ticket into tasks</p></div>
-<div style="border:2px solid #6a6a6a; padding:20px 28px; display:flex; flex-direction:column; gap:4px"><p class="mono" style="color:#b5b5b5">Step 2, Builder</p><h3 style="color:#fafafa">Revise</h3><p class="small" style="color:#d6d6d6">Do the tasks</p></div>
-<div style="border:2px solid #6a6a6a; padding:20px 28px; display:flex; flex-direction:column; gap:4px"><p class="mono" style="color:#b5b5b5">Step 3, Reviewer</p><h3 style="color:#fafafa">Prove</h3><p class="small" style="color:#d6d6d6">Check the result</p></div>
+<h2 style="color:#fafafa">Checked before an agent ever runs</h2>
+<div style="display:flex; gap:56px; margin-top:88px">
+<div style="width:480px; display:flex; flex-direction:column; gap:24px">
+<div style="border:2px solid #6a6a6a; padding:26px 32px; display:flex; flex-direction:column; gap:6px"><p class="mono" style="color:#b5b5b5">Step 1 · Planner</p><h3 style="color:#fafafa; font-size:38px">Decide</h3></div>
+<div style="border:2px solid #6a6a6a; padding:26px 32px; display:flex; flex-direction:column; gap:6px"><p class="mono" style="color:#b5b5b5">Step 2 · Builder</p><h3 style="color:#fafafa; font-size:38px">Revise</h3></div>
+<div style="border:2px solid #6a6a6a; padding:26px 32px; display:flex; flex-direction:column; gap:6px"><p class="mono" style="color:#b5b5b5">Step 3 · Reviewer</p><h3 style="color:#fafafa; font-size:38px">Prove</h3></div>
 </div>
-<div style="flex:1; background:#262626; padding:36px 40px; display:flex; flex-direction:column; gap:26px">
+<div style="flex:1; background:#262626; padding:40px 44px; display:flex; flex-direction:column; justify-content:center; gap:28px">
 <p class="mono" style="color:#ff8a4d">$ node tools/check-chain.mjs roles.json</p>
 <p class="mono" style="color:#ededed">step 1: Decide must come after a Search</p>
 <p class="mono" style="color:#ededed">step 3: Prove needs both an Observe and a Search first</p>
@@ -15,6 +14,4 @@
 <p class="mono" style="color:#ededed">step 3: “Functional code” changed since it was Observed (Observe it again before Prove)</p>
 </div>
 </div>
-<div style="flex:1"></div>
-<p class="take" style="color:#ededed">A strong model might do the right thing by luck. A checked chain makes the guardrails explicit.</p>
 </section>
