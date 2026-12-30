@@ -132,11 +132,12 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 ::selection { background: var(--amber); color: #121212; } li::marker { color: var(--amber); }
 .rod { height: 26px; background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat; }
 .rod i { display: block; height: 100%; width: calc(var(--loops) * 11.36px + 14px); background: linear-gradient(light-dark(#1a1a1a, #2c2c2c) 0 0) center / 100% 75.5% no-repeat; padding: 0 7px; } .rod i::before { content: ""; display: block; height: 100%; background: var(--amber); mask: url("COIL_TILE") 0 0 / 11.36px 100% repeat-x; }
-.ring { display: block; overflow: visible; } .ring .core, .core { stroke: var(--core, light-dark(var(--ink), var(--paper))); } .copper { fill: var(--amber); }
+.ring { display: block; overflow: visible; } .ring .core, .core { stroke: var(--core, light-dark(var(--ink), var(--paper))); } .copper { fill: var(--coil, var(--amber)); }
+.ring, .blank { --coil: light-dark(var(--ink), var(--amber)); } .ring.source { --coil: var(--amber); } .ring.slab { --coil: #121212; } /* by itself: a black coil on light and orange, orange on dark */
 .cables { z-index: 0; } .stop { z-index: 1; } .cables.front { z-index: 2; }
 .source { position: absolute; --size: 50px; width: var(--size); height: var(--size); left: calc(9px - var(--size) / 2); top: calc(9px - var(--size) / 2); }
 .area h3 span { justify-self: start; width: fit-content; background: var(--amber); color: #121212; font-weight: 650; padding: .08em .42em; margin: 0; position: absolute; left: 2.6rem; top: .5rem; } .area.first h3 span { left: 3.3rem; top: .85rem; }
-.hard .slab { --core: #121212; position: absolute; width: 12rem; right: 0; top: 50%; translate: 0 -50%; } 
+.hard .slab { position: absolute; width: 12rem; right: 0; top: 50%; translate: 0 -50%; } 
 @media (prefers-reduced-motion: no-preference) { @keyframes turn { to { rotate: 1turn; } } .slab { animation: turn 120s linear infinite; } }
 
 @media (min-width: 961px) {

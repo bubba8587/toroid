@@ -1,4 +1,7 @@
 // The mark: a ring wound with the coils of Solenoid's logo, and the wordmark its two loose wires run through.
+// The colors (the author's rule, 2026-12-30):
+//   the wordmark  black letters, black core and orange coil on light; white letters and orange coil, no core, on dark
+//   the ring by itself  coil only: black on light or orange, orange on dark
 import { readFileSync } from "node:fs";
 
 // From Solenoid's logo: one whole coil, and the first coil, which breaks halfway into a straight wire.
@@ -18,7 +21,7 @@ const core = `<circle class="core" r="${f(MID)}" fill="none" stroke-width="${f(O
  * add up: nearly the same coil, so it keeps its lean, with the wire fattened by `fat` until orange and black balance as
  * they do at full size, and shortened by `short` to make room for that. */
 function winding({ coils, scale, fat = 0, short = 0 }) {
-  const step = (2 * Math.PI) / coils, wire = 1.6867 * scale, copper = `class="copper"${fat ? ` stroke="#f5590a" stroke-width="${fat}" stroke-linejoin="round"` : ""}`;
+  const step = (2 * Math.PI) / coils, wire = 1.6867 * scale, copper = `class="copper"${fat ? ` stroke-width="${fat}" stroke-linejoin="round"` : ""}`;
   const radius = (y) => MID + (((y - 4.8485) * (OUTER - INNER)) / 7.319) * (1 - short);
   const coil = (turn) => put(COIL, (x, y) => { const r = radius(y), a = turn + ((x - 5.4035) * scale) / r; return [r * Math.cos(a), -r * Math.sin(a)]; });
   // The broken coil keeps its inner tail where a whole one's would be, then runs level.
@@ -29,18 +32,19 @@ function winding({ coils, scale, fat = 0, short = 0 }) {
     closed: `<path ${copper} d="${all}${coil(step / 2)}"/>`,
     open: (end) => `<path ${copper} d="${all}${lead(end)}"/>`,
     level, wire,
-    behind: (end) => `<path ${copper} d="M30 ${f(level - wire / 2)}H${f(end)}v${f(wire)}H30z"/>`,
+    behind: (end) => `<path ${copper} d="M${f(Math.sqrt(OUTER ** 2 - level ** 2))} ${f(level - wire / 2)}H${f(end)}v${f(wire)}H${f(Math.sqrt(OUTER ** 2 - level ** 2))}z"/>`,
   };
 }
 export const FULL = { coils: 15, scale: (2 * Math.PI) / 15 / (HALF * (1 / INNER + 1 / OUTER)) }, SMALL = { coils: 14, scale: 2.45, fat: 1.7, short: 0.05 };
-const ALONE = "<style>.ink{fill:#1a1a1a}.core{stroke:#1a1a1a}.copper{fill:#f5590a;}@media(prefers-color-scheme:dark){.ink{fill:#ededed}.core{stroke:#121212}}</style>";
+const ALONE = "<style>.ink{fill:#1a1a1a}.core{stroke:#1a1a1a}.copper{fill:#f5590a;}@media(prefers-color-scheme:dark){.ink{fill:#ededed}.core{stroke:none}}</style>";
+const COIL_ONLY = "<style>.copper{fill:#1a1a1a}.copper[stroke-width]{stroke:#1a1a1a}@media(prefers-color-scheme:dark){.copper{fill:#f5590a}.copper[stroke-width]{stroke:#f5590a}}</style>";
 
-/** The ring by itself. FULL down to 46 pixels across, where its wire gets thinner than 2 pixels and starts to blur; SMALL
+/** The ring by itself, coil only. FULL down to 46 pixels across, where its wire gets thinner than 2 pixels and starts to blur; SMALL
  * below that. The wordmark is always FULL. */
-export const icon = (size = FULL) => `<svg viewBox="-51 -51 102 102" xmlns="http://www.w3.org/2000/svg">${ALONE}${core}${winding(size).closed}</svg>`;
+export const icon = (size = FULL) => `<svg viewBox="-51 -51 102 102" xmlns="http://www.w3.org/2000/svg">${COIL_ONLY}${winding(size).closed}</svg>`;
 
-/** The ring once per page, for `ring()` to draw anywhere at any size. */
-export const ringDefs = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ring" viewBox="-47 -47 94 94">${core}${winding(FULL).closed}</symbol><symbol id="source" viewBox="-47 -47 94 94" overflow="visible">${winding(FULL).behind(47)}${core}${winding(FULL).open(47)}</symbol></svg>`;
+/** The ring once per page, for `ring()` to draw anywhere at any size: coil only by itself, and with its core where wires leave it. */
+export const ringDefs = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ring" viewBox="-47 -47 94 94">${winding(FULL).closed}</symbol><symbol id="source" viewBox="-47 -47 94 94" overflow="visible">${winding(FULL).behind(47)}${core}${winding(FULL).open(47)}</symbol></svg>`;
 /** A ring its two wires leave as they do in the wordmark. Whatever they run on into continues them at this height either
  * side of the axis and this width, both as shares of the ring's size. */
 export const LEADS = { level: f4(winding(FULL).level / 94), wire: f4(winding(FULL).wire / 94) };
