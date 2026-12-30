@@ -33,11 +33,11 @@ function wires(points, size, color) {
 const svg = (w, h, body, label) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${body.replace(/ class="\w+"/g, "")}</svg>`;
 
 /** A ring `size` across whose wires follow `points`, [x, y] pairs from the ring's middle on. The ring turns to face the way
- * they leave. With no `core` it is the ring by itself, in one color; with one, it is drawn as in the wordmark. */
+ * they leave. With no `core` it is the ring by itself, in one color, its core left as negative space; with one, it is drawn as in the wordmark. */
 export function wired({ w, h, size, points, color = BLACK, core }) {
   const [[x, y], [u, v]] = points, turn = f((Math.atan2(v - y, u - x) * 180) / Math.PI), { own, front, behind } = wires(points, size, color), ring = ringParts(own);
   const place = (body) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${turn}) scale(${(size / 94).toFixed(5)})" fill="${color}">${body}</g>`;
-  return svg(w, h, behind + place(core ? ring.behind : ring.joined) + (core ? place(ring.core(core)) : "") + place(ring.front) + front);
+  return svg(w, h, behind + place(core ? ring.behind : ring.edge) + (core ? place(ring.core(core)) : "") + place(ring.front) + front);
 }
 /** The wordmark `height` tall from the T's top to its foot at `at`, its wires following `points` from there on. */
 export function wiredWordmark({ w, h, at: [x, y], height, points, dark = false }) {

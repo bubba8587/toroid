@@ -1,7 +1,8 @@
 // The mark: a ring wound with the coils of Solenoid's logo, and the wordmark its two loose wires run through.
 // The colors (the author's rule, 2026-12-30):
 //   the wordmark  black letters, black core and orange coil on light; white letters and orange coil, no core, on dark
-//   the ring by itself  coil only: black on light or orange, orange on dark
+//   the ring by itself  coil only: black on light or orange, orange on dark. The core is negative space: never drawn, but
+//                       still there, so a wire behind it stays hidden
 import { readFileSync } from "node:fs";
 
 // From Solenoid's logo: one whole coil, and the first coil, which breaks halfway into a straight wire.
@@ -11,7 +12,6 @@ const LEAD = "M0.008,16L-0,4.848C0.006,2.098 0.592,1.034 0.654,0.933C0.681,0.88 
 const LETTERS = JSON.parse(readFileSync(new URL("letters.json", import.meta.url), "utf8"));
 
 const INNER = 19, OUTER = 43, MID = (INNER + OUTER) / 2, HALF = 2.1195; // the core's edges, as thick in the wordmark as the sides of its o, and half a coil's width in the logo
-const JOIN = 21; // where the lower wire's top edge meets that coil's
 const f4 = (n) => +n.toFixed(4), f = (n) => +n.toFixed(2), put = (d, to) => d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => to(+x, +y).map(f).join(","));
 // A coil's tails sit at y 1.189 and 8.508, which land on the core's inner and outer edges.
 const core = `<circle class="core" r="${f(MID)}" fill="none" stroke-width="${f(OUTER - INNER)}"/>`;
@@ -35,9 +35,8 @@ function winding({ coils, scale, fat = 0, short = 0 }) {
     level, wire,
     // Under a core, the hidden wire just runs in beneath it.
     behind: (end) => `<path ${copper} d="M30 ${f(level - wire / 2)}H${f(end)}v${f(wire)}H30z"/>`,
-    // With no core to come out from behind, it leaves the coil below the broken one instead, so both wires grow out of coils.
-    joined: (end) => `<path ${copper} d="M${JOIN} ${f(level - wire / 2)}H${f(end)}v${f(wire)}H${JOIN}z"/>`,
-    // Or it is cut along the ring's edge, as if the core were there: the wordmark on dark.
+    // Where the core is there but not drawn, the wire is cut along the core's edge, as if it went in behind. The core is
+    // negative space, so this holds on any background.
     edge: (end) => { const [a, b] = [level - wire / 2, level + wire / 2], x = (y) => f(Math.sqrt(OUTER ** 2 - y ** 2)); return `<path ${copper} d="M${x(a)} ${f(a)}A${OUTER} ${OUTER} 0 0 1 ${x(b)} ${f(b)}H${f(end)}V${f(a)}z"/>`; },
   };
 }
@@ -71,10 +70,10 @@ export function wordmark({ alone = false, tail = 110 } = {}) {
     `${place(behind(reach))}<g class="ink">${letters}</g>${place(core + open(reach))}</svg>`;
 }
 
-/** The ring at full size, 94 across, its two wires run level to `end`. By itself it has no core, and both leave from coils. */
-export const ringWired = (end) => winding(FULL).joined(end) + winding(FULL).open(end);
+/** The ring at full size, 94 across, its two wires run level to `end`. Its core is there but not drawn: it still hides the wire behind it. */
+export const ringWired = (end) => winding(FULL).edge(end) + winding(FULL).open(end);
 /** The same in parts for wires.mjs, with the wires' exact height and width. */
-export const ringParts = (end) => { const w = winding(FULL); return { front: w.open(end), behind: w.behind(end), joined: w.joined(end), edge: w.edge(end), core: (color) => core.replace('class="core"', `stroke="${color}"`), level: w.level, wire: w.wire }; };
+export const ringParts = (end) => { const w = winding(FULL); return { front: w.open(end), behind: w.behind(end), edge: w.edge(end), core: (color) => core.replace('class="core"', `stroke="${color}"`), level: w.level, wire: w.wire }; };
 /** The wordmark's letters and where its ring goes, in its own units. */
 export function wordmarkParts() {
   const centre = LETTERS.T.w + 213;
