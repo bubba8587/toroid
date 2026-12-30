@@ -64,3 +64,13 @@ export function wordmark({ alone = false, tail = 110 } = {}) {
   return `<svg class="wordmark" viewBox="22 -772 ${f(alone ? end - 22 : x - gap - 22)} 872" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Toroid">${alone ? ALONE : ""}` +
     `${place(behind(reach))}<g class="ink">${letters}</g>${place(core + open(reach))}</svg>`;
 }
+
+/** The ring's parts at full size, 94 across, for wires.mjs to run its wires on from `end`. */
+export const ringParts = (end) => ({ front: winding(FULL).open(end), behind: winding(FULL).behind(end), core: (color) => core.replace('class="core"', `stroke="${color}"`) });
+/** The wordmark's letters and where its ring goes, in its own units. */
+export function wordmarkParts() {
+  const centre = LETTERS.T.w + 213;
+  let x = centre + 310, letters = `<path d="${LETTERS.T.d}"/>`;
+  for (const c of "roid") { letters += `<path transform="translate(${f(x)})" d="${LETTERS[c].d}"/>`; x += LETTERS[c].w - 30; }
+  return { letters, centre, middle: 250, unit: 6.6, top: 668, height: 668 };
+}

@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { areaIcon, artLegend, blankChain, processArt, resourceIcon, themeIcon } from "./site/art.mjs";
 import { doings, factoryFloor } from "./site/floor.mjs";
 import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
+import { PIECES } from "./site/wires.mjs";
 
 const SITE = "https://bubba8587.github.io/toroid/";
 const REPO = "https://github.com/bubba8587/toroid";
@@ -197,7 +198,7 @@ const docHead = (title, desc, canonical) => `<!doctype html>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon(SMALL))}">
 <script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
-${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComponent(coilTile())}`)}</style>
+${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComponent(coilTile())}`).replaceAll("LEAD_LEVEL", LEADS.level).replaceAll("LEAD_WIRE", LEADS.wire)}</style>
 </head>`;
 /** The longer look at an area, which opens over the page. */
 function about1(a) {
@@ -255,7 +256,7 @@ function setupPage() {
 <body id="top">
 ${ringDefs()}
 ${bar(SETUP_SECTIONS, "./", " sub")}
-<header class="subtop"><h1>${esc(S.title)}</h1><p class="lead">${r(S.text)}</p><p class="back"><a href="./">&larr; Back to the Toroid framework</a></p></header>
+<header class="subtop"><h1>${esc(S.title)}</h1><p class="lead">${r(S.text)}</p><p class="back"><a href="./">&larr; Back to the Toroid framework</a></p><div class="run" aria-hidden="true">${ring("lead", "source")}</div></header>
 <main>
 <section id="inputs" class="guide-step"><h2>${esc(inputs.title)}</h2><p class="lead">${r(inputs.text)}</p><div class="set six">\n${inputs.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div></section>
 <section id="repo" class="guide-step"><h2>${esc(repo.title)}</h2><p class="lead">${r(repo.text)}</p><div class="set six">\n${repo.items.map((x) => `<article class="process"><h3>${esc(x.name)}</h3><p>${dteLink(x.text)}</p></article>`).join("\n")}</div></section>
@@ -273,5 +274,5 @@ ${read("site/page.js")}</script>
 `;
 }
 
-export const outputs = () => ({ "README.md": readme(), "layer-2.md": layer2Md(), "setup.md": setupMd(), "toroid.svg": icon() + "\n", "wordmark.svg": wordmark({ alone: true }) + "\n", "index.html": page(), "setup.html": setupPage() });
+export const outputs = () => ({ "README.md": readme(), "layer-2.md": layer2Md(), "setup.md": setupMd(), "toroid.svg": icon() + "\n", "wordmark.svg": wordmark({ alone: true }) + "\n", "index.html": page(), "setup.html": setupPage(), ...PIECES });
 if (process.argv[1] === fileURLToPath(import.meta.url)) for (const [name, text] of Object.entries(outputs())) writeFileSync(new URL(name, import.meta.url), text);

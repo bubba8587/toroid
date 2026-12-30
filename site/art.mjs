@@ -80,7 +80,7 @@ const SWATCHES = [
   ["new", "New"],
 ];
 export const artLegend = () => `<ul class="legend" aria-label="Diagram key">${SWATCHES.map(([cls, label]) => `<li><svg class="swatch" viewBox="0 0 24 24" aria-hidden="true"><rect class="${cls}" x="3" y="3" width="18" height="18" rx="3.5"/></svg>${label}</li>`).join("")}</ul>`;
-// A chain not made yet, in the dots of what could be.
-export const blankChain = () => `<svg class="blank" viewBox="0 0 1320 90" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><use href="#ring" x="0" y="15" width="60" height="60"/><path class="could" d="M72 45H1302"/>${[1, 2, 3, 4, 5].map((i) => `<circle class="gap" cx="${i * 256 + 14}" cy="45" r="9"/>`).join("")}</svg>`;
+// A chain not made yet: the ring's wires run out into the dots of what could be.
+export const blankChain = () => `<svg class="blank" viewBox="0 0 1320 90" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><use href="#source" x="0" y="15" width="60" height="60"/><path class="lead" stroke-width="2.8" d="M58 42.7H150M58 47.3H150"/><path class="could" d="M160 45H1302"/>${[1, 2, 3, 4, 5].map((i) => `<circle class="gap" cx="${i * 256 + 14}" cy="45" r="9"/>`).join("")}</svg>`;
 // Both halves of the light and dark switch. The page shows the one it would switch to.
 export const themeIcon = () => `<svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.400 1.400M17 17l1.400 1.400M5.6 18.400l1.400-1.400M17 7l1.400-1.400"/></svg><svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg>`.replace(/(\.\d)00/g, "$1");
