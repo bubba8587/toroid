@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { areaIcon, artLegend, blankChain, processArt, resourceIcon, themeIcon } from "./site/art.mjs";
 import { doings, factoryFloor } from "./site/floor.mjs";
-import { coilTile, icon, LEADS, ring, ringDefs, SMALL, source, wordmark } from "./site/mark.mjs";
+import { coilTile, icon, LEADS, ring, ringDefs, ringWired, SMALL, source, wordmark } from "./site/mark.mjs";
 import { PIECES } from "./site/wires.mjs";
 
 const SITE = "https://bubba8587.github.io/toroid/";
@@ -198,7 +198,7 @@ const docHead = (title, desc, canonical) => `<!doctype html>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon(SMALL))}">
 <script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
 <style>
-${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComponent(coilTile())}`).replaceAll("LEAD_LEVEL", LEADS.level).replaceAll("LEAD_WIRE", LEADS.wire)}</style>
+${read("site/page.css").replace("COIL_TILE", `data:image/svg+xml,${encodeURIComponent(coilTile())}`)}</style>
 </head>`;
 /** The longer look at an area, which opens over the page. */
 function about1(a) {
@@ -234,7 +234,7 @@ ${F.processes.domains.map((d) => `<div class="domain" id="${idOf(d.name)}">${coi
 <div class="chain-list">
 ${F.chains.chains.map((c) => `<details class="agent" id="chain-${idOf(c.name)}"><summary><h3>${esc(c.name)}</h3></summary>${chain(c, 0)}</details>`).join("\n")}
 </div>
-<figure id="own" class="closing">${blankChain()}<figcaption>For your own creations</figcaption></figure>
+<figure id="own" class="closing">${blankChain(ringWired(188))}<figcaption>For your own creations</figcaption></figure>
 </section>
 ${layer2()}
 </main>
@@ -256,7 +256,7 @@ function setupPage() {
 <body id="top">
 ${ringDefs()}
 ${bar(SETUP_SECTIONS, "./", " sub")}
-<header class="subtop"><h1>${esc(S.title)}</h1><p class="lead">${r(S.text)}</p><p class="back"><a href="./">&larr; Back to the Toroid framework</a></p><div class="run" aria-hidden="true">${ring("lead", "source")}</div></header>
+<header class="subtop"><h1>${esc(S.title)}</h1><p class="lead">${r(S.text)}</p><p class="back"><a href="./">&larr; Back to the Toroid framework</a></p><div class="run" aria-hidden="true"><svg viewBox="-47 -47 94 94">${ringWired(9000)}</svg></div></header>
 <main>
 <section id="inputs" class="guide-step"><h2>${esc(inputs.title)}</h2><p class="lead">${r(inputs.text)}</p><div class="set six">\n${inputs.items.map((x) => factoryCard(x, factoryNoArt, "./", "h3")).join("\n")}</div></section>
 <section id="repo" class="guide-step"><h2>${esc(repo.title)}</h2><p class="lead">${r(repo.text)}</p><div class="set six">\n${repo.items.map((x) => `<article class="process"><h3>${esc(x.name)}</h3><p>${dteLink(x.text)}</p></article>`).join("\n")}</div></section>

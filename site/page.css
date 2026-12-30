@@ -134,10 +134,8 @@ section.band { scroll-margin-top: .55rem; } footer.band { padding: 1.92rem 0; }
 .rod i { display: block; height: 100%; width: calc(var(--loops) * 11.36px + 14px); background: linear-gradient(light-dark(#1a1a1a, #2c2c2c) 0 0) center / 100% 75.5% no-repeat; padding: 0 7px; } .rod i::before { content: ""; display: block; height: 100%; background: var(--amber); mask: url("COIL_TILE") 0 0 / 11.36px 100% repeat-x; }
 .ring { display: block; overflow: visible; } .ring .core, .core { stroke: var(--core, light-dark(var(--ink), var(--paper))); } .copper { fill: var(--coil, var(--amber)); }
 .ring, .blank { --coil: light-dark(var(--ink), var(--amber)); } .ring.source { --coil: var(--amber); } .ring.slab { --coil: #121212; } /* by itself: a black coil on light and orange, orange on dark */
-.blank, .ring.lead { --core: #0000; } .blank .lead { stroke: var(--coil); }
 /* a rule: the ring, its two wires run on to the edge of the window */
-.run { --size: 46px; --coil: light-dark(var(--ink), var(--amber)); position: relative; height: var(--size); margin-left: -3px; } .run .ring { width: var(--size); height: var(--size); }
-.run::after { content: ""; position: absolute; inset: 0 auto 0 calc(var(--size) - 1px); width: 100vw; background: linear-gradient(var(--coil) 0 0) 0 calc(50% - var(--size) * LEAD_LEVEL) / 100% calc(var(--size) * LEAD_WIRE) no-repeat, linear-gradient(var(--coil) 0 0) 0 calc(50% + var(--size) * LEAD_LEVEL) / 100% calc(var(--size) * LEAD_WIRE) no-repeat; }
+.run { --coil: light-dark(var(--ink), var(--amber)); height: 46px; margin-left: -3px; } .run svg { display: block; width: 46px; height: 46px; overflow: visible; }
 .cables { z-index: 0; } .stop { z-index: 1; } .cables.front { z-index: 2; }
 .source { position: absolute; --size: 50px; width: var(--size); height: var(--size); left: calc(9px - var(--size) / 2); top: calc(9px - var(--size) / 2); }
 .area h3 span { justify-self: start; width: fit-content; background: var(--amber); color: #121212; font-weight: 650; padding: .08em .42em; margin: 0; position: absolute; left: 2.6rem; top: .5rem; } .area.first h3 span { left: 3.3rem; top: .85rem; }

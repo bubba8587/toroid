@@ -20,9 +20,10 @@ Each push to `develop` deploys the site, and that is where the author looks, so 
 The author's rule (2026-12-30), kept in `site/mark.mjs`. It covers the deck too.
 - **Wordmark:** on light, black letters, black core, orange coil. On dark, white letters, orange coil, no core.
 - **Ring by itself:** coil only, never a core. Black coil on light or orange, orange coil on dark.
-- **Run the wires on where you can:** the coil's two straight wires make rules, corners, borders and frames (2026-12-30).
-  They are always the coil's color, always the pair, and turn with clipped corners. Ready-made ones are in `logo/`, on
-  light and on dark. For another shape, call `wired()` in `site/wires.mjs` instead of drawing lines by hand.
+- **Run the wires on, but keep it quiet (2026-12-30):** the coil's two straight wires run off the right edge of the page. At
+  most ONE slide or page in a piece turns them into a larger border; borders everywhere are too busy.
+- **The wires must line up with the coils.** Both leave from a coil, or from behind the core where there is one, and never
+  float beside the ring. Use the files in `logo/` or `wired()` in `site/wires.mjs`, never lines drawn by hand.
 
 ## Look
 - The author prefers smaller and denser (2026-12-29): type stays one size on every desktop width, and a wider screen gets
