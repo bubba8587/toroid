@@ -1,0 +1,72 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-30T08:47:56Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Scaffolding Agentic Software Factories with Toroid",
+ "order": [
+  "cover",
+  "orchestrator",
+  "questions",
+  "batch",
+  "roles",
+  "statement",
+  "layers",
+  "remove",
+  "processes",
+  "areas",
+  "provenance",
+  "chain",
+  "answers",
+  "checker",
+  "portable",
+  "together",
+  "scaffold",
+  "operations",
+  "numbers",
+  "limits",
+  "start"
+ ],
+ "cover": "cover",
+ "sections": {
+  "problem": {
+   "description": "Orchestrators hand out work well, but job titles hide what each step did.",
+   "start": "cover"
+  },
+  "foundation": {
+   "description": "Process chains sit underneath the harness, built from processes, areas and provenance.",
+   "start": "statement"
+  },
+  "audit": {
+   "description": "One bug followed through a chain, and the audit trail it leaves.",
+   "start": "chain"
+  },
+  "scaffold": {
+   "description": "How to scaffold a factory, with or without an orchestrator.",
+   "start": "portable"
+  },
+  "honest": {
+   "description": "What’s been measured, what hasn’t, and where to start.",
+   "start": "numbers"
+  }
+ },
+ "faces": {
+  "atkinson-hyperlegible-next": {
+   "family": "Atkinson Hyperlegible Next",
+   "href": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap"
+  },
+  "atkinson-hyperlegible-mono": {
+   "family": "Atkinson Hyperlegible Mono",
+   "href": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..700&display=swap"
+  }
+ },
+ "designSystems": []
+}
