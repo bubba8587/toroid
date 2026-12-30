@@ -11,51 +11,61 @@
    "project/deck.css"
   ]
  },
- "title": "Toroid: From Claude Chat to a Software Factory",
+ "title": "Toroid: The case for a process under your AI agents",
  "order": [
   "cover",
-  "today",
+  "ask",
+  "evidence",
+  "gap",
+  "freeze",
   "wall",
-  "questions",
   "batch",
-  "jobshop",
   "statement",
+  "pieces",
+  "chain",
+  "answers",
+  "leaders",
+  "options",
   "layers",
+  "numbers",
+  "limits",
+  "payback",
+  "pilot",
+  "measures",
+  "start",
+  "appendix",
   "areas",
   "processes",
   "provenance",
-  "chain",
-  "answers",
   "checker",
   "operations",
-  "economics",
-  "portable",
   "scaffold",
-  "numbers",
-  "limits",
-  "start"
+  "portable",
+  "economics",
+  "jobshop",
+  "sources"
  ],
  "cover": "cover",
  "sections": {
-  "plateau": {
-   "description": "What breaks as agent work grows past single-thread Claude chat.",
+  "ask": {
+   "description": "One job, thirty days, and what the status quo costs.",
    "start": "cover"
   },
-  "foundation": {
-   "description": "Thirteen areas, eleven processes and two hard rules under your tools.",
+  "answer": {
+   "description": "What Toroid is, on one billing bug, and the record it leaves.",
    "start": "statement"
   },
-  "audit": {
-   "description": "One bug through the Fix chain, the run log and pre-run checking.",
-   "start": "chain"
+  "choice": {
+   "description": "What each team gets, the other options, the evidence so far and the costs.",
+   "start": "leaders"
   },
-  "factory": {
-   "description": "Four operations, six scarce resources, two factories and setup steps.",
-   "start": "operations"
+  "decision": {
+   "description": "The pilot, the pass mark and the decision.",
+   "start": "pilot"
   },
-  "honest": {
-   "description": "Early numbers, what Toroid does not do and where to start.",
-   "start": "numbers"
+  "appendix": {
+   "description": "The framework in detail, setup and sources.",
+   "start": "appendix"
   }
  },
  "faces": {
