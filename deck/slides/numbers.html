@@ -1,10 +1,10 @@
 <section id="numbers">
-<h2>Early numbers from one project</h2>
-<p class="lead">These come from Solenoid, a sister repository. They show the waste can be measured, and aren’t a benchmark.</p>
+<h2>Early numbers from one real project</h2>
+<p class="lead">Measured on Solenoid, a sister repository. They show agent waste is measurable—not a universal guarantee.</p>
 <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:56px; margin-top:110px">
-<div style="display:flex; flex-direction:column; gap:28px; border-top:3px solid #1a1a1a; padding:28px 0px 0px"><p class="mono">Tokens loaded before starting</p><p style="font-size:88px; font-weight:800; line-height:1; letter-spacing:-3px; white-space:nowrap">61k <span style="color:#767676">to</span> 16k</p><p style="font-size:32px">Starting context once an agent only got the tools its chain needs. Before that it was 61k to 68k.</p></div>
+<div style="display:flex; flex-direction:column; gap:28px; border-top:3px solid #1a1a1a; padding:28px 0px 0px"><p class="mono">Tokens loaded before starting</p><p style="font-size:88px; font-weight:800; line-height:1; letter-spacing:-3px; white-space:nowrap">61k <span style="color:#767676">to</span> 16k</p><p style="font-size:32px">Starting context once an agent only got the tools its chain needs (down from 61k–68k).</p></div>
 <div style="display:flex; flex-direction:column; gap:28px; border-top:3px solid #1a1a1a; padding:28px 0px 0px"><p class="mono">Commits that collide</p><p style="font-size:88px; font-weight:800; line-height:1; letter-spacing:-3px; white-space:nowrap">31% <span style="color:#767676">to</span> 13%</p><p style="font-size:32px">Back-to-back commits touching the same file, across the whole repository and then between file cells.</p></div>
-<div style="display:flex; flex-direction:column; gap:28px; border-top:3px solid #1a1a1a; padding:28px 0px 0px"><p class="mono">Queue items to read</p><p style="font-size:88px; font-weight:800; line-height:1; letter-spacing:-3px; white-space:nowrap">249 <span style="color:#767676">to</span> 50</p><p style="font-size:32px">A simple filter cut the list before an agent saw it, and kept all three items that were already done.</p></div>
+<div style="display:flex; flex-direction:column; gap:28px; border-top:3px solid #1a1a1a; padding:28px 0px 0px"><p class="mono">Queue items to read</p><p style="font-size:88px; font-weight:800; line-height:1; letter-spacing:-3px; white-space:nowrap">249 <span style="color:#767676">to</span> 50</p><p style="font-size:32px">A deterministic pre-filter narrowed the list before an agent saw it, keeping all 3 completed items.</p></div>
 </div>
-<p class="src">Solenoid, December 2026. The cells were drawn from the same month they were measured on, so that one needs a fresh month.</p>
+<p class="src">Solenoid, December 2026. The cells were drawn from the same month they were measured on, so that number needs out-of-sample validation.</p>
 </section>

@@ -11,50 +11,50 @@
    "project/deck.css"
   ]
  },
- "title": "Scaffolding Agentic Software Factories with Toroid",
+ "title": "Scaling Agentic Workflows with Toroid",
  "order": [
   "cover",
-  "orchestrator",
+  "today",
+  "wall",
   "questions",
   "batch",
-  "roles",
+  "jobshop",
   "statement",
   "layers",
-  "remove",
-  "processes",
   "areas",
+  "processes",
   "provenance",
   "chain",
   "answers",
   "checker",
-  "portable",
-  "together",
-  "scaffold",
   "operations",
+  "economics",
+  "portable",
+  "scaffold",
   "numbers",
   "limits",
   "start"
  ],
  "cover": "cover",
  "sections": {
-  "problem": {
-   "description": "Orchestrators hand out work well, but job titles hide what each step did.",
+  "plateau": {
+   "description": "Basic Claude Enterprise proves AI works in chat, but scaling to autonomous runs hits four walls.",
    "start": "cover"
   },
   "foundation": {
-   "description": "Process chains sit underneath the harness, built from processes, areas and provenance.",
+   "description": "Toroid sits underneath your models and tools with 13 areas, 11 processes and two hard governance rules.",
    "start": "statement"
   },
   "audit": {
-   "description": "One bug followed through a chain, and the audit trail it leaves.",
+   "description": "One bug followed through an autonomous chain, the audit trail it leaves and pre-flight checking.",
    "start": "chain"
   },
-  "scaffold": {
-   "description": "How to scaffold a factory, with or without an orchestrator.",
-   "start": "portable"
+  "scale": {
+   "description": "All four operations, managing scarce human attention and budgets, and scaling from pilot to SOC 2.",
+   "start": "operations"
   },
   "honest": {
-   "description": "What’s been measured, what hasn’t, and where to start.",
+   "description": "What’s been measured, what Toroid doesn’t do for you and how to start with one workflow.",
    "start": "numbers"
   }
  },

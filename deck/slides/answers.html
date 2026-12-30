@@ -1,12 +1,12 @@
 <section id="answers">
-<h2>The finished run answers all six</h2>
-<p class="lead">Same questions as before, and each answer now points at a step in the run log.</p>
-<table style="margin-top:56px"><tr><th style="width:46%">Question</th><th>What the run log says</th></tr>
-<tr><td style="font-weight:700">What set this work off?</td><td><b>Trigger:</b> the autosave bug in the Queue</td></tr>
-<tr><td style="font-weight:700">What did it treat as the truth?</td><td><b>Step 1:</b> the human-ratified autosave Spec</td></tr>
-<tr><td style="font-weight:700">What did it look at before changing anything?</td><td><b>Step 2:</b> a 5 second wait in the code, with no test on it</td></tr>
-<tr><td style="font-weight:700">Who made the call, and were they allowed to?</td><td><b>Step 5:</b> the Fix agent, within what the Spec allows</td></tr>
-<tr><td style="font-weight:700">What was it allowed to change?</td><td><b>Scope:</b> code and tests only, so the Spec was off limits</td></tr>
-<tr><td style="font-weight:700">Who checked it, and against what?</td><td><b>Step 9:</b> a separate agent, against the Spec</td></tr>
+<h2>The finished run answers all six questions</h2>
+<p class="lead">Same questions from the start—now every answer points directly at a named step in the run log.</p>
+<table style="margin-top:48px"><tr><th style="width:46%">Question</th><th>What the run log says</th></tr>
+<tr><td style="font-weight:700">What kicked this work off?</td><td><b>Trigger:</b> the autosave bug in the Queue</td></tr>
+<tr><td style="font-weight:700">What did it treat as truth?</td><td><b>Step 1:</b> the human-ratified autosave Spec</td></tr>
+<tr><td style="font-weight:700">What did it check before changing anything?</td><td><b>Step 2:</b> a 5-second wait in the code, with no test on it</td></tr>
+<tr><td style="font-weight:700">Who made the call, and were they allowed to?</td><td><b>Step 5:</b> the Fix agent, bounded by what the Spec allows</td></tr>
+<tr><td style="font-weight:700">What was it allowed to change?</td><td><b>Scope:</b> code and tests only—the Spec stayed off limits</td></tr>
+<tr><td style="font-weight:700">Who checked it, and against what?</td><td><b>Step 9:</b> a fresh, separate agent, against the ratified Spec</td></tr>
 </table>
 </section>
