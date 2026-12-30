@@ -11,61 +11,51 @@
    "project/deck.css"
   ]
  },
- "title": "Toroid: The case for a process under your AI agents",
+ "title": "Toroid: From Claude Chat to a Software Factory",
  "order": [
   "cover",
-  "ask",
-  "evidence",
-  "gap",
-  "freeze",
+  "today",
   "wall",
+  "questions",
   "batch",
+  "jobshop",
   "statement",
-  "pieces",
-  "chain",
-  "answers",
-  "leaders",
-  "options",
   "layers",
-  "numbers",
-  "limits",
-  "payback",
-  "pilot",
-  "measures",
-  "start",
-  "appendix",
   "areas",
   "processes",
   "provenance",
+  "chain",
+  "answers",
   "checker",
   "operations",
-  "scaffold",
-  "portable",
   "economics",
-  "jobshop",
-  "sources"
+  "portable",
+  "scaffold",
+  "numbers",
+  "limits",
+  "start"
  ],
  "cover": "cover",
  "sections": {
-  "ask": {
-   "description": "One job, thirty days, and what the status quo costs.",
+  "plateau": {
+   "description": "What breaks as agent work grows past single-thread Claude chat.",
    "start": "cover"
   },
-  "answer": {
-   "description": "What Toroid is, on one billing bug, and the record it leaves.",
+  "foundation": {
+   "description": "Thirteen areas, eleven processes and two hard rules under your tools.",
    "start": "statement"
   },
-  "choice": {
-   "description": "What each team gets, the other options, the evidence so far and the costs.",
-   "start": "leaders"
+  "audit": {
+   "description": "One bug through the Fix chain, the run log and pre-run checking.",
+   "start": "chain"
   },
-  "decision": {
-   "description": "The pilot, the pass mark and the decision.",
-   "start": "pilot"
+  "factory": {
+   "description": "Four operations, six scarce resources, two factories and setup steps.",
+   "start": "operations"
   },
-  "appendix": {
-   "description": "The framework in detail, setup and sources.",
-   "start": "appendix"
+  "honest": {
+   "description": "Early numbers, what Toroid does not do and where to start.",
+   "start": "numbers"
   }
  },
  "faces": {
